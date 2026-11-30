@@ -159,4 +159,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Items.WoolClumpPickup
   sourceStage: 2
   woolColor: {r: 0.6037736, g: 0.49554998, b: 0.49554998, a: 1}
+  woolItemDefinition: {fileID: 11400000, guid: 5a13c7e9b2464d0f8a1c3e6b9d527401, type: 2}
   visualRoot: {fileID: 7331711738340229018}
+  attractionSpeed: 8
+  collectionDistance: 0.1
+  logSuccessfulPickup: 1

@@ -4882,6 +4882,7 @@ GameObject:
   - component: {fileID: 2115523598}
   - component: {fileID: 2115523599}
   - component: {fileID: 2115523600}
+  - component: {fileID: 2115523601}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -5090,6 +5091,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 960438b7f6da7dd46ad4af345d1c5203, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Items.BerryInventory
+  itemInventory: {fileID: 2115523601}
+  redBerryDefinition: {fileID: 11400000, guid: 7a31c4e9b6204d0f8a5c1e3b9d742601, type: 2}
+  blueBerryDefinition: {fileID: 11400000, guid: 8b42d5fac7314e1a9d6f2b3c0e857402, type: 2}
+  yellowBerryDefinition: {fileID: 11400000, guid: 9c53e6abd8424f2ba0e7c3d1f968503, type: 2}
   redCapacity: 3
   blueCapacity: 3
   yellowCapacity: 3
@@ -5151,6 +5156,18 @@ MonoBehaviour:
   maxPullDistance: 0.35
   followSpeed: 14
   returnSpeed: 22
+--- !u!114 &2115523601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2115523587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e1c5a7b3d4f2860b2a6e8c1d5f73904, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Items.ItemInventory
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

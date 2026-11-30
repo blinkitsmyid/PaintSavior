@@ -25,6 +25,8 @@ namespace Game.Items
 
         [SerializeField] private Color woolColor = Color.white;
 
+        [SerializeField] private ItemDefinition woolItemDefinition;
+
         [Header("Visual")]
         [SerializeField] private Transform visualRoot;
 
@@ -34,6 +36,9 @@ namespace Game.Items
 
         [Tooltip("Расстояние до точки игрока, при котором клочок считается собранным.")]
         [SerializeField, Min(0.01f)] private float collectionDistance = 0.1f;
+
+        [Tooltip("Выводит в Console количество шерсти после успешного подбора.")]
+        [SerializeField] private bool logSuccessfulPickup;
 
         private SphereCollider _pickupCollider;
         private Renderer[] _visualRenderers;
@@ -110,7 +115,7 @@ namespace Game.Items
         }
 
         /// <summary>
-        /// Начинает притягивание клочка к игроку, если в его иерархии найден WoolInventory.
+        /// Начинает притягивание клочка к игроку, если в его иерархии найден ItemInventory и задан вид шерсти.
         /// </summary>
         private void OnTriggerEnter(
             Collider other)
@@ -120,10 +125,10 @@ namespace Game.Items
                 return;
             }
 
-            WoolInventory inventory =
-                other.GetComponentInParent<WoolInventory>();
+            ItemInventory inventory =
+                other.GetComponentInParent<ItemInventory>();
 
-            if (inventory == null)
+            if (inventory == null || woolItemDefinition == null)
             {
                 return;
             }
@@ -143,10 +148,10 @@ namespace Game.Items
         }
 
         /// <summary>
-        /// Перемещает клочок к игроку, добавляет его цвет в инвентарь и удаляет объект после сбора.
+        /// Перемещает клочок к игроку, добавляет цветовой вариант шерсти и удаляет объект после успешного сбора.
         /// </summary>
         private IEnumerator CollectToInventory(
-            WoolInventory inventory)
+            ItemInventory inventory)
         {
             if (inventory == null)
             {
@@ -178,10 +183,28 @@ namespace Game.Items
                 if (distance <= collectionDistance)
                 {
                     bool added =
-                        inventory.TryAddWool(woolColor);
+                        inventory.TryAddItem(
+                            woolItemDefinition,
+                            1,
+                            out int addedAmount,
+                            (Color32)woolColor
+                        ) &&
+                        addedAmount == 1;
 
                     if (added)
                     {
+                        if (logSuccessfulPickup)
+                        {
+                            Debug.Log(
+                                $"[WoolClumpPickup] Собрана шерсть цвета {(Color32)woolColor}; всего: " +
+                                inventory.GetAmount(
+                                    woolItemDefinition,
+                                    (Color32)woolColor
+                                ),
+                                this
+                            );
+                        }
+
                         Destroy(gameObject);
                         yield break;
                     }

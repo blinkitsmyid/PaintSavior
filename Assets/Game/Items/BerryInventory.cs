@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Game.Items
 {
     /// <summary>
-    /// Тип ягоды, который может храниться в инвентаре и использоваться как боеприпас.
+    /// Тип ягоды, который связывает старые игровые системы с определением предмета.
     /// </summary>
     public enum BerryType
     {
@@ -16,11 +16,18 @@ namespace Game.Items
     }
 
     /// <summary>
-    /// Хранит количество ягод каждого типа и выбранный тип боеприпаса игрока.
+    /// Сохраняет прежний API ягод, направляя их количество в общий ItemInventory.
     /// </summary>
+    [DisallowMultipleComponent]
     public sealed class BerryInventory : MonoBehaviour
     {
-        [Header("Capacities")]
+        [Header("References")]
+        [SerializeField] private ItemInventory itemInventory;
+        [SerializeField] private ItemDefinition redBerryDefinition;
+        [SerializeField] private ItemDefinition blueBerryDefinition;
+        [SerializeField] private ItemDefinition yellowBerryDefinition;
+
+        [Header("Berry Capacities")]
         [SerializeField, Min(0)] private int redCapacity = 3;
         [SerializeField, Min(0)] private int blueCapacity = 3;
         [SerializeField, Min(0)] private int yellowCapacity = 3;
@@ -30,57 +37,86 @@ namespace Game.Items
         [SerializeField, Min(0)] private int startingBlueAmount;
         [SerializeField, Min(0)] private int startingYellowAmount;
 
-        private readonly int[] _capacities =
-            new int[(int)BerryType.Count];
-
-        private readonly int[] _amounts =
-            new int[(int)BerryType.Count];
-
+        /// <summary>
+        /// Возвращает выбранный тип ягоды для существующих систем стрельбы и UI.
+        /// </summary>
         public BerryType SelectedBerryType { get; private set; }
 
+        /// <summary>
+        /// Сообщает об изменении количества ягод, сохраняя прежний контракт подписчиков.
+        /// </summary>
         public event Action<BerryType, int, int> AmountChanged;
+
+        /// <summary>
+        /// Сообщает о выборе другого типа ягоды.
+        /// </summary>
         public event Action<BerryType> SelectedBerryChanged;
 
         /// <summary>
-        /// Заполняет внутренние массивы лимитами и начальными количествами ягод.
+        /// Находит общий инвентарь игрока и задаёт исходный выбранный тип ягоды.
         /// </summary>
         private void Awake()
         {
-            _capacities[(int)BerryType.Red] =
-                Mathf.Max(0, redCapacity);
-
-            _capacities[(int)BerryType.Blue] =
-                Mathf.Max(0, blueCapacity);
-
-            _capacities[(int)BerryType.Yellow] =
-                Mathf.Max(0, yellowCapacity);
-
-            _amounts[(int)BerryType.Red] =
-                Mathf.Clamp(
-                    startingRedAmount,
-                    0,
-                    _capacities[(int)BerryType.Red]
-                );
-
-            _amounts[(int)BerryType.Blue] =
-                Mathf.Clamp(
-                    startingBlueAmount,
-                    0,
-                    _capacities[(int)BerryType.Blue]
-                );
-
-            _amounts[(int)BerryType.Yellow] =
-                Mathf.Clamp(
-                    startingYellowAmount,
-                    0,
-                    _capacities[(int)BerryType.Yellow]
-                );
+            if (itemInventory == null)
+            {
+                itemInventory = GetComponent<ItemInventory>();
+            }
 
             SelectedBerryType = BerryType.Red;
+
+            if (itemInventory == null)
+            {
+                Debug.LogError(
+                    $"{name}: BerryInventory requires ItemInventory on the same GameObject.",
+                    this
+                );
+            }
+
+            if (redBerryDefinition == null ||
+                blueBerryDefinition == null ||
+                yellowBerryDefinition == null)
+            {
+                Debug.LogError(
+                    $"{name}: assign all three berry ItemDefinition assets.",
+                    this
+                );
+            }
         }
 
         /// <summary>
-        /// Добавляет доступное количество ягод и сообщает фактически добавленное значение.
+        /// Подписывается на изменения общего инвентаря и добавляет настроенные стартовые ягоды.
+        /// </summary>
+        private void OnEnable()
+        {
+            if (itemInventory != null)
+            {
+                itemInventory.ItemAmountChanged += OnItemAmountChanged;
+            }
+        }
+
+        /// <summary>
+        /// Наполняет общий инвентарь стартовыми количествами после установки подписок.
+        /// </summary>
+        private void Start()
+        {
+            AddStartingAmount(BerryType.Red, startingRedAmount);
+            AddStartingAmount(BerryType.Blue, startingBlueAmount);
+            AddStartingAmount(BerryType.Yellow, startingYellowAmount);
+        }
+
+        /// <summary>
+        /// Отписывается от общего инвентаря, чтобы не оставить зависший обработчик события.
+        /// </summary>
+        private void OnDisable()
+        {
+            if (itemInventory != null)
+            {
+                itemInventory.ItemAmountChanged -= OnItemAmountChanged;
+            }
+        }
+
+        /// <summary>
+        /// Добавляет ягоды до доступного лимита игрока, используя общий предметный инвентарь.
         /// </summary>
         public bool TryAddBerry(
             BerryType type,
@@ -89,91 +125,94 @@ namespace Game.Items
         {
             addedAmount = 0;
 
-            if (!IsValidType(type) || amount <= 0)
+            if (!IsValidType(type) ||
+                itemInventory == null ||
+                amount <= 0)
             {
                 return false;
             }
 
-            int index =
-                GetIndex(type);
+            ItemDefinition definition = GetDefinition(type);
+            int freeCapacity = GetCapacity(type) - GetAmount(type);
+            int requestedAmount = Mathf.Min(amount, Mathf.Max(0, freeCapacity));
 
-            int freeSpace =
-                _capacities[index] - _amounts[index];
-
-            addedAmount =
-                Mathf.Min(amount, Mathf.Max(0, freeSpace));
-
-            if (addedAmount <= 0)
+            if (definition == null || requestedAmount <= 0)
             {
                 return false;
             }
 
-            _amounts[index] += addedAmount;
-
-            AmountChanged?.Invoke(
-                type,
-                _amounts[index],
-                _capacities[index]
+            return itemInventory.TryAddItem(
+                definition,
+                requestedAmount,
+                out addedAmount
             );
-
-            return true;
         }
 
         /// <summary>
-        /// Расходует указанное количество ягод выбранного типа, если его достаточно в инвентаре.
+        /// Расходует указанное количество ягод из общего инвентаря.
         /// </summary>
         public bool TryConsumeBerry(
             BerryType type,
             int amount = 1)
         {
-            if (!IsValidType(type) || amount <= 0)
+            if (!IsValidType(type) || itemInventory == null)
             {
                 return false;
             }
 
-            int index =
-                GetIndex(type);
+            ItemDefinition definition = GetDefinition(type);
 
-            if (_amounts[index] < amount)
-            {
-                return false;
-            }
-
-            _amounts[index] -= amount;
-
-            AmountChanged?.Invoke(
-                type,
-                _amounts[index],
-                _capacities[index]
-            );
-
-            return true;
+            return definition != null &&
+                itemInventory.TryConsumeItem(
+                    definition,
+                    amount
+                );
         }
 
         /// <summary>
-        /// Возвращает количество ягод указанного типа.
+        /// Возвращает количество ягод указанного типа из общего хранилища.
         /// </summary>
         public int GetAmount(
             BerryType type)
         {
-            return IsValidType(type)
-                ? _amounts[GetIndex(type)]
+            if (!IsValidType(type) || itemInventory == null)
+            {
+                return 0;
+            }
+
+            ItemDefinition definition = GetDefinition(type);
+
+            return definition != null
+                ? itemInventory.GetAmount(definition)
                 : 0;
         }
 
         /// <summary>
-        /// Возвращает максимальную вместимость указанного типа ягод.
+        /// Возвращает действующую вместимость ягод с учётом настройки игрока и ItemDefinition.
         /// </summary>
         public int GetCapacity(
             BerryType type)
         {
-            return IsValidType(type)
-                ? _capacities[GetIndex(type)]
-                : 0;
+            if (!IsValidType(type))
+            {
+                return 0;
+            }
+
+            ItemDefinition definition = GetDefinition(type);
+
+            if (definition == null)
+            {
+                return 0;
+            }
+
+            return Mathf.Min(
+                GetConfiguredCapacity(type),
+                definition.MaxStack
+            );
         }
 
         /// <summary>
-        /// Проверяет, есть ли свободное место для указанного типа ягод.
+        /// Проверяет, осталось ли место для ягод указанного типа.
         /// </summary>
         public bool HasFreeSpace(
             BerryType type)
@@ -183,7 +222,7 @@ namespace Game.Items
         }
 
         /// <summary>
-        /// Проверяет, есть ли хотя бы одна ягода указанного типа для выбора или выстрела.
+        /// Проверяет наличие хотя бы одной ягоды для выбора или выстрела.
         /// </summary>
         public bool HasBerry(
             BerryType type)
@@ -193,7 +232,7 @@ namespace Game.Items
         }
 
         /// <summary>
-        /// Выбирает тип ягоды только при наличии хотя бы одного доступного боеприпаса.
+        /// Выбирает тип ягоды только при наличии соответствующего предмета в инвентаре.
         /// </summary>
         public bool TrySelectBerry(
             BerryType type)
@@ -209,14 +248,13 @@ namespace Game.Items
         }
 
         /// <summary>
-        /// Выбирает первую доступную ягоду в порядке Red, Blue, Yellow и сообщает, найден ли боеприпас.
+        /// Выбирает первую доступную ягоду в порядке Red, Blue, Yellow.
         /// </summary>
         public bool TrySelectFirstAvailableBerry()
         {
             for (int index = 0; index < (int)BerryType.Count; index++)
             {
-                BerryType type =
-                    (BerryType)index;
+                BerryType type = (BerryType)index;
 
                 if (!HasBerry(type))
                 {
@@ -235,16 +273,133 @@ namespace Game.Items
         }
 
         /// <summary>
-        /// Возвращает индекс типа ягоды во внутренних массивах хранения.
+        /// Добавляет стартовое количество конкретного вида ягод с учётом свободного места.
         /// </summary>
-        private static int GetIndex(
-            BerryType type)
+        private void AddStartingAmount(
+            BerryType type,
+            int startingAmount)
         {
-            return (int)type;
+            if (itemInventory == null || startingAmount <= 0)
+            {
+                return;
+            }
+
+            ItemDefinition definition = GetDefinition(type);
+
+            if (definition == null)
+            {
+                return;
+            }
+
+            int freeCapacity = GetCapacity(type) - GetAmount(type);
+            int amountToAdd = Mathf.Min(startingAmount, Mathf.Max(0, freeCapacity));
+
+            if (amountToAdd > 0)
+            {
+                itemInventory.TryAddItem(
+                    definition,
+                    amountToAdd,
+                    out _
+                );
+            }
         }
 
         /// <summary>
-        /// Проверяет, является ли значение настоящим типом ягоды, а не служебным Count.
+        /// Переводит событие общего инвентаря в прежнее событие количества ягод.
+        /// </summary>
+        private void OnItemAmountChanged(
+            ItemDefinition definition,
+            Color32 colorVariant,
+            int amount,
+            int itemCapacity)
+        {
+            if (!TryGetBerryType(definition, out BerryType type))
+            {
+                return;
+            }
+
+            AmountChanged?.Invoke(
+                type,
+                amount,
+                GetCapacity(type)
+            );
+        }
+
+        /// <summary>
+        /// Возвращает определение предмета, соответствующее выбранному типу ягоды.
+        /// </summary>
+        private ItemDefinition GetDefinition(
+            BerryType type)
+        {
+            switch (type)
+            {
+                case BerryType.Red:
+                    return redBerryDefinition;
+                case BerryType.Blue:
+                    return blueBerryDefinition;
+                case BerryType.Yellow:
+                    return yellowBerryDefinition;
+                default:
+                    return null;
+            }
+        }
+
+        /// <summary>
+        /// Возвращает лимит ягод, заданный для игрока в Inspector.
+        /// </summary>
+        private int GetConfiguredCapacity(
+            BerryType type)
+        {
+            switch (type)
+            {
+                case BerryType.Red:
+                    return Mathf.Max(0, redCapacity);
+                case BerryType.Blue:
+                    return Mathf.Max(0, blueCapacity);
+                case BerryType.Yellow:
+                    return Mathf.Max(0, yellowCapacity);
+                default:
+                    return 0;
+            }
+        }
+
+        /// <summary>
+        /// Находит тип ягоды по ссылке на её ItemDefinition для передачи старым подписчикам.
+        /// </summary>
+        private bool TryGetBerryType(
+            ItemDefinition definition,
+            out BerryType type)
+        {
+            if (definition == null)
+            {
+                type = BerryType.Red;
+                return false;
+            }
+
+            if (definition == redBerryDefinition)
+            {
+                type = BerryType.Red;
+                return true;
+            }
+
+            if (definition == blueBerryDefinition)
+            {
+                type = BerryType.Blue;
+                return true;
+            }
+
+            if (definition == yellowBerryDefinition)
+            {
+                type = BerryType.Yellow;
+                return true;
+            }
+
+            type = BerryType.Red;
+            return false;
+        }
+
+        /// <summary>
+        /// Проверяет, что значение обозначает один из трёх типов ягод.
         /// </summary>
         private static bool IsValidType(
             BerryType type)
