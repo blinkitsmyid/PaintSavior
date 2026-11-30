@@ -1,0 +1,514 @@
+fileFormatVersion: 2
+guid: ffb379b8f1fa146479999ed7aabaea93
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Pastel \u0130konlar ve Meyve Dallar\u0131_726_562"
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 444
+        width: 641
+        height: 235
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5905e837865941140b85a880c0f42a67
+      internalID: -1135372412185420086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pastel \u0130konlar ve Meyve Dallar\u0131_1211_558"
+      rect:
+        serializedVersion: 2
+        x: 1098
+        y: 443
+        width: 226
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50c37c5a1141b474b996f871deb8b7ee
+      internalID: 3751361808249704114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pastel \u0130konlar ve Meyve Dallar\u0131_1587_458"
+      rect:
+        serializedVersion: 2
+        x: 1365
+        y: 240
+        width: 444
+        height: 435
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc0b7c4fdbf634a4aa14d4d0412f1774
+      internalID: 5036999298388431957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pastel \u0130konlar ve Meyve Dallar\u0131_348_340"
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 240
+        width: 214
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4272aa1885135424691be606309c4534
+      internalID: -8135933879583114103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pastel \u0130konlar ve Meyve Dallar\u0131_577_340"
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 240
+        width: 210
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0755ae2772f525148bc907865dc85e1b
+      internalID: -8060395906265703571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pastel \u0130konlar ve Meyve Dallar\u0131_802_340"
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 240
+        width: 211
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89b0b5928b6470348870b49cf0eca696
+      internalID: -5348759208185952129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pastel \u0130konlar ve Meyve Dallar\u0131_1246_339"
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 240
+        width: 210
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b0c53ac8a2d5da4a8e4f8bf6f40ea93
+      internalID: 1985651934814760040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pastel \u0130konlar ve Meyve Dallar\u0131_1024_338"
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 240
+        width: 207
+        height: 197
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1384ee056ecf9c4389bbc5a0d019373
+      internalID: 3857182874151657271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pastel \u0130konlar ve Meyve Dallar\u0131_332_123"
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 9
+        width: 216
+        height: 228
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ce14677a2aee6140a511288195b30e8
+      internalID: -1955069345971081508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pastel \u0130konlar ve Meyve Dallar\u0131_559_123"
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 9
+        width: 216
+        height: 228
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27df817da50aec14e9c211d0c2a79d76
+      internalID: -7470275838293051390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pastel \u0130konlar ve Meyve Dallar\u0131_788_123"
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 9
+        width: 225
+        height: 228
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5b4aa05d3134374e8e03c2588577986
+      internalID: 6125299567567258261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pastel \u0130konlar ve Meyve Dallar\u0131_1016_123"
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 9
+        width: 219
+        height: 228
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1ccb8f5a2e106940a8295e9496e0ad8
+      internalID: -4119188637377983279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pastel \u0130konlar ve Meyve Dallar\u0131_1240_123"
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 9
+        width: 221
+        height: 228
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcc37ae08d1230043adcb3ddda8bcc8f
+      internalID: 5604162416974891726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pastel \u0130konlar ve Meyve Dallar\u0131_1464_123"
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 9
+        width: 217
+        height: 228
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05226619bfb596b49936ada21efb2645
+      internalID: -3400997405711224499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pastel \u0130konlar ve Meyve Dallar\u0131_1696_123"
+      rect:
+        serializedVersion: 2
+        x: 1583
+        y: 9
+        width: 225
+        height: 228
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a06ebe3699bd334a85b57fecbeff3d3
+      internalID: 5199680735788320554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5b658f8d1e2150344a6fc35ced456e7e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "Pastel \u0130konlar ve Meyve Dallar\u0131_1016_123": -4119188637377983279
+      "Pastel \u0130konlar ve Meyve Dallar\u0131_1024_338": 3857182874151657271
+      "Pastel \u0130konlar ve Meyve Dallar\u0131_1211_558": 3751361808249704114
+      "Pastel \u0130konlar ve Meyve Dallar\u0131_1240_123": 5604162416974891726
+      "Pastel \u0130konlar ve Meyve Dallar\u0131_1246_339": 1985651934814760040
+      "Pastel \u0130konlar ve Meyve Dallar\u0131_1464_123": -3400997405711224499
+      "Pastel \u0130konlar ve Meyve Dallar\u0131_1587_458": 5036999298388431957
+      "Pastel \u0130konlar ve Meyve Dallar\u0131_1696_123": 5199680735788320554
+      "Pastel \u0130konlar ve Meyve Dallar\u0131_332_123": -1955069345971081508
+      "Pastel \u0130konlar ve Meyve Dallar\u0131_348_340": -8135933879583114103
+      "Pastel \u0130konlar ve Meyve Dallar\u0131_559_123": -7470275838293051390
+      "Pastel \u0130konlar ve Meyve Dallar\u0131_577_340": -8060395906265703571
+      "Pastel \u0130konlar ve Meyve Dallar\u0131_726_562": -1135372412185420086
+      "Pastel \u0130konlar ve Meyve Dallar\u0131_788_123": 6125299567567258261
+      "Pastel \u0130konlar ve Meyve Dallar\u0131_802_340": -5348759208185952129
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
