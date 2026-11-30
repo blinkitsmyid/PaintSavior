@@ -14,6 +14,7 @@ namespace Game.Paint
 
         [Header("Paint Surface")]
         [SerializeField] private MeshCollider paintSurfaceCollider;
+        [SerializeField] private MeshFilter paintSurfaceMeshFilter;
 
         private readonly Dictionary<SheepSide, SidePaintState> _sides = new();
         private readonly List<PaintBlobData> _blobsInOrder = new();
@@ -77,7 +78,7 @@ namespace Game.Paint
         }
 
         /// <summary>
-        /// Назначает отдельному коллайдеру меш активного визуального варианта овцы.
+        /// Назначает отдельному коллайдеру явно выбранный либо активный меш визуального варианта овцы.
         /// </summary>
         public void RefreshSurfaceCollider()
         {
@@ -86,12 +87,15 @@ namespace Game.Paint
                 return;
             }
 
-            MeshFilter activeMeshFilter = FindActiveMeshFilter();
+            MeshFilter activeMeshFilter =
+                paintSurfaceMeshFilter != null
+                    ? paintSurfaceMeshFilter
+                    : FindActiveMeshFilter();
 
             if (activeMeshFilter == null || activeMeshFilter.sharedMesh == null)
             {
                 Debug.LogWarning(
-                    $"{name}: active wool visual MeshFilter or mesh is missing.",
+                    $"{name}: paint surface MeshFilter or mesh is missing.",
                     this
                 );
                 return;

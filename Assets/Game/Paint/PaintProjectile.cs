@@ -272,6 +272,19 @@ namespace Game.Paint
                     ? hit.textureCoord2
                     : Vector2.zero;
 
+            if (receiver is SheepPaintController)
+            {
+                Debug.Log(
+                    $"Paint hit | Collider: {hit.collider.name} " +
+                    $"({hit.collider.GetType().Name}) | " +
+                    $"UV1: {hit.textureCoord} | " +
+                    $"UV2: {paintUV} | " +
+                    $"Triangle: {hit.triangleIndex} | " +
+                    $"Point: {hit.point}",
+                    hit.collider
+                );
+            }
+
             PaintImpactData impact =
                 new PaintImpactData(
                     hit.point,
@@ -454,7 +467,7 @@ namespace Game.Paint
         }
 
         /// <summary>
-        /// Находит ближайший подходящий Collider среди результатов SphereCast.
+        /// Находит ближайший подходящий Collider среди результатов SphereCast, пропуская общий коллайдер покрасочной овцы.
         /// </summary>
         private static bool TryGetNearestCollision(
             int hitCount,
@@ -474,6 +487,15 @@ namespace Game.Paint
                 }
 
                 if (candidate.collider.GetComponentInParent<PaintShooter>() != null)
+                {
+                    continue;
+                }
+
+                bool isSheepSupportCollider =
+                    candidate.collider is not MeshCollider &&
+                    candidate.collider.GetComponentInParent<SheepPaintController>() != null;
+
+                if (isSheepSupportCollider)
                 {
                     continue;
                 }

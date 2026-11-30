@@ -514,6 +514,7 @@ MonoBehaviour:
   minBlobSize: 0.03
   maxBlobSize: 0.06
   paintSurfaceCollider: {fileID: 5747289147321047828}
+  paintSurfaceMeshFilter: {fileID: 0}
 --- !u!114 &8228522854931629496
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -714,6 +715,8 @@ MonoBehaviour:
   jumpHeight: 0.35
   jumpDuration: 0.45
   randomRotationAmount: 1
+  woolDropCue: {fileID: 0}
+  audioService: {fileID: 0}
   logSpawn: 0
 --- !u!114 &4938002076890330931
 MonoBehaviour:

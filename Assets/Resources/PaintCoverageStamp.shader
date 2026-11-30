@@ -102,7 +102,7 @@ Shader "Hidden/Game/PaintCoverageStamp"
                     _PaintBlobMask,
                     sampler_PaintBlobMask,
                     maskUV
-                ).r;
+                ).a;
             }
 
             half4 frag(
