@@ -129,9 +129,6 @@ public sealed class LDTestGrassPainter : EditorWindow
     private void OnSceneGUI(SceneView sceneView)
     {
         if (!paintEnabled) return;
-        var terrain = FindGrassTerrain();
-        if (terrain == null || terrain.terrainData == null) return;
-
         var evt = Event.current;
         if (evt.alt) return;
         var controlId = GUIUtility.GetControlID("LDTestGrassPainterBrush".GetHashCode(), FocusType.Passive);
@@ -155,9 +152,8 @@ public sealed class LDTestGrassPainter : EditorWindow
             return;
         }
 
-        var collider = terrain.GetComponent<TerrainCollider>();
         var ray = HandleUtility.GUIPointToWorldRay(evt.mousePosition);
-        if (collider == null || sceneView.camera == null || !collider.Raycast(ray, out var hit, sceneView.camera.farClipPlane))
+        if (sceneView.camera == null || !TryRaycastGrassTerrain(ray, sceneView.camera.farClipPlane, out var terrain, out var hit))
         {
             return;
         }
@@ -274,10 +270,10 @@ public sealed class LDTestGrassPainter : EditorWindow
             return false;
         }
 
-        var terrain = FindGrassTerrain();
-        if (terrain == null || terrain.terrainData == null)
+        var terrains = FindGrassTerrains();
+        if (terrains.Length == 0)
         {
-            Debug.LogError($"Could not find {TerrainName} in {ScenePath}.");
+            Debug.LogError($"Could not find any Terrain in {ScenePath}.");
             return false;
         }
 
@@ -322,40 +318,45 @@ public sealed class LDTestGrassPainter : EditorWindow
             if (prefabs[i] == null) return false;
         }
 
-        var data = terrain.terrainData;
-        if (data.detailResolution < 128)
-            data.SetDetailResolution(512, 16);
-
-        var prototypes = data.detailPrototypes.ToList();
-        var indices = new int[VariantNames.Length];
-        for (var i = 0; i < prefabs.Length; i++)
+        foreach (var terrain in terrains)
         {
-            var index = prototypes.FindIndex(prototype => prototype.prototype == prefabs[i]);
-            if (index < 0)
-            {
-                index = prototypes.Count;
-                prototypes.Add(CreatePrototype(prefabs[i], i, 0.75f, 1.25f));
-            }
-            else
-            {
-                var prototype = prototypes[index];
-                prototype.usePrototypeMesh = true;
-                prototype.useInstancing = true;
-                prototype.renderMode = DetailRenderMode.VertexLit;
-                prototypes[index] = prototype;
-            }
-            indices[i] = index;
-        }
+            var data = terrain.terrainData;
+            if (data == null) continue;
+            if (data.detailResolution < 128)
+                data.SetDetailResolution(512, 16);
 
-        data.detailPrototypes = prototypes.ToArray();
-        EditorUtility.SetDirty(data);
-        terrain.detailObjectDensity = 0.9f;
-        terrain.detailObjectDistance = Mathf.Max(terrain.detailObjectDistance, 100f);
-        EditorUtility.SetDirty(terrain);
+            var prototypes = data.detailPrototypes.ToList();
+            var indices = new int[VariantNames.Length];
+            for (var i = 0; i < prefabs.Length; i++)
+            {
+                var index = prototypes.FindIndex(prototype => prototype.prototype == prefabs[i]);
+                if (index < 0)
+                {
+                    index = prototypes.Count;
+                    prototypes.Add(CreatePrototype(prefabs[i], i, 0.75f, 1.25f));
+                }
+                else
+                {
+                    var prototype = prototypes[index];
+                    prototype.usePrototypeMesh = true;
+                    prototype.useInstancing = true;
+                    prototype.renderMode = DetailRenderMode.VertexLit;
+                    prototypes[index] = prototype;
+                }
+                indices[i] = index;
+            }
+
+            data.detailPrototypes = prototypes.ToArray();
+            EditorUtility.SetDirty(data);
+            terrain.detailObjectDensity = 0.9f;
+            terrain.detailObjectDistance = Mathf.Max(terrain.detailObjectDistance, 100f);
+            EditorUtility.SetDirty(terrain);
+            Debug.Log($"Prepared grass prototypes on {terrain.name}. Detail resolution: {data.detailResolution}; prototype indices: {string.Join(", ", indices)}.");
+        }
         AssetDatabase.SaveAssets();
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
-        Debug.Log($"Prepared the stylized grass shader and four mesh detail layers on {TerrainName}. Detail resolution: {data.detailResolution}; prototype indices: {string.Join(", ", indices)}.");
+        Debug.Log($"Prepared the stylized grass shader and four mesh detail layers on {terrains.Length} terrain tile(s).");
         return true;
     }
 
@@ -504,8 +505,37 @@ public sealed class LDTestGrassPainter : EditorWindow
     private static Terrain FindGrassTerrain()
     {
         if (SceneManager.GetActiveScene().path != ScenePath) return null;
-        return Array.Find(UnityEngine.Object.FindObjectsByType<Terrain>(FindObjectsSortMode.None),
-            terrain => terrain.name == TerrainName);
+        var terrains = FindGrassTerrains();
+        return terrains.FirstOrDefault(terrain => terrain.name == TerrainName) ?? terrains.FirstOrDefault();
+    }
+
+    private static Terrain[] FindGrassTerrains()
+    {
+        if (SceneManager.GetActiveScene().path != ScenePath) return Array.Empty<Terrain>();
+        return UnityEngine.Object.FindObjectsByType<Terrain>(FindObjectsSortMode.None)
+            .Where(terrain => terrain != null && terrain.terrainData != null)
+            .OrderBy(terrain => terrain.name == TerrainName ? 0 : 1)
+            .ThenBy(terrain => terrain.transform.position.x)
+            .ThenBy(terrain => terrain.transform.position.z)
+            .ToArray();
+    }
+
+    private static bool TryRaycastGrassTerrain(Ray ray, float maxDistance, out Terrain terrain, out RaycastHit hit)
+    {
+        terrain = null;
+        hit = default;
+        var nearestDistance = maxDistance;
+        foreach (var candidate in FindGrassTerrains())
+        {
+            var collider = candidate.GetComponent<TerrainCollider>();
+            if (collider != null && collider.Raycast(ray, out var candidateHit, nearestDistance))
+            {
+                nearestDistance = candidateHit.distance;
+                terrain = candidate;
+                hit = candidateHit;
+            }
+        }
+        return terrain != null;
     }
 
     private static void EnsureFolder(string path)
