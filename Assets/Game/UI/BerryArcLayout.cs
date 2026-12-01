@@ -1,20 +1,23 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [ExecuteAlways]
 public class BerryArcLayout : MonoBehaviour
 {
-    [SerializeField] RectTransform[] slots;   // слева направо
+    [SerializeField] RectTransform slotsContainer;
     [SerializeField] RectTransform pointer;
 
     [Header("Дуга")]
     [SerializeField] float radius = 600f;
-    [SerializeField] float angleStep = 25f;
+    [SerializeField] float maxAngleStep = 25f;
+    [SerializeField] float maxArcAngle = 126f;
     [SerializeField] float topY = 0f;
 
     [Header("Выделение")]
     [SerializeField] float selectedScale = 1.25f;
     [SerializeField] float pointerOffset = 145f;
 
+    readonly List<RectTransform> slots = new List<RectTransform>();
     RectTransform selectedSlot;
 
     public void Select(RectTransform slot)
@@ -24,20 +27,31 @@ public class BerryArcLayout : MonoBehaviour
 
     void LateUpdate()
     {
-        if (slots == null) return;
+        if (slotsContainer == null) return;
 
-        float middle = (slots.Length - 1) * 0.5f;
+        slots.Clear();
+        foreach (Transform child in slotsContainer)
+        {
+            if (child.gameObject.activeSelf && child is RectTransform rect)
+                slots.Add(rect);
+        }
 
-        for (int i = 0; i < slots.Length; i++)
+        // чем больше слотов, тем плотнее они стоят
+        float step = slots.Count > 1
+            ? Mathf.Min(maxAngleStep, maxArcAngle / (slots.Count - 1))
+            : 0f;
+        float middle = (slots.Count - 1) * 0.5f;
+
+        for (int i = 0; i < slots.Count; i++)
         {
             RectTransform slot = slots[i];
-            if (slot == null) continue;
 
-            float angle = (i - middle) * angleStep * Mathf.Deg2Rad;
+            float angle = (i - middle) * step * Mathf.Deg2Rad;
             Vector2 pos = new Vector2(
                 Mathf.Sin(angle) * radius,
                 topY - radius * (1f - Mathf.Cos(angle)));
 
+            slot.anchorMin = slot.anchorMax = new Vector2(0.5f, 0.5f);
             slot.anchoredPosition = pos;
 
             bool selected = slot == selectedSlot;
@@ -47,12 +61,8 @@ public class BerryArcLayout : MonoBehaviour
                 : target;
             slot.localScale = Vector3.one * scale;
 
-            if (selected)
-            {
-                if (Application.isPlaying) slot.SetAsLastSibling();
-                if (pointer != null)
-                    pointer.anchoredPosition = pos + Vector2.down * pointerOffset;
-            }
+            if (selected && pointer != null)
+                pointer.anchoredPosition = pos + Vector2.down * pointerOffset;
         }
     }
 }

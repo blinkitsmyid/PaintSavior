@@ -12,7 +12,11 @@ namespace Game.Items
         Red = 0,
         Blue = 1,
         Yellow = 2,
-        Count = 3
+        Pink = 3,
+        Lime = 4,
+        Sky = 5,
+        Lilac = 6,
+        Count = 7
     }
 
     /// <summary>

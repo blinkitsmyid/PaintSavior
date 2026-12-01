@@ -25,7 +25,7 @@ namespace Game.UI
             [SerializeField] private Image icon;
             [SerializeField] private TMP_Text amountLabel;
             [SerializeField] private Image selectionHighlight;
-            [SerializeField] private BerryArcLayout arcLayout;
+        
             public BerryType BerryType => berryType;
 
             public GameObject SlotRoot => slotRoot;
@@ -63,7 +63,7 @@ namespace Game.UI
         [Tooltip("Экранное смещение панели относительно якоря рогатки.")]
         [SerializeField] private Vector2 screenOffset =
             new Vector2(120f, 0f);
-
+        [SerializeField] private BerryArcLayout arcLayout;
         [Header("Slot Views")]
         [Tooltip("Три слота в порядке, заданном их BerryType.")]
         [SerializeField] private BerrySlotView[] slots =
@@ -266,7 +266,7 @@ namespace Game.UI
                 if (slot.AmountLabel != null)
                 {
                     slot.AmountLabel.text =
-                        amount.ToString();
+                        slot.AmountLabel.text = $"×{amount}";
                 }
 
                 if (slot.Icon != null)
@@ -282,6 +282,12 @@ namespace Game.UI
                     slot.SelectionHighlight.enabled =
                         slot.BerryType == selectedType &&
                         amount > 0;
+                }
+                if (arcLayout != null &&
+                    slot.SlotRoot != null &&
+                    slot.BerryType == selectedType)
+                {
+                    arcLayout.Select((RectTransform)slot.SlotRoot.transform);
                 }
             }
         }

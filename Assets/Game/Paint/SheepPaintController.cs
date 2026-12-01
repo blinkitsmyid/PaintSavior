@@ -22,6 +22,8 @@ namespace Game.Paint
         private readonly Dictionary<SheepSide, SidePaintState> _sides = new();
         private readonly List<PaintBlobData> _blobsInOrder = new();
         private Mesh _bakedPaintSurfaceMesh;
+        private bool _surfaceWarningLogged;
+        private bool _surfaceBakeLogged;
 
         private int _nextBlobSequence = 1;
 
@@ -68,6 +70,17 @@ namespace Game.Paint
         /// </summary>
         private void Update()
         {
+            if (paintSurfaceRenderer == null)
+            {
+                paintSurfaceRenderer =
+                    FindActiveSkinnedMeshRenderer();
+
+                if (paintSurfaceRenderer != null)
+                {
+                    PrepareSkinnedSurfaceCollider();
+                }
+            }
+
             if (paintSurfaceRenderer != null)
             {
                 BakeSkinnedSurfaceCollider();
@@ -82,7 +95,8 @@ namespace Game.Paint
             if (paintSurfaceCollider == null)
             {
                 Debug.LogWarning(
-                    $"{name}: dedicated paint surface MeshCollider is missing."
+                    $"{name}: dedicated paint surface MeshCollider is missing.",
+                    this
                 );
 
                 return;
@@ -93,6 +107,14 @@ namespace Game.Paint
             {
                 paintSurfaceRenderer =
                     FindActiveSkinnedMeshRenderer();
+            }
+
+            if (paintSurfaceRenderer == null &&
+                paintSurfaceMeshFilter == null)
+            {
+                LogSurfaceWarning(
+                    "SkinnedMeshRenderer and MeshFilter are both missing."
+                );
             }
 
             RefreshSurfaceCollider();
@@ -176,6 +198,11 @@ namespace Game.Paint
                 paintSurfaceRenderer == null ||
                 paintSurfaceRenderer.sharedMesh == null)
             {
+                LogSurfaceWarning(
+                    paintSurfaceRenderer == null
+                        ? "SkinnedMeshRenderer is missing."
+                        : "SkinnedMeshRenderer shared Mesh is missing."
+                );
                 return;
             }
 
@@ -195,6 +222,35 @@ namespace Game.Paint
             paintSurfaceCollider.sharedMesh = null;
             paintSurfaceCollider.sharedMesh =
                 _bakedPaintSurfaceMesh;
+
+            if (!_surfaceBakeLogged)
+            {
+                _surfaceBakeLogged = true;
+
+                Debug.Log(
+                    $"{name}: baked paint collider mesh created " +
+                    $"from '{paintSurfaceRenderer.name}'.",
+                    this
+                );
+            }
+        }
+
+        /// <summary>
+        /// Пишет одно диагностическое предупреждение о причине отсутствия поверхности покраски.
+        /// </summary>
+        private void LogSurfaceWarning(
+            string message)
+        {
+            if (_surfaceWarningLogged)
+            {
+                return;
+            }
+
+            _surfaceWarningLogged = true;
+            Debug.LogWarning(
+                $"{name}: paint surface setup failed. {message}",
+                this
+            );
         }
 
         /// <summary>
