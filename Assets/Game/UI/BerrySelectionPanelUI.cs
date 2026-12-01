@@ -25,7 +25,7 @@ namespace Game.UI
             [SerializeField] private Image icon;
             [SerializeField] private TMP_Text amountLabel;
             [SerializeField] private Image selectionHighlight;
-
+            [SerializeField] private BerryArcLayout arcLayout;
             public BerryType BerryType => berryType;
 
             public GameObject SlotRoot => slotRoot;
