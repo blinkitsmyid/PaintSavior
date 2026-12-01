@@ -5,6 +5,7 @@ using UnityEngine;
 
 namespace Game.Paint
 {
+    [DefaultExecutionOrder(-100)]
     public sealed class SheepPaintController : MonoBehaviour, IPaintReceiver
     {
         [Header("Paint")]
@@ -14,10 +15,13 @@ namespace Game.Paint
 
         [Header("Paint Surface")]
         [SerializeField] private MeshCollider paintSurfaceCollider;
+        [SerializeField] private SkinnedMeshRenderer paintSurfaceRenderer;
+        [Tooltip("Переходный fallback для статичных моделей без рига.")]
         [SerializeField] private MeshFilter paintSurfaceMeshFilter;
 
         private readonly Dictionary<SheepSide, SidePaintState> _sides = new();
         private readonly List<PaintBlobData> _blobsInOrder = new();
+        private Mesh _bakedPaintSurfaceMesh;
 
         private int _nextBlobSequence = 1;
 
@@ -60,7 +64,18 @@ namespace Game.Paint
         }
 
         /// <summary>
-        /// Находит меш поверхности и назначает его неконвексному MeshCollider для получения textureCoord.
+        /// Запекает текущую позу SkinnedMeshRenderer до физических запросов следующего порядка Update.
+        /// </summary>
+        private void Update()
+        {
+            if (paintSurfaceRenderer != null)
+            {
+                BakeSkinnedSurfaceCollider();
+            }
+        }
+
+        /// <summary>
+        /// Находит skinned или статичный меш поверхности и подготавливает неконвексный MeshCollider для получения textureCoord.
         /// </summary>
         private void EnsureSurfaceCollider()
         {
@@ -74,6 +89,12 @@ namespace Game.Paint
             }
 
             paintSurfaceCollider.convex = false;
+            if (paintSurfaceRenderer == null)
+            {
+                paintSurfaceRenderer =
+                    FindActiveSkinnedMeshRenderer();
+            }
+
             RefreshSurfaceCollider();
         }
 
@@ -84,6 +105,13 @@ namespace Game.Paint
         {
             if (paintSurfaceCollider == null)
             {
+                return;
+            }
+
+            if (paintSurfaceRenderer != null)
+            {
+                PrepareSkinnedSurfaceCollider();
+                BakeSkinnedSurfaceCollider();
                 return;
             }
 
@@ -109,6 +137,91 @@ namespace Game.Paint
                 activeMeshFilter.transform.localRotation;
             paintSurfaceCollider.transform.localScale =
                 activeMeshFilter.transform.localScale;
+        }
+
+        /// <summary>
+        /// Подключает коллайдер к Transform skinned-меша, чтобы baked-вершины совпадали с его локальными координатами.
+        /// </summary>
+        private void PrepareSkinnedSurfaceCollider()
+        {
+            if (paintSurfaceCollider == null ||
+                paintSurfaceRenderer == null)
+            {
+                return;
+            }
+
+            Transform colliderTransform =
+                paintSurfaceCollider.transform;
+
+            if (colliderTransform.parent !=
+                paintSurfaceRenderer.transform)
+            {
+                colliderTransform.SetParent(
+                    paintSurfaceRenderer.transform,
+                    false
+                );
+            }
+
+            colliderTransform.localPosition = Vector3.zero;
+            colliderTransform.localRotation = Quaternion.identity;
+            colliderTransform.localScale = Vector3.one;
+        }
+
+        /// <summary>
+        /// Запекает текущую деформированную позу в MeshCollider для точного попадания по анимированному телу.
+        /// </summary>
+        private void BakeSkinnedSurfaceCollider()
+        {
+            if (paintSurfaceCollider == null ||
+                paintSurfaceRenderer == null ||
+                paintSurfaceRenderer.sharedMesh == null)
+            {
+                return;
+            }
+
+            if (_bakedPaintSurfaceMesh == null)
+            {
+                _bakedPaintSurfaceMesh =
+                    new Mesh
+                    {
+                        name = $"{name}_PaintSurfaceBakedMesh"
+                    };
+            }
+
+            paintSurfaceRenderer.BakeMesh(
+                _bakedPaintSurfaceMesh
+            );
+
+            paintSurfaceCollider.sharedMesh = null;
+            paintSurfaceCollider.sharedMesh =
+                _bakedPaintSurfaceMesh;
+        }
+
+        /// <summary>
+        /// Находит активный SkinnedMeshRenderer среди дочерних объектов и исключает сам paint-коллайдер.
+        /// </summary>
+        private SkinnedMeshRenderer FindActiveSkinnedMeshRenderer()
+        {
+            SkinnedMeshRenderer[] renderers =
+                GetComponentsInChildren<SkinnedMeshRenderer>(true);
+
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                SkinnedMeshRenderer candidate = renderers[i];
+
+                if (candidate.gameObject == paintSurfaceCollider.gameObject)
+                {
+                    continue;
+                }
+
+                if (candidate.gameObject.activeInHierarchy &&
+                    candidate.sharedMesh != null)
+                {
+                    return candidate;
+                }
+            }
+
+            return null;
         }
 
         /// <summary>
@@ -291,6 +404,18 @@ namespace Game.Paint
                     _blobsInOrder[_blobsInOrder.Count - 1].Sequence;
 
                 RemoveBlob(sequence);
+            }
+        }
+
+        /// <summary>
+        /// Освобождает временный baked-меш после уничтожения контроллера.
+        /// </summary>
+        private void OnDestroy()
+        {
+            if (_bakedPaintSurfaceMesh != null)
+            {
+                Destroy(_bakedPaintSurfaceMesh);
+                _bakedPaintSurfaceMesh = null;
             }
         }
 

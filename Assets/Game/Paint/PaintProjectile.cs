@@ -261,6 +261,15 @@ namespace Game.Paint
                     typeof(IPaintReceiver)
                 ) as IPaintReceiver;
 
+            Debug.Log(
+                $"Projectile collision | Collider: {hit.collider.name} " +
+                $"({hit.collider.GetType().Name}) | " +
+                $"Layer: {LayerMask.LayerToName(hit.collider.gameObject.layer)} " +
+                $"| Receiver: {receiver?.GetType().Name ?? "none"} | " +
+                $"Point: {hit.point}",
+                hit.collider
+            );
+
             if (receiver == null)
             {
                 Destroy(gameObject);
