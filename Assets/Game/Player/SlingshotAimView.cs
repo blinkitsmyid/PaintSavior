@@ -131,6 +131,14 @@ namespace Game.Player
                     equipment.IsSlingshotEquipped);
 
             SetBandsEnabled(shouldShowBands);
+        }
+
+        /// <summary>
+        /// Обновляет мировые концы резинок после перемещения игрока, камеры и обоймы в текущем кадре.
+        /// Это предотвращает визуальное отставание LineRenderer от точек крепления.
+        /// </summary>
+        private void LateUpdate()
+        {
             UpdateBandPositions();
         }
 

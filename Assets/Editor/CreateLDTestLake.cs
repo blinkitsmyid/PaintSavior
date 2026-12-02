@@ -120,14 +120,7 @@ public static class CreateLDTestLake
             AssetDatabase.CreateAsset(material, MaterialPath);
         }
         material.shader = shader;
-        material.SetColor("_DeepColor", new Color(0.035f, 0.22f, 0.38f, 1f));
-        material.SetColor("_ShallowColor", new Color(0.16f, 0.62f, 0.74f, 1f));
-        material.SetColor("_FoamColor", new Color(0.90f, 0.97f, 0.95f, 1f));
-        material.SetFloat("_Opacity", 0.94f);
-        material.SetFloat("_WaveAmplitude", 0.055f);
-        material.SetFloat("_WaveFrequency", 0.24f);
-        material.SetFloat("_WaveSpeed", 0.35f);
-        material.SetFloat("_FoamWidth", 0.085f);
+        material.SetTexture("_SkyPanorama", AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Skybox/LD_Test_Sky.png"));
         material.renderQueue = 3000;
         material.enableInstancing = true;
         EditorUtility.SetDirty(material);

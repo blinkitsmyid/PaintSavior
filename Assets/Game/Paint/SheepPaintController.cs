@@ -20,6 +20,9 @@ namespace Game.Paint
         [SerializeField] private SkinnedMeshRenderer paintSurfaceRenderer;
         [Tooltip("Переходный fallback для статичных моделей без рига.")]
         [SerializeField] private MeshFilter paintSurfaceMeshFilter;
+        [Tooltip("Локальный масштаб коллайдера относительно активного визуального меша.")]
+        [SerializeField] private Vector3 paintSurfaceColliderScale =
+            Vector3.one;
 
         private readonly Dictionary<SheepSide, SidePaintState> _sides = new();
         private readonly List<PaintBlobData> _blobsInOrder = new();
@@ -264,7 +267,7 @@ namespace Game.Paint
             paintSurfaceCollider.transform.localRotation =
                 Quaternion.identity;
             paintSurfaceCollider.transform.localScale =
-                Vector3.one;
+                paintSurfaceColliderScale;
         }
 
         /// <summary>
@@ -292,7 +295,7 @@ namespace Game.Paint
 
             colliderTransform.localPosition = Vector3.zero;
             colliderTransform.localRotation = Quaternion.identity;
-            colliderTransform.localScale = Vector3.one;
+            colliderTransform.localScale = paintSurfaceColliderScale;
         }
 
         /// <summary>

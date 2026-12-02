@@ -22,11 +22,14 @@ Shader "Colourfur/Stylized Grass"
             Tags { "LightMode"="UniversalForward" }
 
             HLSLPROGRAM
+            #pragma target 3.0
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma multi_compile_instancing
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _SHADOWS_SOFT
+            #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
@@ -56,6 +59,8 @@ Shader "Colourfur/Stylized Grass"
                 float3 positionWS : TEXCOORD0;
                 float3 normalWS : TEXCOORD1;
                 float2 uv : TEXCOORD2;
+                float4 shadowCoord : TEXCOORD3;
+                half fogFactor : TEXCOORD4;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -78,6 +83,8 @@ Shader "Colourfur/Stylized Grass"
                 output.positionWS = positionWS;
                 output.positionCS = TransformWorldToHClip(positionWS);
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
+                output.shadowCoord = TransformWorldToShadowCoord(positionWS);
+                output.fogFactor = ComputeFogFactor(output.positionCS.z);
                 output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
                 return output;
             }
@@ -88,11 +95,20 @@ Shader "Colourfur/Stylized Grass"
                 half4 texel = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv) * _Tint;
                 clip(texel.a - _Cutoff);
 
-                Light mainLight = GetMainLight();
+                Light mainLight = GetMainLight(input.shadowCoord);
                 half3 normalWS = normalize(input.normalWS);
                 half diffuse = saturate(dot(normalWS, mainLight.direction));
                 half3 ambient = SampleSH(normalWS);
-                half3 lit = texel.rgb * (ambient + mainLight.color * (0.38h + diffuse * 0.62h));
+                half3 lit = texel.rgb * (ambient + mainLight.color * mainLight.shadowAttenuation * (0.38h + diffuse * 0.62h));
+                #if defined(_ADDITIONAL_LIGHTS)
+                    uint pixelLightCount = GetAdditionalLightsCount();
+                    LIGHT_LOOP_BEGIN(pixelLightCount)
+                        Light light = GetAdditionalLight(lightIndex, input.positionWS);
+                        half additionalDiffuse = saturate(dot(normalWS, light.direction));
+                        lit += texel.rgb * light.color * light.distanceAttenuation * light.shadowAttenuation * additionalDiffuse;
+                    LIGHT_LOOP_END
+                #endif
+                lit = MixFog(lit, input.fogFactor);
                 return half4(lit, 1.0h);
             }
             ENDHLSL
@@ -107,9 +123,11 @@ Shader "Colourfur/Stylized Grass"
             ColorMask 0
 
             HLSLPROGRAM
+            #pragma target 3.0
             #pragma vertex ShadowVert
             #pragma fragment ShadowFrag
             #pragma multi_compile_instancing
+            #pragma multi_compile _ _ALPHATEST_ON
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
 

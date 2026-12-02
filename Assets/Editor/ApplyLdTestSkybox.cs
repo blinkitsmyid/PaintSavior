@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.Rendering;
+
 
 public static class ApplyLdTestSkybox
 {
@@ -152,37 +152,24 @@ public static class ApplyLdTestSkybox
         }
 
         if (material.HasProperty("_MainTex")) material.SetTexture("_MainTex", texture);
-        if (material.HasProperty("_Tint")) material.SetColor("_Tint", new Color(0.82f, 0.9f, 1f, 1f));
-        if (material.HasProperty("_Exposure")) material.SetFloat("_Exposure", 0.6f);
+        if (material.HasProperty("_Tint")) material.SetColor("_Tint", new Color(0.55f, 0.54f, 0.52f, 1f));
+        if (material.HasProperty("_Exposure")) material.SetFloat("_Exposure", 1.0f);
         if (material.HasProperty("_Rotation")) material.SetFloat("_Rotation", 0f);
         if (material.HasProperty("_Mapping")) material.SetFloat("_Mapping", 1f);
         if (material.HasProperty("_ImageType")) material.SetFloat("_ImageType", 0f);
         material.DisableKeyword("_MAPPING_6_FRAMES_LAYOUT");
 
         RenderSettings.skybox = material;
-        RenderSettings.ambientMode = AmbientMode.Skybox;
-        RenderSettings.ambientIntensity = 0.55f;
-        RenderSettings.reflectionIntensity = 0.65f;
-        var sun = UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None)
-            .FirstOrDefault(light => light.type == LightType.Directional);
-        if (sun != null)
-        {
-            sun.intensity = 1.15f;
-            sun.bounceIntensity = 0.7f;
-            sun.useColorTemperature = true;
-            sun.colorTemperature = 6000f;
-            sun.color = Color.white;
-            sun.shadows = LightShadows.Soft;
-            sun.shadowStrength = 0.8f;
-            RenderSettings.sun = sun;
-        }
-
+        var environment = scene.GetRootGameObjects()
+            .SelectMany(root => root.GetComponentsInChildren<LDLevelEnvironment>(true))
+            .FirstOrDefault();
+        if (environment != null) environment.Apply();
         EditorUtility.SetDirty(material);
         AssetDatabase.SaveAssets();
-        DynamicGI.UpdateEnvironment();
+
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
         SceneView.RepaintAll();
-        Debug.Log("Applied the blue cloudy panoramic skybox to LD_test.");
+        Debug.Log("Applied the warm dawn sky, low-angle sun, softer shadows and lifted ambient fill to LD_test.");
     }
 }
