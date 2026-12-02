@@ -43,6 +43,8 @@ Shader "Colourfur/Stylized Lake Water"
             SAMPLER(sampler_SkyPanorama);
 
             CBUFFER_START(UnityPerMaterial)
+                float4 _PondLightPosition;
+                half4 _PondLightRadiance;
                 float4 _DeepColor;
                 float4 _ShallowColor;
                 float4 _FoamColor;
@@ -150,6 +152,14 @@ Shader "Colourfur/Stylized Lake Water"
                 half3 waterColor = lerp(_DeepColor.rgb, _ShallowColor.rgb, depthBlend);
                 waterColor *= 1 + fine * 0.015;
                 waterColor = lerp(waterColor, reflection, _ReflectionStrength * (0.35 + 0.65 * grazing * grazing));
+                float3 toSource = _PondLightPosition.xyz - input.positionWS;
+                float dist2 = max(dot(toSource, toSource), 0.001);
+                float3 lightDir = toSource * rsqrt(dist2);
+                float alignment = saturate(dot(direction, lightDir));
+                float glow = exp2(-max(0, 1 - alignment) * 0.42 * min(dist2, 650));
+                float pool = saturate(1 - sqrt(dist2) / max(_PondLightPosition.w, 0.01));
+                waterColor += _PondLightRadiance.rgb * (0.075 * glow * (0.8 + 0.2 * fine) + 0.011 * pool * pool);
+
                 float foamStart = 1.0 - _FoamWidth + radialNoise;
                 float foam = smoothstep(foamStart, foamStart + 0.026, radius);
                 waterColor = lerp(waterColor, _FoamColor.rgb, foam * 0.22);

@@ -24,10 +24,7 @@ public sealed class LDLevelEnvironment : MonoBehaviour
         RenderSettings.ambientGroundColor = new Color(0.39f, 0.42f, 0.31f);
         RenderSettings.ambientIntensity = ambientIntensity;
         RenderSettings.reflectionIntensity = reflectionIntensity;
-        RenderSettings.fog = true;
-        RenderSettings.fogMode = FogMode.ExponentialSquared;
-        RenderSettings.fogColor = new Color(0.69f, 0.82f, 0.88f, 1f);
-        RenderSettings.fogDensity = 0.0041f;
+        RenderSettings.fog = false;
 
         if (sun != null)
         {
