@@ -6,13 +6,17 @@ using Game.VFX;
 namespace Game.Items
 {
     /// <summary>
-    /// Представляет куст, который добавляет ягоды в инвентарь игрока без изменения своего внешнего вида.
+    /// Представляет куст с настраиваемым визуальным запасом ягод и добавляет их в инвентарь игрока.
     /// </summary>
     public sealed class BerryBush : MonoBehaviour
     {
         [Header("Berry")]
         [SerializeField] private BerryType berryType = BerryType.Red;
         [SerializeField, Min(1)] private int berriesPerCollection = 1;
+
+        [Header("Visual Stock")]
+        [Tooltip("Модели ягод на кусте в порядке их исчезновения. Пустой список сохраняет прежнее бесконечное поведение куста.")]
+        [SerializeField] private GameObject[] berryVisuals;
 
         [Header("Collection Feedback")]
         [SerializeField] private AudioSource collectionAudioSource;
@@ -59,10 +63,24 @@ namespace Game.Items
                 return false;
             }
 
+            int availableVisualBerryCount =
+                GetAvailableVisualBerryCount();
+
+            if (availableVisualBerryCount == 0)
+            {
+                return false;
+            }
+
+            int requestedAmount =
+                Mathf.Min(
+                    Mathf.Max(1, berriesPerCollection),
+                    availableVisualBerryCount
+                );
+
             bool collected =
                 inventory.TryAddBerry(
                     berryType,
-                    Mathf.Max(1, berriesPerCollection),
+                    requestedAmount,
                     out int addedAmount
                 );
 
@@ -71,8 +89,74 @@ namespace Game.Items
                 return false;
             }
 
+            DeactivateCollectedVisuals(addedAmount);
             PlayCollectionFeedback();
             return true;
+        }
+
+        /// <summary>
+        /// Возвращает число доступных моделей ягод или неограниченное значение для старого куста без визуального запаса.
+        /// </summary>
+        private int GetAvailableVisualBerryCount()
+        {
+            if (!UsesVisualStock())
+            {
+                return int.MaxValue;
+            }
+
+            int availableCount = 0;
+
+            for (int index = 0; index < berryVisuals.Length; index++)
+            {
+                GameObject berryVisual =
+                    berryVisuals[index];
+
+                if (berryVisual != null && berryVisual.activeInHierarchy)
+                {
+                    availableCount++;
+                }
+            }
+
+            return availableCount;
+        }
+
+        /// <summary>
+        /// Выключает столько активных моделей ягод, сколько экземпляров было успешно добавлено в инвентарь.
+        /// </summary>
+        private void DeactivateCollectedVisuals(
+            int collectedAmount)
+        {
+            if (!UsesVisualStock() || collectedAmount <= 0)
+            {
+                return;
+            }
+
+            int remainingAmount =
+                collectedAmount;
+
+            for (int index = 0;
+                 index < berryVisuals.Length && remainingAmount > 0;
+                 index++)
+            {
+                GameObject berryVisual =
+                    berryVisuals[index];
+
+                if (berryVisual == null || !berryVisual.activeInHierarchy)
+                {
+                    continue;
+                }
+
+                berryVisual.SetActive(false);
+                remainingAmount--;
+            }
+        }
+
+        /// <summary>
+        /// Определяет, настроен ли для куста конечный запас через список моделей ягод.
+        /// </summary>
+        private bool UsesVisualStock()
+        {
+            return berryVisuals != null && berryVisuals.Length > 0;
         }
 
         /// <summary>
