@@ -34,9 +34,13 @@ namespace Game.Player
         [SerializeField] private Renderer[] visualRenderers;
 
         [Header("Berry Colors")]
-        [SerializeField] private Color redColor = Color.red;
-        [SerializeField] private Color blueColor = Color.blue;
-        [SerializeField] private Color yellowColor = Color.yellow;
+        [SerializeField] private Color redColor = new Color(0.9843137f, 0.454902f, 0.43137255f, 1f);
+        [SerializeField] private Color blueColor = new Color(0.44313726f, 0.5921569f, 0.9764706f, 1f);
+        [SerializeField] private Color yellowColor = new Color(0.99215686f, 0.8235294f, 0.3137255f, 1f);
+        [SerializeField] private Color greenColor = new Color(0.69803923f, 0.88235295f, 0.4f, 1f);
+        [SerializeField] private Color cyanColor = new Color(0.627451f, 0.84313726f, 0.98039216f, 1f);
+        [SerializeField] private Color pinkColor = new Color(0.9882353f, 0.64705884f, 0.78039217f, 1f);
+        [SerializeField] private Color purpleColor = new Color(0.7921569f, 0.5764706f, 0.92156863f, 1f);
 
         private MaterialPropertyBlock _propertyBlock;
         private bool _lastAimingState;
@@ -254,6 +258,10 @@ namespace Game.Player
             {
                 BerryType.Blue => blueColor,
                 BerryType.Yellow => yellowColor,
+                BerryType.Green => greenColor,
+                BerryType.Cyan => cyanColor,
+                BerryType.Pink => pinkColor,
+                BerryType.Purple => purpleColor,
                 _ => redColor
             };
         }

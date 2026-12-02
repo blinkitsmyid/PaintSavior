@@ -17,7 +17,7 @@ namespace Game.Items
         [SerializeField, Min(20)] private float lineHeight = 24f;
         [SerializeField, Min(100)] private float labelWidth = 240f;
 
-        private readonly string[] _lines = new string[4];
+        private readonly string[] _lines = new string[8];
         private GUIStyle _style;
 
         /// <summary>
@@ -114,10 +114,26 @@ namespace Game.Items
             _lines[3] =
                 $"Yellow: {inventory.GetAmount(BerryType.Yellow)} / " +
                 $"{inventory.GetCapacity(BerryType.Yellow)}";
+
+            _lines[4] =
+                $"Green: {inventory.GetAmount(BerryType.Green)} / " +
+                $"{inventory.GetCapacity(BerryType.Green)}";
+
+            _lines[5] =
+                $"Cyan: {inventory.GetAmount(BerryType.Cyan)} / " +
+                $"{inventory.GetCapacity(BerryType.Cyan)}";
+
+            _lines[6] =
+                $"Pink: {inventory.GetAmount(BerryType.Pink)} / " +
+                $"{inventory.GetCapacity(BerryType.Pink)}";
+
+            _lines[7] =
+                $"Purple: {inventory.GetAmount(BerryType.Purple)} / " +
+                $"{inventory.GetCapacity(BerryType.Purple)}";
         }
 
         /// <summary>
-        /// Рисует четыре строки отладочного состояния в левом верхнем углу экрана.
+        /// Рисует выбранный тип и семь строк отладочного состояния в левом верхнем углу экрана.
         /// </summary>
         private void OnGUI()
         {

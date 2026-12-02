@@ -115,6 +115,26 @@ namespace Game.Animals.Core
         }
 
         /// <summary>
+        /// Переподключается к Animator активной визуальной модели и восстанавливает её текущие параметры.
+        /// </summary>
+        public void RefreshAnimator()
+        {
+            animator =
+                FindActiveAnimator();
+
+            RefreshParameterCache();
+
+            if (!HasAnimator)
+            {
+                return;
+            }
+
+            SetMoveSpeed(CurrentMoveSpeed);
+            SetAction(CurrentAction);
+            SetMood(CurrentMood);
+        }
+
+        /// <summary>
         /// Устанавливает нормализованную скорость движения и передаёт её Animator.
         /// </summary>
         public void SetMoveSpeed(
@@ -237,7 +257,62 @@ namespace Game.Animals.Core
             }
 
             animator =
-                GetComponentInChildren<Animator>(true);
+                FindActiveAnimator();
+        }
+
+        /// <summary>
+        /// Находит Animator самой глубокой активной визуальной модели с назначенным Controller.
+        /// </summary>
+        private Animator FindActiveAnimator()
+        {
+            Animator[] animators =
+                GetComponentsInChildren<Animator>(true);
+
+            Animator activeAnimator = null;
+            int deepestHierarchyLevel = -1;
+
+            for (int index = 0; index < animators.Length; index++)
+            {
+                Animator candidate =
+                    animators[index];
+
+                if (!candidate.gameObject.activeInHierarchy ||
+                    candidate.runtimeAnimatorController == null)
+                {
+                    continue;
+                }
+
+                int hierarchyLevel =
+                    GetHierarchyLevel(candidate.transform);
+
+                if (hierarchyLevel <= deepestHierarchyLevel)
+                {
+                    continue;
+                }
+
+                activeAnimator = candidate;
+                deepestHierarchyLevel = hierarchyLevel;
+            }
+
+            return activeAnimator;
+        }
+
+        /// <summary>
+        /// Подсчитывает глубину Transform в иерархии для выбора Animator визуального дочернего объекта.
+        /// </summary>
+        private static int GetHierarchyLevel(
+            Transform target)
+        {
+            int level = 0;
+            Transform current = target.parent;
+
+            while (current != null)
+            {
+                level++;
+                current = current.parent;
+            }
+
+            return level;
         }
 
         /// <summary>

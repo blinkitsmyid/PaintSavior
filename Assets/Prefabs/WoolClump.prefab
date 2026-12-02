@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8111934436000298072}
   - component: {fileID: 5110150061063609837}
   m_Layer: 0
-  m_Name: Sphere
+  m_Name: Fur
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 30.000002, y: 30.000002, z: 30.000002}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 7331711738340229018}
@@ -40,7 +40,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1959838282716298571}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: -8524547844719368960, guid: 183cb92a105d4935a706384bd7037f5d, type: 3}
 --- !u!23 &5110150061063609837
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -66,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -876546973899608171, guid: a2407126e3372f64cacb75ed466a5621, type: 3}
+  - {fileID: 2100000, guid: 2013f163b282f6f4cad9d99a4d18349e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -143,8 +143,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Radius: 0.22579494
+  m_Center: {x: 0, y: -0.01778084, z: 0}
 --- !u!114 &6838697966928475064
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -158,9 +158,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Items.WoolClumpPickup
   sourceStage: 2
-  woolColor: {r: 0.6037736, g: 0.49554998, b: 0.49554998, a: 1}
+  woolColor: {r: 1, g: 1, b: 1, a: 1}
   woolItemDefinition: {fileID: 11400000, guid: 5a13c7e9b2464d0f8a1c3e6b9d527401, type: 2}
   visualRoot: {fileID: 7331711738340229018}
+  visualPalette: {fileID: 11400000, guid: 7f3c1a9d5e8b4c20a6d7e9f102345678, type: 2}
   attractionSpeed: 8
   collectionDistance: 0.1
   logSuccessfulPickup: 1

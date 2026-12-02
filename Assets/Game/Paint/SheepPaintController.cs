@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 using UnityEngine;
 
+using Game.Sheep.AI;
+
 namespace Game.Paint
 {
     [DefaultExecutionOrder(-100)]
@@ -22,6 +24,7 @@ namespace Game.Paint
         private readonly Dictionary<SheepSide, SidePaintState> _sides = new();
         private readonly List<PaintBlobData> _blobsInOrder = new();
         private Mesh _bakedPaintSurfaceMesh;
+        private SheepWoolGrowth _woolGrowth;
         private bool _surfaceWarningLogged;
         private bool _surfaceBakeLogged;
 
@@ -52,7 +55,8 @@ namespace Game.Paint
 
             ApplyPaint(
                 hit,
-                impact.Color
+                impact.Color,
+                impact.PullStrength
             );
         }
 
@@ -61,8 +65,49 @@ namespace Game.Paint
         /// </summary>
         private void Awake()
         {
+            _woolGrowth =
+                GetComponent<SheepWoolGrowth>();
+
             InitializeSides();
             EnsureSurfaceCollider();
+        }
+
+        /// <summary>
+        /// Повторно определяет активную визуальную модель после инициализации стадии шерсти и заполняет её collider.
+        /// </summary>
+        private void Start()
+        {
+            RefreshActivePaintSurface();
+        }
+
+        /// <summary>
+        /// Подписывается на смену визуальной стадии, чтобы обновлять поверхность покраски вместе с шерстью.
+        /// </summary>
+        private void OnEnable()
+        {
+            if (_woolGrowth == null)
+            {
+                _woolGrowth =
+                    GetComponent<SheepWoolGrowth>();
+            }
+
+            if (_woolGrowth != null)
+            {
+                _woolGrowth.StageChanged +=
+                    OnWoolStageChanged;
+            }
+        }
+
+        /// <summary>
+        /// Отписывается от смены визуальной стадии перед отключением контроллера.
+        /// </summary>
+        private void OnDisable()
+        {
+            if (_woolGrowth != null)
+            {
+                _woolGrowth.StageChanged -=
+                    OnWoolStageChanged;
+            }
         }
 
         /// <summary>
@@ -85,6 +130,55 @@ namespace Game.Paint
             {
                 BakeSkinnedSurfaceCollider();
             }
+        }
+
+        /// <summary>
+        /// Переподключает коллайдер и UV-поверхность к новой активной модели шерсти после смены стадии.
+        /// </summary>
+        private void OnWoolStageChanged(
+            WoolGrowthStage previousStage,
+            WoolGrowthStage nextStage)
+        {
+            RefreshActivePaintSurface();
+        }
+
+        /// <summary>
+        /// Выбирает активный skinned или статичный меш и синхронизирует с ним единственный paint collider.
+        /// </summary>
+        private void RefreshActivePaintSurface()
+        {
+            SkinnedMeshRenderer activeRenderer =
+                FindActiveSkinnedMeshRenderer();
+
+            if (activeRenderer != null)
+            {
+                if (paintSurfaceRenderer != activeRenderer)
+                {
+                    paintSurfaceRenderer =
+                        activeRenderer;
+                    _surfaceBakeLogged = false;
+                }
+
+                RefreshSurfaceCollider();
+                return;
+            }
+
+            MeshFilter activeMeshFilter =
+                FindActiveMeshFilter();
+
+            if (activeMeshFilter != null)
+            {
+                paintSurfaceRenderer =
+                    null;
+                paintSurfaceMeshFilter =
+                    activeMeshFilter;
+                RefreshSurfaceCollider();
+                return;
+            }
+
+            LogSurfaceWarning(
+                "No active SkinnedMeshRenderer or MeshFilter was found."
+            );
         }
 
         /// <summary>
@@ -151,14 +245,26 @@ namespace Game.Paint
                 return;
             }
 
+            Transform meshTransform =
+                activeMeshFilter.transform;
+
+            if (paintSurfaceCollider.transform.parent !=
+                meshTransform)
+            {
+                paintSurfaceCollider.transform.SetParent(
+                    meshTransform,
+                    false
+                );
+            }
+
             paintSurfaceCollider.sharedMesh = null;
             paintSurfaceCollider.sharedMesh = activeMeshFilter.sharedMesh;
             paintSurfaceCollider.transform.localPosition =
-                activeMeshFilter.transform.localPosition;
+                Vector3.zero;
             paintSurfaceCollider.transform.localRotation =
-                activeMeshFilter.transform.localRotation;
+                Quaternion.identity;
             paintSurfaceCollider.transform.localScale =
-                activeMeshFilter.transform.localScale;
+                Vector3.one;
         }
 
         /// <summary>
@@ -265,7 +371,8 @@ namespace Game.Paint
             {
                 SkinnedMeshRenderer candidate = renderers[i];
 
-                if (candidate.gameObject == paintSurfaceCollider.gameObject)
+                if (paintSurfaceCollider != null &&
+                    candidate.gameObject == paintSurfaceCollider.gameObject)
                 {
                     continue;
                 }
@@ -292,7 +399,8 @@ namespace Game.Paint
             {
                 MeshFilter meshFilter = meshFilters[i];
 
-                if (meshFilter.gameObject == paintSurfaceCollider.gameObject)
+                if (paintSurfaceCollider != null &&
+                    meshFilter.gameObject == paintSurfaceCollider.gameObject)
                 {
                     continue;
                 }
@@ -322,19 +430,45 @@ namespace Game.Paint
         }
 
         /// <summary>
-        /// Принимает попадание, создаёт пятно с новым глобальным порядком и уведомляет подписчиков.
+        /// Принимает попадание через старый контракт, используя максимальную силу натяжения для размера пятна.
         /// </summary>
         public void ApplyPaint(
             PaintHit hit,
             Color color)
         {
+            ApplyPaint(
+                hit,
+                color,
+                1f
+            );
+        }
+
+        /// <summary>
+        /// Принимает попадание, рассчитывает размер пятна по силе натяжения и уведомляет подписчиков.
+        /// </summary>
+        public void ApplyPaint(
+            PaintHit hit,
+            Color color,
+            float pullStrength)
+        {
             PaintHitReceived?.Invoke(hit, color);
 
             SheepSide side = hit.Side;
 
-            float size = UnityEngine.Random.Range(
+            float safeMinBlobSize = Mathf.Min(
                 minBlobSize,
                 maxBlobSize
+            );
+
+            float safeMaxBlobSize = Mathf.Max(
+                minBlobSize,
+                maxBlobSize
+            );
+
+            float size = Mathf.Lerp(
+                safeMinBlobSize,
+                safeMaxBlobSize,
+                Mathf.Clamp01(pullStrength)
             );
 
             float rotation = UnityEngine.Random.Range(

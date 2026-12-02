@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 using Game.Animals.Core;
 
@@ -18,11 +19,16 @@ namespace Game.Sheep.AI
         [Tooltip("Универсальный компонент, передающий логические команды Animator.")]
         [SerializeField] private AnimalAnimationPresenter animationPresenter;
 
+        [Tooltip("NavMeshAgent, фактическая скорость которого управляет анимацией движения.")]
+        [SerializeField] private NavMeshAgent agent;
+
+        private SheepWoolGrowth _woolGrowth;
+
         [Header("Movement Animation")]
-        [Tooltip("Нормализованная скорость для состояния Wandering и движения к потребности.")]
+        [Tooltip("Множитель параметра движения Animator для обычного перемещения.")]
         [SerializeField, Range(0f, 1f)] private float walkAnimationSpeed = 0.5f;
 
-        [Tooltip("Нормализованная скорость для испуганного бегства.")]
+        [Tooltip("Множитель параметра движения Animator для испуганного бегства.")]
         [SerializeField, Range(0f, 1f)] private float runAnimationSpeed = 1f;
 
         /// <summary>
@@ -41,6 +47,15 @@ namespace Game.Sheep.AI
                 animationPresenter =
                     GetComponent<AnimalAnimationPresenter>();
             }
+
+            if (agent == null)
+            {
+                agent =
+                    GetComponent<NavMeshAgent>();
+            }
+
+            _woolGrowth =
+                GetComponent<SheepWoolGrowth>();
         }
 
         /// <summary>
@@ -48,17 +63,21 @@ namespace Game.Sheep.AI
         /// </summary>
         private void OnEnable()
         {
-            if (sheepBrain == null)
+            if (sheepBrain != null)
             {
-                return;
+                sheepBrain.StateChanged +=
+                    OnStateChanged;
+                sheepBrain.FriendlyChanged +=
+                    OnFriendlyChanged;
+                sheepBrain.PetPerformed +=
+                    OnPetPerformed;
             }
 
-            sheepBrain.StateChanged +=
-                OnStateChanged;
-            sheepBrain.FriendlyChanged +=
-                OnFriendlyChanged;
-            sheepBrain.PetPerformed +=
-                OnPetPerformed;
+            if (_woolGrowth != null)
+            {
+                _woolGrowth.StageChanged +=
+                    OnWoolStageChanged;
+            }
         }
 
         /// <summary>
@@ -66,7 +85,20 @@ namespace Game.Sheep.AI
         /// </summary>
         private void Start()
         {
+            if (animationPresenter != null)
+            {
+                animationPresenter.RefreshAnimator();
+            }
+
             RefreshFromBrain();
+        }
+
+        /// <summary>
+        /// Передаёт Animator фактическую скорость NavMeshAgent, чтобы ходьба включалась при любом перемещении овцы.
+        /// </summary>
+        private void Update()
+        {
+            ApplyMovementAnimation();
         }
 
         /// <summary>
@@ -74,17 +106,21 @@ namespace Game.Sheep.AI
         /// </summary>
         private void OnDisable()
         {
-            if (sheepBrain == null)
+            if (sheepBrain != null)
             {
-                return;
+                sheepBrain.StateChanged -=
+                    OnStateChanged;
+                sheepBrain.FriendlyChanged -=
+                    OnFriendlyChanged;
+                sheepBrain.PetPerformed -=
+                    OnPetPerformed;
             }
 
-            sheepBrain.StateChanged -=
-                OnStateChanged;
-            sheepBrain.FriendlyChanged -=
-                OnFriendlyChanged;
-            sheepBrain.PetPerformed -=
-                OnPetPerformed;
+            if (_woolGrowth != null)
+            {
+                _woolGrowth.StageChanged -=
+                    OnWoolStageChanged;
+            }
         }
 
         /// <summary>
@@ -124,6 +160,22 @@ namespace Game.Sheep.AI
         }
 
         /// <summary>
+        /// Переподключает Animator к активной модели после смены стадии шерсти.
+        /// </summary>
+        private void OnWoolStageChanged(
+            WoolGrowthStage previousStage,
+            WoolGrowthStage nextStage)
+        {
+            if (animationPresenter == null)
+            {
+                return;
+            }
+
+            animationPresenter.RefreshAnimator();
+            RefreshFromBrain();
+        }
+
+        /// <summary>
         /// Синхронизирует действие и настроение с текущими данными SheepBrain.
         /// </summary>
         private void RefreshFromBrain()
@@ -152,14 +204,9 @@ namespace Game.Sheep.AI
 
             AnimalAnimationAction action =
                 AnimalAnimationAction.None;
-            float speed = 0f;
 
             switch (state)
             {
-                case SheepStateId.Wandering:
-                case SheepStateId.SeekingWater:
-                    speed = walkAnimationSpeed;
-                    break;
                 case SheepStateId.Eating:
                     action = AnimalAnimationAction.Eat;
                     break;
@@ -169,9 +216,6 @@ namespace Game.Sheep.AI
                 case SheepStateId.Resting:
                     action = AnimalAnimationAction.Rest;
                     break;
-                case SheepStateId.ScaredRun:
-                    speed = runAnimationSpeed;
-                    break;
                 case SheepStateId.Washing:
                     action = AnimalAnimationAction.Wash;
                     break;
@@ -180,8 +224,44 @@ namespace Game.Sheep.AI
                     break;
             }
 
-            animationPresenter.SetMoveSpeed(speed);
             animationPresenter.SetAction(action);
+        }
+
+        /// <summary>
+        /// Преобразует текущую скорость NavMeshAgent в параметр движения Animator с учётом режима ходьбы или испуга.
+        /// </summary>
+        private void ApplyMovementAnimation()
+        {
+            if (animationPresenter == null)
+            {
+                return;
+            }
+
+            if (agent == null ||
+                !agent.enabled ||
+                !agent.isOnNavMesh)
+            {
+                animationPresenter.SetMoveSpeed(0f);
+                return;
+            }
+
+            float agentSpeed =
+                Mathf.Max(agent.speed, 0.01f);
+
+            float normalizedVelocity =
+                Mathf.Clamp01(
+                    agent.velocity.magnitude /
+                    agentSpeed
+                );
+
+            float animationSpeed =
+                sheepBrain != null && sheepBrain.IsScared
+                    ? runAnimationSpeed
+                    : walkAnimationSpeed;
+
+            animationPresenter.SetMoveSpeed(
+                normalizedVelocity * animationSpeed
+            );
         }
 
         /// <summary>

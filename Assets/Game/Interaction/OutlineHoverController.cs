@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Game.Interaction
@@ -27,6 +28,16 @@ namespace Game.Interaction
         private QueryTriggerInteraction triggerInteraction = QueryTriggerInteraction.Ignore;
 
         private OutlineTarget _currentTarget;
+
+        /// <summary>
+        /// Возвращает объект, на который в данный момент наведён луч игрока.
+        /// </summary>
+        public OutlineTarget CurrentTarget => _currentTarget;
+
+        /// <summary>
+        /// Сообщает о смене цели наведения; null означает, что подходящая цель отсутствует.
+        /// </summary>
+        public event Action<OutlineTarget> TargetChanged;
 
         /// <summary>
         /// Находит камеру игрока, если она не была назначена в Inspector.
@@ -96,6 +107,8 @@ namespace Game.Interaction
             {
                 _currentTarget.SetHighlighted(true);
             }
+
+            TargetChanged?.Invoke(_currentTarget);
         }
 
         /// <summary>
@@ -111,13 +124,13 @@ namespace Game.Interaction
         /// </summary>
         private void OnDisable()
         {
-            if (_currentTarget == null)
+            if (_currentTarget != null)
             {
-                return;
+                _currentTarget.SetHighlighted(false);
             }
 
-            _currentTarget.SetHighlighted(false);
             _currentTarget = null;
+            TargetChanged?.Invoke(null);
         }
     }
 }

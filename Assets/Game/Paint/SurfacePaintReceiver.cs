@@ -96,11 +96,11 @@ namespace Game.Paint
                     Vector3.forward
                 );
 
-            float size =
-                Random.Range(
-                    Mathf.Min(minBlobSize, maxBlobSize),
-                    Mathf.Max(minBlobSize, maxBlobSize)
-                );
+            float size = Mathf.Lerp(
+                Mathf.Min(minBlobSize, maxBlobSize),
+                Mathf.Max(minBlobSize, maxBlobSize),
+                Mathf.Clamp01(impact.PullStrength)
+            );
 
             instance.Activate(
                 impact.WorldPosition + normal * surfaceOffset,

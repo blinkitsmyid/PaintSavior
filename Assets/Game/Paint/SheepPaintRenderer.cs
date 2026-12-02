@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -8,11 +10,50 @@ namespace Game.Paint
     [RequireComponent(typeof(SheepPaintController))]
     public sealed class SheepPaintRenderer : MonoBehaviour
     {
+        /// <summary>
+        /// Описывает долю одного фактически присутствующего цвета в текущей UV-маске краски.
+        /// </summary>
+        public readonly struct PaintColorCoverage
+        {
+            /// <summary>
+            /// Создаёт неизменяемую запись цвета, числа его пикселей и нормализованной доли.
+            /// </summary>
+            public PaintColorCoverage(
+                Color color,
+                int pixelCount,
+                float normalizedShare)
+            {
+                Color = color;
+                PixelCount = Mathf.Max(0, pixelCount);
+                NormalizedShare = Mathf.Clamp01(normalizedShare);
+            }
+
+            /// <summary>
+            /// Возвращает фактический цвет краски, найденный на поверхности.
+            /// </summary>
+            public Color Color { get; }
+
+            /// <summary>
+            /// Возвращает число окрашенных пикселей, отнесённых к этому цвету.
+            /// </summary>
+            public int PixelCount { get; }
+
+            /// <summary>
+            /// Возвращает долю цвета среди всех окрашенных пикселей в диапазоне от нуля до единицы.
+            /// </summary>
+            public float NormalizedShare { get; }
+        }
+
         private const string CoverageStampShaderName =
             "Hidden/Game/PaintCoverageStamp";
 
         private const string PaintShaderName =
             "Game/Paint/SheepPaint";
+
+        private const int BytesPerPixel = 4;
+        private const int AlphaByteIndex = 3;
+        private const byte AlphaCutoff = 2;
+        private const int ExpectedPaintColorCount = 7;
 
         private static readonly int PaintBlobMaskId =
             Shader.PropertyToID("_PaintBlobMask");
@@ -46,12 +87,24 @@ namespace Game.Paint
         private bool _coverageReadbackInFlight;
         private bool _coverageReadbackQueued;
         private bool _isDestroying;
+        private readonly List<PaintColorCoverage> _colorCoverage =
+            new(ExpectedPaintColorCount);
+        private readonly List<Color32> _trackedPaintColors =
+            new(ExpectedPaintColorCount);
+        private readonly List<int> _trackedColorPixelCounts =
+            new(ExpectedPaintColorCount);
 
         /// <summary>
         /// Возвращает фактический размер текстур, используемый Renderer для маски покраски.
         /// </summary>
         public int PaintTextureSize =>
             Mathf.Max(32, paintTextureSize);
+
+        /// <summary>
+        /// Возвращает актуальное распределение цветов среди уже окрашенных пикселей UV-маски.
+        /// </summary>
+        public IReadOnlyList<PaintColorCoverage> ColorCoverage =>
+            _colorCoverage;
 
         /// <summary>
         /// Находит зависимости и создаёт ресурсы постоянной UV-маски овцы.
@@ -407,6 +460,11 @@ namespace Game.Paint
             ClearRenderTexture(_paintTexture);
             ClearRenderTexture(_paintScratchTexture);
 
+            if (_paintController.BlobsInOrder.Count == 0)
+            {
+                ClearColorCoverage();
+            }
+
             for (int i = 0; i < _paintController.BlobsInOrder.Count; i++)
             {
                 StampBlob(
@@ -540,12 +598,11 @@ namespace Game.Paint
         }
 
         /// <summary>
-        /// Запрашивает асинхронное чтение альфа-канала текущей маски покрытия.
+        /// Запрашивает асинхронное чтение цвета и альфа-канала текущей UV-маски.
         /// </summary>
         private void RequestCoverageReadback()
         {
-            if (_paintCoverage == null ||
-                _paintTexture == null ||
+            if (_paintTexture == null ||
                 _isDestroying)
             {
                 return;
@@ -568,7 +625,7 @@ namespace Game.Paint
         }
 
         /// <summary>
-        /// Обрабатывает результат чтения маски и передаёт рассчитанное покрытие компоненту состояния.
+        /// Обрабатывает результат чтения маски, обновляет доли цветов и передаёт покрытие компоненту состояния.
         /// </summary>
         private void OnCoverageReadbackCompleted(
             AsyncGPUReadbackRequest request)
@@ -576,16 +633,18 @@ namespace Game.Paint
             _coverageReadbackInFlight = false;
 
             if (!_isDestroying &&
-                !request.hasError &&
-                _paintCoverage != null)
+                !request.hasError)
             {
                 var data =
                     request.GetData<byte>();
 
                 float coverage =
-                    CalculateCoverage(data);
+                    UpdateCoverageData(data);
 
-                _paintCoverage.SetCoverage(coverage);
+                if (_paintCoverage != null)
+                {
+                    _paintCoverage.SetCoverage(coverage);
+                }
             }
 
             if (!_coverageReadbackQueued || _isDestroying)
@@ -599,34 +658,197 @@ namespace Game.Paint
         }
 
         /// <summary>
-        /// Вычисляет долю пикселей с ненулевым альфа-каналом в RGBA32-маске.
+        /// Вычисляет общее покрытие и группирует окрашенные пиксели по ближайшему фактическому цвету пятен.
         /// </summary>
-        private static float CalculateCoverage(
+        private float UpdateCoverageData(
             Unity.Collections.NativeArray<byte> data)
         {
-            const int BytesPerPixel = 4;
-            const byte AlphaCutoff = 2;
+            ClearColorCoverage();
+            CollectTrackedPaintColors();
 
-            int pixelCount =
+            int totalPixelCount =
                 data.Length / BytesPerPixel;
 
-            if (pixelCount == 0)
+            if (totalPixelCount == 0)
             {
                 return 0f;
             }
 
-            int coveredPixelCount = 0;
+            int paintedPixelCount = 0;
+            bool hasTrackedPaintColors =
+                _trackedPaintColors.Count > 0;
 
-            for (int i = 3; i < data.Length; i += BytesPerPixel)
+            for (int dataIndex = 0;
+                 dataIndex + AlphaByteIndex < data.Length;
+                 dataIndex += BytesPerPixel)
             {
-                if (data[i] > AlphaCutoff)
+                if (data[dataIndex + AlphaByteIndex] <= AlphaCutoff)
                 {
-                    coveredPixelCount++;
+                    continue;
+                }
+
+                paintedPixelCount++;
+
+                if (!hasTrackedPaintColors)
+                {
+                    continue;
+                }
+
+                Color32 pixelColor =
+                    new Color32(
+                        data[dataIndex],
+                        data[dataIndex + 1],
+                        data[dataIndex + 2],
+                        255
+                    );
+
+                int colorIndex =
+                    FindClosestTrackedColorIndex(pixelColor);
+
+                if (colorIndex < 0)
+                {
+                    continue;
+                }
+
+                _trackedColorPixelCounts[colorIndex]++;
+            }
+
+            if (!hasTrackedPaintColors ||
+                paintedPixelCount == 0)
+            {
+                return paintedPixelCount /
+                    (float)totalPixelCount;
+            }
+
+            for (int colorIndex = 0;
+                 colorIndex < _trackedPaintColors.Count;
+                 colorIndex++)
+            {
+                int colorPixelCount =
+                    _trackedColorPixelCounts[colorIndex];
+
+                if (colorPixelCount == 0)
+                {
+                    continue;
+                }
+
+                _colorCoverage.Add(
+                    new PaintColorCoverage(
+                        _trackedPaintColors[colorIndex],
+                        colorPixelCount,
+                        colorPixelCount /
+                            (float)paintedPixelCount
+                    )
+                );
+            }
+
+            return paintedPixelCount /
+                (float)totalPixelCount;
+        }
+
+        /// <summary>
+        /// Собирает уникальные цвета существующих пятен, которые являются эталонами для анализа маски.
+        /// </summary>
+        private void CollectTrackedPaintColors()
+        {
+            if (_paintController == null)
+            {
+                return;
+            }
+
+            for (int blobIndex = 0;
+                 blobIndex < _paintController.BlobsInOrder.Count;
+                 blobIndex++)
+            {
+                Color32 blobColor =
+                    (Color32)_paintController.BlobsInOrder[
+                        blobIndex
+                    ].Color;
+
+                if (FindTrackedColorIndex(blobColor) >= 0)
+                {
+                    continue;
+                }
+
+                _trackedPaintColors.Add(blobColor);
+                _trackedColorPixelCounts.Add(0);
+            }
+        }
+
+        /// <summary>
+        /// Возвращает индекс точного эталонного цвета или -1, если цвет ещё не был зарегистрирован.
+        /// </summary>
+        private int FindTrackedColorIndex(
+            Color32 color)
+        {
+            for (int colorIndex = 0;
+                 colorIndex < _trackedPaintColors.Count;
+                 colorIndex++)
+            {
+                if (_trackedPaintColors[colorIndex].Equals(color))
+                {
+                    return colorIndex;
                 }
             }
 
-            return coveredPixelCount /
-                (float)pixelCount;
+            return -1;
+        }
+
+        /// <summary>
+        /// Возвращает индекс эталонного цвета с наименьшей квадратичной дистанцией до пикселя маски.
+        /// </summary>
+        private int FindClosestTrackedColorIndex(
+            Color32 pixelColor)
+        {
+            int closestIndex = -1;
+            int closestDistance = int.MaxValue;
+
+            for (int colorIndex = 0;
+                 colorIndex < _trackedPaintColors.Count;
+                 colorIndex++)
+            {
+                int distance =
+                    GetColorDistanceSquared(
+                        pixelColor,
+                        _trackedPaintColors[colorIndex]
+                    );
+
+                if (distance >= closestDistance)
+                {
+                    continue;
+                }
+
+                closestDistance = distance;
+                closestIndex = colorIndex;
+            }
+
+            return closestIndex;
+        }
+
+        /// <summary>
+        /// Вычисляет квадрат расстояния между двумя цветами без создания временных объектов.
+        /// </summary>
+        private static int GetColorDistanceSquared(
+            Color32 first,
+            Color32 second)
+        {
+            int redDifference = first.r - second.r;
+            int greenDifference = first.g - second.g;
+            int blueDifference = first.b - second.b;
+
+            return redDifference * redDifference +
+                greenDifference * greenDifference +
+                blueDifference * blueDifference;
+        }
+
+        /// <summary>
+        /// Очищает предыдущее распределение и буферы анализа перед новым чтением маски.
+        /// </summary>
+        private void ClearColorCoverage()
+        {
+            _colorCoverage.Clear();
+            _trackedPaintColors.Clear();
+            _trackedColorPixelCounts.Clear();
         }
 
         /// <summary>

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 
 using UnityEngine;
 
@@ -9,18 +10,22 @@ using Game.Sheep.AI;
 namespace Game.Items
 {
     /// <summary>
-    /// Создаёт клочки шерсти после стрижки и передаёт им текущие цвета окрашенных сторон овцы.
+    /// Создаёт клочки шерсти после стрижки и распределяет их цвета по площади краски на поверхности овцы.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class SheepWoolDropSpawner : MonoBehaviour
     {
-        private static readonly SheepSide[] SideOrder =
+        /// <summary>
+        /// Хранит промежуточный расчёт количества клочков для одного цвета.
+        /// </summary>
+        private struct ColorAllocation
         {
-            SheepSide.Left,
-            SheepSide.Right,
-            SheepSide.Back,
-            SheepSide.Tail
-        };
+            public Color Color;
+            public float Share;
+            public int Count;
+            public float Remainder;
+            public float TieBreaker;
+        }
 
         [Header("References")]
         [SerializeField] private WoolClumpPickup woolClumpPrefab;
@@ -47,8 +52,13 @@ namespace Game.Items
 
         private SheepWoolGrowth _woolGrowth;
         private SheepPaintController _paintController;
+        private SheepPaintRenderer _paintRenderer;
         private readonly RaycastHit[] _groundHits =
             new RaycastHit[16];
+        private readonly List<Color> _clumpColors =
+            new(4);
+        private readonly List<ColorAllocation> _colorAllocations =
+            new(7);
 
         /// <summary>
         /// Находит компоненты овцы, необходимые для определения стадии и цветов шерсти.
@@ -60,6 +70,9 @@ namespace Game.Items
 
             _paintController =
                 GetComponent<SheepPaintController>();
+
+            _paintRenderer =
+                GetComponent<SheepPaintRenderer>();
 
             if (dropOrigin == null)
             {
@@ -85,11 +98,13 @@ namespace Game.Items
             int clumpCount =
                 _woolGrowth.GetWoolClumpCount(stage);
 
-            for (int i = 0; i < clumpCount; i++)
+            BuildClumpColors(clumpCount);
+
+            for (int i = 0; i < _clumpColors.Count; i++)
             {
                 SpawnClump(
                     stage,
-                    GetClumpColor(i)
+                    _clumpColors[i]
                 );
             }
 
@@ -316,51 +331,184 @@ namespace Game.Items
         }
 
         /// <summary>
-        /// Выбирает цвет клочка по порядку сторон, используя первый окрашенный цвет как запасной.
+        /// Формирует список цветов клочков, пропорциональный площади каждого цвета в UV-маске.
         /// </summary>
-        private Color GetClumpColor(int clumpIndex)
+        private void BuildClumpColors(int clumpCount)
         {
-            Color fallbackColor =
-                FindFirstPaintedColor();
+            _clumpColors.Clear();
 
-            if (_paintController == null)
+            if (clumpCount <= 0)
             {
-                return fallbackColor;
+                return;
             }
 
-            SheepSide side =
-                SideOrder[clumpIndex % SideOrder.Length];
+            if (TryBuildClumpColorsFromCoverage(clumpCount))
+            {
+                ShuffleClumpColors();
+                return;
+            }
 
-            SidePaintState sideState =
-                _paintController.GetSideState(side);
+            Color fallbackColor =
+                FindFallbackPaintColor();
 
-            return sideState != null && sideState.IsPainted
-                ? sideState.CurrentColor
-                : fallbackColor;
+            for (int clumpIndex = 0;
+                 clumpIndex < clumpCount;
+                 clumpIndex++)
+            {
+                _clumpColors.Add(fallbackColor);
+            }
         }
 
         /// <summary>
-        /// Находит первый доступный цвет окрашенной стороны или возвращает белый цвет по умолчанию.
+        /// Распределяет настроенное количество клочков методом наибольшего остатка по рассчитанным долям цветов.
         /// </summary>
-        private Color FindFirstPaintedColor()
+        private bool TryBuildClumpColorsFromCoverage(
+            int clumpCount)
         {
-            if (_paintController == null)
+            if (_paintRenderer == null ||
+                _paintRenderer.ColorCoverage.Count == 0)
+            {
+                return false;
+            }
+
+            _colorAllocations.Clear();
+
+            float totalShare = 0f;
+
+            for (int colorIndex = 0;
+                 colorIndex < _paintRenderer.ColorCoverage.Count;
+                 colorIndex++)
+            {
+                SheepPaintRenderer.PaintColorCoverage coverage =
+                    _paintRenderer.ColorCoverage[colorIndex];
+
+                if (coverage.NormalizedShare <= 0f)
+                {
+                    continue;
+                }
+
+                totalShare += coverage.NormalizedShare;
+
+                _colorAllocations.Add(
+                    new ColorAllocation
+                    {
+                        Color = coverage.Color,
+                        Share = coverage.NormalizedShare,
+                        TieBreaker = Random.value
+                    }
+                );
+            }
+
+            if (_colorAllocations.Count == 0 || totalShare <= 0f)
+            {
+                return false;
+            }
+
+            int assignedClumpCount = 0;
+
+            for (int allocationIndex = 0;
+                 allocationIndex < _colorAllocations.Count;
+                 allocationIndex++)
+            {
+                ColorAllocation allocation =
+                    _colorAllocations[allocationIndex];
+                float normalizedShare =
+                    allocation.Share / totalShare;
+                float desiredClumpCount =
+                    normalizedShare * clumpCount;
+
+                allocation.Count =
+                    Mathf.FloorToInt(desiredClumpCount);
+                allocation.Remainder =
+                    desiredClumpCount - allocation.Count;
+                assignedClumpCount += allocation.Count;
+
+                _colorAllocations[allocationIndex] =
+                    allocation;
+            }
+
+            _colorAllocations.Sort(CompareColorAllocations);
+
+            int remainingClumpCount =
+                clumpCount - assignedClumpCount;
+
+            for (int clumpIndex = 0;
+                 clumpIndex < remainingClumpCount;
+                 clumpIndex++)
+            {
+                ColorAllocation allocation =
+                    _colorAllocations[clumpIndex];
+                allocation.Count++;
+                _colorAllocations[clumpIndex] = allocation;
+            }
+
+            for (int allocationIndex = 0;
+                 allocationIndex < _colorAllocations.Count;
+                 allocationIndex++)
+            {
+                ColorAllocation allocation =
+                    _colorAllocations[allocationIndex];
+
+                for (int clumpIndex = 0;
+                     clumpIndex < allocation.Count;
+                     clumpIndex++)
+                {
+                    _clumpColors.Add(allocation.Color);
+                }
+            }
+
+            return _clumpColors.Count == clumpCount;
+        }
+
+        /// <summary>
+        /// Сравнивает два распределения сначала по остатку, затем по случайному значению для честных равенств.
+        /// </summary>
+        private static int CompareColorAllocations(
+            ColorAllocation first,
+            ColorAllocation second)
+        {
+            int remainderComparison =
+                second.Remainder.CompareTo(first.Remainder);
+
+            return remainderComparison != 0
+                ? remainderComparison
+                : second.TieBreaker.CompareTo(first.TieBreaker);
+        }
+
+        /// <summary>
+        /// Перемешивает порядок готовых клочков, сохраняя рассчитанное количество каждого цвета.
+        /// </summary>
+        private void ShuffleClumpColors()
+        {
+            for (int index = _clumpColors.Count - 1;
+                 index > 0;
+                 index--)
+            {
+                int swapIndex =
+                    Random.Range(0, index + 1);
+                Color temporary = _clumpColors[index];
+                _clumpColors[index] = _clumpColors[swapIndex];
+                _clumpColors[swapIndex] = temporary;
+            }
+        }
+
+        /// <summary>
+        /// Возвращает цвет последнего существующего пятна или белый цвет как резервный вариант.
+        /// </summary>
+        private Color FindFallbackPaintColor()
+        {
+            if (_paintController == null ||
+                _paintController.BlobsInOrder.Count == 0)
             {
                 return Color.white;
             }
 
-            for (int i = 0; i < SideOrder.Length; i++)
-            {
-                SidePaintState sideState =
-                    _paintController.GetSideState(SideOrder[i]);
+            int lastBlobIndex =
+                _paintController.BlobsInOrder.Count - 1;
 
-                if (sideState != null && sideState.IsPainted)
-                {
-                    return sideState.CurrentColor;
-                }
-            }
-
-            return Color.white;
+            return _paintController.BlobsInOrder[
+                lastBlobIndex
+            ].Color;
         }
 
         /// <summary>

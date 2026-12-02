@@ -12,10 +12,10 @@ namespace Game.Items
         Red = 0,
         Blue = 1,
         Yellow = 2,
-        Pink = 3,
-        Lime = 4,
-        Sky = 5,
-        Lilac = 6,
+        Green = 3,
+        Cyan = 4,
+        Pink = 5,
+        Purple = 6,
         Count = 7
     }
 
@@ -30,16 +30,28 @@ namespace Game.Items
         [SerializeField] private ItemDefinition redBerryDefinition;
         [SerializeField] private ItemDefinition blueBerryDefinition;
         [SerializeField] private ItemDefinition yellowBerryDefinition;
+        [SerializeField] private ItemDefinition greenBerryDefinition;
+        [SerializeField] private ItemDefinition cyanBerryDefinition;
+        [SerializeField] private ItemDefinition pinkBerryDefinition;
+        [SerializeField] private ItemDefinition purpleBerryDefinition;
 
         [Header("Berry Capacities")]
         [SerializeField, Min(0)] private int redCapacity = 3;
         [SerializeField, Min(0)] private int blueCapacity = 3;
         [SerializeField, Min(0)] private int yellowCapacity = 3;
+        [SerializeField, Min(0)] private int greenCapacity = 3;
+        [SerializeField, Min(0)] private int cyanCapacity = 3;
+        [SerializeField, Min(0)] private int pinkCapacity = 3;
+        [SerializeField, Min(0)] private int purpleCapacity = 3;
 
         [Header("Starting Amounts")]
         [SerializeField, Min(0)] private int startingRedAmount;
         [SerializeField, Min(0)] private int startingBlueAmount;
         [SerializeField, Min(0)] private int startingYellowAmount;
+        [SerializeField, Min(0)] private int startingGreenAmount;
+        [SerializeField, Min(0)] private int startingCyanAmount;
+        [SerializeField, Min(0)] private int startingPinkAmount;
+        [SerializeField, Min(0)] private int startingPurpleAmount;
 
         /// <summary>
         /// Возвращает выбранный тип ягоды для существующих систем стрельбы и UI.
@@ -81,7 +93,7 @@ namespace Game.Items
                 yellowBerryDefinition == null)
             {
                 Debug.LogError(
-                    $"{name}: assign all three berry ItemDefinition assets.",
+                    $"{name}: assign Red, Blue and Yellow berry ItemDefinition assets.",
                     this
                 );
             }
@@ -106,6 +118,10 @@ namespace Game.Items
             AddStartingAmount(BerryType.Red, startingRedAmount);
             AddStartingAmount(BerryType.Blue, startingBlueAmount);
             AddStartingAmount(BerryType.Yellow, startingYellowAmount);
+            AddStartingAmount(BerryType.Green, startingGreenAmount);
+            AddStartingAmount(BerryType.Cyan, startingCyanAmount);
+            AddStartingAmount(BerryType.Pink, startingPinkAmount);
+            AddStartingAmount(BerryType.Purple, startingPurpleAmount);
         }
 
         /// <summary>
@@ -252,7 +268,7 @@ namespace Game.Items
         }
 
         /// <summary>
-        /// Выбирает первую доступную ягоду в порядке Red, Blue, Yellow.
+        /// Выбирает первую доступную ягоду в порядке значений BerryType среди всех семи цветов.
         /// </summary>
         public bool TrySelectFirstAvailableBerry()
         {
@@ -343,6 +359,14 @@ namespace Game.Items
                     return blueBerryDefinition;
                 case BerryType.Yellow:
                     return yellowBerryDefinition;
+                case BerryType.Green:
+                    return greenBerryDefinition;
+                case BerryType.Cyan:
+                    return cyanBerryDefinition;
+                case BerryType.Pink:
+                    return pinkBerryDefinition;
+                case BerryType.Purple:
+                    return purpleBerryDefinition;
                 default:
                     return null;
             }
@@ -362,6 +386,14 @@ namespace Game.Items
                     return Mathf.Max(0, blueCapacity);
                 case BerryType.Yellow:
                     return Mathf.Max(0, yellowCapacity);
+                case BerryType.Green:
+                    return Mathf.Max(0, greenCapacity);
+                case BerryType.Cyan:
+                    return Mathf.Max(0, cyanCapacity);
+                case BerryType.Pink:
+                    return Mathf.Max(0, pinkCapacity);
+                case BerryType.Purple:
+                    return Mathf.Max(0, purpleCapacity);
                 default:
                     return 0;
             }
@@ -398,12 +430,36 @@ namespace Game.Items
                 return true;
             }
 
+            if (definition == greenBerryDefinition)
+            {
+                type = BerryType.Green;
+                return true;
+            }
+
+            if (definition == cyanBerryDefinition)
+            {
+                type = BerryType.Cyan;
+                return true;
+            }
+
+            if (definition == pinkBerryDefinition)
+            {
+                type = BerryType.Pink;
+                return true;
+            }
+
+            if (definition == purpleBerryDefinition)
+            {
+                type = BerryType.Purple;
+                return true;
+            }
+
             type = BerryType.Red;
             return false;
         }
 
         /// <summary>
-        /// Проверяет, что значение обозначает один из трёх типов ягод.
+        /// Проверяет, что значение обозначает один из семи типов ягод.
         /// </summary>
         private static bool IsValidType(
             BerryType type)

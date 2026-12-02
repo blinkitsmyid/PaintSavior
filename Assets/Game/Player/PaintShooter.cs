@@ -27,10 +27,14 @@ namespace Game.Paint
         [Tooltip("Общий сервис воспроизведения звуков. Если не задан, ищется один раз при пустом выстреле.")]
         [SerializeField] private AudioService audioService;
 
-        [Header("Temporary Berry Colors")]
-        [SerializeField] private Color paintColor = Color.red;
-        [SerializeField] private Color blueBerryColor = Color.blue;
-        [SerializeField] private Color yellowBerryColor = Color.yellow;
+        [Header("Berry Colors")]
+        [SerializeField] private Color paintColor = new Color(0.9843137f, 0.454902f, 0.43137255f, 1f);
+        [SerializeField] private Color blueBerryColor = new Color(0.44313726f, 0.5921569f, 0.9764706f, 1f);
+        [SerializeField] private Color yellowBerryColor = new Color(0.99215686f, 0.8235294f, 0.3137255f, 1f);
+        [SerializeField] private Color greenBerryColor = new Color(0.69803923f, 0.88235295f, 0.4f, 1f);
+        [SerializeField] private Color cyanBerryColor = new Color(0.627451f, 0.84313726f, 0.98039216f, 1f);
+        [SerializeField] private Color pinkBerryColor = new Color(0.9882353f, 0.64705884f, 0.78039217f, 1f);
+        [SerializeField] private Color purpleBerryColor = new Color(0.7921569f, 0.5764706f, 0.92156863f, 1f);
 
         [Header("Aim")]
         [SerializeField, Min(0.1f)] private float pullChargeSpeed = 2.5f;
@@ -287,7 +291,8 @@ namespace Game.Paint
                 playerCamera.transform.forward,
                 GetBerryColor(berryType),
                 transform.position,
-                shotSpeed
+                shotSpeed,
+                pullStrength
             );
 
             return true;
@@ -365,6 +370,10 @@ namespace Game.Paint
             {
                 BerryType.Blue => blueBerryColor,
                 BerryType.Yellow => yellowBerryColor,
+                BerryType.Green => greenBerryColor,
+                BerryType.Cyan => cyanBerryColor,
+                BerryType.Pink => pinkBerryColor,
+                BerryType.Purple => purpleBerryColor,
                 _ => paintColor
             };
         }

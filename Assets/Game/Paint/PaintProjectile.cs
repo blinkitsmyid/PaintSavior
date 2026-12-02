@@ -50,6 +50,7 @@ namespace Game.Paint
         private Vector3 _launchPosition;
         private Color _color;
         private Vector3 _sourcePosition;
+        private float _pullStrength = 1f;
         private ParticleSystem _flightEffect;
         private MaterialPropertyBlock _propertyBlock;
 
@@ -112,6 +113,25 @@ namespace Game.Paint
             Vector3 sourcePosition,
             float launchSpeed)
         {
+            Launch(
+                direction,
+                color,
+                sourcePosition,
+                launchSpeed,
+                1f
+            );
+        }
+
+        /// <summary>
+        /// Запускает снаряд с указанной скоростью и сохраняет силу натяжения для будущего размера кляксы.
+        /// </summary>
+        public void Launch(
+            Vector3 direction,
+            Color color,
+            Vector3 sourcePosition,
+            float launchSpeed,
+            float pullStrength)
+        {
             StopFlightEffect();
 
             Vector3 safeDirection =
@@ -129,6 +149,7 @@ namespace Game.Paint
                 transform.position;
             _color = color;
             _sourcePosition = sourcePosition;
+            _pullStrength = Mathf.Clamp01(pullStrength);
             _lifeTimer = lifeTime;
 
             ApplyColor(_color);
@@ -301,7 +322,8 @@ namespace Game.Paint
                     paintUV,
                     _color,
                     _sourcePosition,
-                    hit.collider
+                    hit.collider,
+                    _pullStrength
                 );
 
             receiver.ReceivePaint(

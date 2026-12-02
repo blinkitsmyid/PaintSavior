@@ -21,6 +21,8 @@ namespace Game.Player
     public sealed class PlayerEquipment : MonoBehaviour
     {
         [SerializeField] private bool startWithPaintGun;
+        [Tooltip("Корневой объект рогатки. Все дочерние части включаются и выключаются вместе с ним.")]
+        [SerializeField] private GameObject slingshotRoot;
 
         private PlayerInputActions _inputActions;
 
@@ -47,6 +49,8 @@ namespace Game.Player
                 startWithPaintGun
                     ? EquippedTool.Slingshot
                     : EquippedTool.None;
+
+            ApplySlingshotVisibility(IsSlingshotEquipped);
         }
 
         /// <summary>
@@ -116,8 +120,24 @@ namespace Game.Player
             }
 
             CurrentTool = nextTool;
+            ApplySlingshotVisibility(IsSlingshotEquipped);
             EquipmentChanged?.Invoke(IsSlingshotEquipped);
             ToolChanged?.Invoke(CurrentTool);
+        }
+
+        /// <summary>
+        /// Синхронизирует активность корня рогатки с текущим инструментом игрока.
+        /// </summary>
+        private void ApplySlingshotVisibility(
+            bool visible)
+        {
+            if (slingshotRoot == null ||
+                slingshotRoot == gameObject)
+            {
+                return;
+            }
+
+            slingshotRoot.SetActive(visible);
         }
 
         /// <summary>

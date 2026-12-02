@@ -29,6 +29,7 @@ namespace Game.Items
 
         [Header("Visual")]
         [SerializeField] private Transform visualRoot;
+        [SerializeField] private WoolClumpVisualPalette visualPalette;
 
         [Header("Pickup")]
         [Tooltip("Скорость притягивания клочка к игроку после входа в Trigger.")]
@@ -41,6 +42,7 @@ namespace Game.Items
         [SerializeField] private bool logSuccessfulPickup;
 
         private SphereCollider _pickupCollider;
+        private MeshFilter _visualMeshFilter;
         private Renderer[] _visualRenderers;
         private MaterialPropertyBlock _propertyBlock;
         private bool _isCollecting;
@@ -71,11 +73,14 @@ namespace Game.Items
             _visualRenderers =
                 visualRoot.GetComponentsInChildren<Renderer>(true);
 
+            _visualMeshFilter =
+                visualRoot.GetComponentInChildren<MeshFilter>(true);
+
             _propertyBlock =
                 new MaterialPropertyBlock();
 
             ConfigurePickupCollider();
-            ApplyColor();
+            ApplyVisual();
         }
 
         /// <summary>
@@ -111,7 +116,7 @@ namespace Game.Items
         {
             sourceStage = stage;
             woolColor = color;
-            ApplyColor();
+            ApplyVisual();
         }
 
         /// <summary>
@@ -246,13 +251,30 @@ namespace Game.Items
         }
 
         /// <summary>
-        /// Передаёт цвет клочка всем Renderer визуальной модели через MaterialPropertyBlock.
+        /// Назначает Mesh и Material выбранного варианта или использует цветовой fallback.
         /// </summary>
-        private void ApplyColor()
+        private void ApplyVisual()
         {
             if (_visualRenderers == null)
             {
                 return;
+            }
+
+            Mesh mesh = null;
+            Material material = null;
+
+            bool hasVisualVariant =
+                visualPalette != null &&
+                visualPalette.TryGetVisualVariant(
+                    woolColor,
+                    out mesh,
+                    out material
+                );
+
+            if (hasVisualVariant &&
+                _visualMeshFilter != null)
+            {
+                _visualMeshFilter.sharedMesh = mesh;
             }
 
             for (int i = 0; i < _visualRenderers.Length; i++)
@@ -266,8 +288,26 @@ namespace Game.Items
                 }
 
                 visualRenderer.GetPropertyBlock(_propertyBlock);
-                _propertyBlock.SetColor(BaseColorId, woolColor);
-                _propertyBlock.SetColor(ColorId, woolColor);
+
+                if (hasVisualVariant)
+                {
+                    visualRenderer.sharedMaterial = material;
+                }
+
+                _propertyBlock.SetColor(
+                    BaseColorId,
+                    hasVisualVariant
+                        ? Color.white
+                        : woolColor
+                );
+
+                _propertyBlock.SetColor(
+                    ColorId,
+                    hasVisualVariant
+                        ? Color.white
+                        : woolColor
+                );
+
                 visualRenderer.SetPropertyBlock(_propertyBlock);
             }
         }

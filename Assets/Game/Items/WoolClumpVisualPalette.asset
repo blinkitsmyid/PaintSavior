@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4a2c7d91b654f0e8a3c6d7b2f190845, type: 3}
+  m_Name: WoolClumpVisualPalette
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Items.WoolClumpVisualPalette
+  entries:
+  - color: {r: 0.9843137, g: 0.454902, b: 0.43137255, a: 1}
+    mesh: {fileID: -8524547844719368960, guid: 776ff8d5fae4499aa33c78744c8e1568, type: 3}
+    material: {fileID: 2100000, guid: 7b37e469a5668b547a4dd8f629caeba2, type: 2}
+  - color: {r: 0.99215686, g: 0.8235294, b: 0.3137255, a: 1}
+    mesh: {fileID: -8524547844719368960, guid: 0f177fb651d140b893942bef6fc7cfef, type: 3}
+    material: {fileID: 2100000, guid: a2a7d196f22ffa04b88ce8ecb6fd1e3c, type: 2}
+  - color: {r: 0.44313726, g: 0.5921569, b: 0.9764706, a: 1}
+    mesh: {fileID: -8524547844719368960, guid: 7e90be37a39040c1b0a51df90f117cc0, type: 3}
+    material: {fileID: 2100000, guid: b52d4a14c23aa124db6770c29a48f215, type: 2}
+  - color: {r: 0.69803923, g: 0.88235295, b: 0.4, a: 1}
+    mesh: {fileID: -8524547844719368960, guid: 05f850026c304a26a633306255270753, type: 3}
+    material: {fileID: 2100000, guid: edf9de3d8456f9740bf0c8313889c8ad, type: 2}
+  - color: {r: 0.627451, g: 0.84313726, b: 0.98039216, a: 1}
+    mesh: {fileID: -8524547844719368960, guid: 183cb92a105d4935a706384bd7037f5d, type: 3}
+    material: {fileID: 2100000, guid: 6cb458dd041004541b56c5fba02d7053, type: 2}
+  - color: {r: 0.9882353, g: 0.64705884, b: 0.78039217, a: 1}
+    mesh: {fileID: -8524547844719368960, guid: 534c2a42cd6f46a193be67aacb9f977f, type: 3}
+    material: {fileID: 2100000, guid: e2c371c5bbd7d5847a51b0cdece54126, type: 2}
+  - color: {r: 0.7921569, g: 0.5764706, b: 0.92156863, a: 1}
+    mesh: {fileID: -8524547844719368960, guid: 4fe97b17448949f685fe46542e6e4808, type: 3}
+    material: {fileID: 2100000, guid: 87960fdd3ad41664397720c3c853b8a6, type: 2}

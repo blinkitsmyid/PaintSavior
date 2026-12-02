@@ -13,6 +13,7 @@ namespace Game.Paint
         public readonly Color Color;
         public readonly Vector3 SourcePosition;
         public readonly Collider Collider;
+        public readonly float PullStrength;
 
         /// <summary>
         /// Создаёт неизменяемое описание попадания для любого получателя краски.
@@ -23,7 +24,8 @@ namespace Game.Paint
             Vector2 uv,
             Color color,
             Vector3 sourcePosition,
-            Collider collider)
+            Collider collider,
+            float pullStrength)
         {
             WorldPosition = worldPosition;
             Normal = normal;
@@ -31,6 +33,7 @@ namespace Game.Paint
             Color = color;
             SourcePosition = sourcePosition;
             Collider = collider;
+            PullStrength = Mathf.Clamp01(pullStrength);
         }
     }
 }
