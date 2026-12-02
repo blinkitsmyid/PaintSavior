@@ -1,6 +1,8 @@
 using TMPro;
 using UnityEngine;
 
+using Game.Sheep.AI;
+
 namespace Game.Interaction
 {
     /// <summary>
@@ -93,6 +95,12 @@ namespace Game.Interaction
                 return;
             }
 
+            if (!IsPromptAvailable())
+            {
+                SetPromptVisible(false);
+                return;
+            }
+
             UpdatePromptPosition();
         }
 
@@ -131,8 +139,13 @@ namespace Game.Interaction
                 : target.GetComponentInParent<InteractionPromptTarget>();
 
             if (_currentPromptTarget == null ||
-                !_currentPromptTarget.PromptEnabled ||
                 promptLabel == null)
+            {
+                SetPromptVisible(false);
+                return;
+            }
+
+            if (!IsPromptAvailable())
             {
                 SetPromptVisible(false);
                 return;
@@ -141,6 +154,23 @@ namespace Game.Interaction
             promptLabel.text = _currentPromptTarget.PromptText;
             SetPromptVisible(true);
             UpdatePromptPosition();
+        }
+
+        /// <summary>
+        /// Проверяет, разрешено ли показывать подсказку для текущей цели наведения.
+        /// </summary>
+        private bool IsPromptAvailable()
+        {
+            if (_currentPromptTarget == null ||
+                !_currentPromptTarget.PromptEnabled)
+            {
+                return false;
+            }
+
+            SheepBrain sheepBrain =
+                _currentPromptTarget.GetComponentInParent<SheepBrain>();
+
+            return sheepBrain == null || sheepBrain.CanBeSheared;
         }
 
         /// <summary>
