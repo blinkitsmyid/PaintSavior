@@ -154,6 +154,7 @@ MonoBehaviour:
   paintSurfaceCollider: {fileID: 5747289147321047828}
   paintSurfaceRenderer: {fileID: 2871776250250486485}
   paintSurfaceMeshFilter: {fileID: 0}
+  paintSurfaceColliderScale: {x: 1, y: 1, z: 1}
 --- !u!114 &8228522854931629496
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188,7 +189,7 @@ MonoBehaviour:
   woolGrowth: {fileID: 4021681484460552942}
   paintController: {fileID: -859088932218401245}
   paintCoverage: {fileID: 0}
-  woolDropSpawner: {fileID: 0}
+  woolDropSpawner: {fileID: 671274513191457114}
   playerTarget: {fileID: 0}
   minimumIdleDuration: 1.5
   maximumIdleDuration: 4
@@ -206,7 +207,7 @@ MonoBehaviour:
   minimumFleeDistance: 3
   hitsBeforeWash: 3
   washBlobDuration: 1
-  shearingDuration: 2
+  shearingDuration: 0
   logStateTransitions: 1
   logPlayerReactions: 1
   allowShearingAfterAnyPaintHitForTesting: 0
@@ -351,6 +352,7 @@ MonoBehaviour:
   groundProbeHeight: 2
   groundProbeDistance: 10
   landingOffset: 0.03
+  minimumClumpSpacing: 0.5
   jumpHeight: 0.35
   jumpDuration: 0.45
   randomRotationAmount: 1
@@ -372,7 +374,7 @@ MonoBehaviour:
   targetRenderers: []
   outlineLayerMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 2147483648
 --- !u!114 &6168175104161328111
 MonoBehaviour:
   m_ObjectHideFlags: 0

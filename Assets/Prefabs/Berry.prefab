@@ -168,3 +168,4 @@ MonoBehaviour:
   flightEffectCue: {fileID: 0}
   impactCue: {fileID: 11400000, guid: ef10aaa49d420534ba4ed588d5193e6e, type: 2}
   audioService: {fileID: 0}
+  visualRenderers: []

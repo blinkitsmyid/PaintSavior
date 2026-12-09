@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
 
+using Game.Sheep.AI;
+
 namespace Game.Interaction
 {
     /// <summary>
@@ -59,6 +61,7 @@ namespace Game.Interaction
 
             if (nextTarget == _currentTarget)
             {
+                UpdateCurrentTargetHighlight();
                 return;
             }
 
@@ -105,10 +108,30 @@ namespace Game.Interaction
 
             if (_currentTarget != null)
             {
-                _currentTarget.SetHighlighted(true);
+                UpdateCurrentTargetHighlight();
             }
 
             TargetChanged?.Invoke(_currentTarget);
+        }
+
+        /// <summary>
+        /// Показывает обводку текущей цели, если она доступна для подсветки.
+        /// Для овцы доступность определяется готовностью к стрижке.
+        /// </summary>
+        private void UpdateCurrentTargetHighlight()
+        {
+            if (_currentTarget == null)
+            {
+                return;
+            }
+
+            SheepBrain sheepBrain =
+                _currentTarget.GetComponentInParent<SheepBrain>();
+
+            bool shouldHighlight =
+                sheepBrain == null || sheepBrain.CanBeSheared;
+
+            _currentTarget.SetHighlighted(shouldHighlight);
         }
 
         /// <summary>

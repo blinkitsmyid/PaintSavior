@@ -32,7 +32,7 @@ MonoBehaviour:
   hitsBeforeWash: 1
   washBlobDuration: 2
   woolClumpCount: 2
-  shearingDuration: 2
+  shearingDuration: 0
   shearPriority: 100
   washPriority: 90
   scaredPriority: 80

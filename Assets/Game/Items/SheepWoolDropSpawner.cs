@@ -15,6 +15,9 @@ namespace Game.Items
     [DisallowMultipleComponent]
     public sealed class SheepWoolDropSpawner : MonoBehaviour
     {
+        private const int LandingPositionSelectionAttempts =
+            8;
+
         /// <summary>
         /// Хранит промежуточный расчёт количества клочков для одного цвета.
         /// </summary>
@@ -37,6 +40,8 @@ namespace Game.Items
         [SerializeField, Min(0f)] private float groundProbeHeight = 2f;
         [SerializeField, Min(0f)] private float groundProbeDistance = 10f;
         [SerializeField, Min(0f)] private float landingOffset = 0.03f;
+        [Tooltip("Минимальная горизонтальная дистанция между точками приземления отдельных клочков.")]
+        [SerializeField, Min(0f)] private float minimumClumpSpacing = 0.5f;
         [SerializeField, Min(0f)] private float jumpHeight = 0.35f;
         [SerializeField, Min(0f)] private float jumpDuration = 0.45f;
         [SerializeField, Range(0f, 1f)] private float randomRotationAmount = 1f;
@@ -59,6 +64,8 @@ namespace Game.Items
             new(4);
         private readonly List<ColorAllocation> _colorAllocations =
             new(7);
+        private readonly List<Vector3> _selectedLandingPositions =
+            new(4);
 
         /// <summary>
         /// Находит компоненты овцы, необходимые для определения стадии и цветов шерсти.
@@ -99,6 +106,7 @@ namespace Game.Items
                 _woolGrowth.GetWoolClumpCount(stage);
 
             BuildClumpColors(clumpCount);
+            _selectedLandingPositions.Clear();
 
             for (int i = 0; i < _clumpColors.Count; i++)
             {
@@ -125,35 +133,23 @@ namespace Game.Items
             WoolGrowthStage stage,
             Color color)
         {
-            Vector2 randomOffset =
-                Random.insideUnitCircle * horizontalSpawnRadius;
-
-            Vector3 targetProbePosition =
-                dropOrigin.position +
-                dropOrigin.right * randomOffset.x +
-                dropOrigin.forward * randomOffset.y;
-
             bool hasStartGround =
                 TryFindGroundPosition(
                     dropOrigin.position,
                     out Vector3 startPosition
                 );
 
-            bool hasTargetGround =
-                TryFindGroundPosition(
-                    targetProbePosition,
-                    out Vector3 targetPosition
-                );
+            SelectLandingPosition(
+                out Vector3 targetPosition,
+                out bool hasTargetGround
+            );
 
             if (!hasStartGround)
             {
                 startPosition = dropOrigin.position;
             }
 
-            if (!hasTargetGround)
-            {
-                targetPosition = targetProbePosition;
-            }
+            _selectedLandingPositions.Add(targetPosition);
 
             Quaternion spawnRotation =
                 Quaternion.Slerp(
@@ -193,6 +189,126 @@ namespace Game.Items
                     this
                 );
             }
+        }
+
+        /// <summary>
+        /// Выбирает точку приземления на земле, стараясь сохранить настроенную дистанцию до уже созданных клочков.
+        /// Если свободной точки в радиусе нет, выбирает наиболее удалённый доступный вариант.
+        /// </summary>
+        private void SelectLandingPosition(
+            out Vector3 targetPosition,
+            out bool hasTargetGround)
+        {
+            int attemptCount =
+                minimumClumpSpacing > 0f &&
+                _selectedLandingPositions.Count > 0
+                    ? LandingPositionSelectionAttempts
+                    : 1;
+
+            float requiredDistanceSquared =
+                minimumClumpSpacing * minimumClumpSpacing;
+            float bestNearestDistanceSquared =
+                float.NegativeInfinity;
+
+            targetPosition =
+                GetFallbackTargetPosition();
+            hasTargetGround = false;
+
+            for (int attemptIndex = 0;
+                 attemptIndex < attemptCount;
+                 attemptIndex++)
+            {
+                Vector3 candidateProbePosition =
+                    GetFallbackTargetPosition();
+
+                bool candidateHasGround =
+                    TryFindGroundPosition(
+                        candidateProbePosition,
+                        out Vector3 candidatePosition
+                    );
+
+                if (!candidateHasGround)
+                {
+                    candidatePosition =
+                        candidateProbePosition;
+                }
+
+                float nearestDistanceSquared =
+                    GetNearestLandingDistanceSquared(
+                        candidatePosition
+                    );
+
+                if (nearestDistanceSquared >= requiredDistanceSquared)
+                {
+                    targetPosition =
+                        candidatePosition;
+                    hasTargetGround =
+                        candidateHasGround;
+                    return;
+                }
+
+                if (nearestDistanceSquared <= bestNearestDistanceSquared)
+                {
+                    continue;
+                }
+
+                bestNearestDistanceSquared =
+                    nearestDistanceSquared;
+                targetPosition =
+                    candidatePosition;
+                hasTargetGround =
+                    candidateHasGround;
+            }
+        }
+
+        /// <summary>
+        /// Возвращает случайную точку в горизонтальной области выпадения до привязки к поверхности земли.
+        /// </summary>
+        private Vector3 GetFallbackTargetPosition()
+        {
+            Vector2 randomOffset =
+                Random.insideUnitCircle * horizontalSpawnRadius;
+
+            return dropOrigin.position +
+                dropOrigin.right * randomOffset.x +
+                dropOrigin.forward * randomOffset.y;
+        }
+
+        /// <summary>
+        /// Вычисляет квадрат минимальной горизонтальной дистанции от кандидата до ранее выбранных точек приземления.
+        /// </summary>
+        private float GetNearestLandingDistanceSquared(
+            Vector3 candidatePosition)
+        {
+            if (_selectedLandingPositions.Count == 0)
+            {
+                return float.PositiveInfinity;
+            }
+
+            float nearestDistanceSquared =
+                float.PositiveInfinity;
+
+            for (int positionIndex = 0;
+                 positionIndex < _selectedLandingPositions.Count;
+                 positionIndex++)
+            {
+                Vector3 offset =
+                    candidatePosition -
+                    _selectedLandingPositions[positionIndex];
+
+                offset.y = 0f;
+
+                float distanceSquared =
+                    offset.sqrMagnitude;
+
+                if (distanceSquared < nearestDistanceSquared)
+                {
+                    nearestDistanceSquared =
+                        distanceSquared;
+                }
+            }
+
+            return nearestDistanceSquared;
         }
 
         /// <summary>
