@@ -31,6 +31,13 @@ namespace Game.Sheep.AI
         [Tooltip("Множитель параметра движения Animator для испуганного бегства.")]
         [SerializeField, Range(0f, 1f)] private float runAnimationSpeed = 1f;
 
+        [Header("Animation Playback")]
+        [Tooltip("Дополнительный множитель воспроизведения текущей анимации во время испуганного бегства.")]
+        [SerializeField, Min(0.1f)] private float scaredPlaybackSpeedMultiplier = 1.25f;
+
+        private Animator _playbackSpeedAnimator;
+        private float _normalAnimatorSpeed = 1f;
+
         /// <summary>
         /// Находит компоненты овцы, если они не назначены вручную в Inspector.
         /// </summary>
@@ -59,7 +66,7 @@ namespace Game.Sheep.AI
         }
 
         /// <summary>
-        /// Подписывается на смену состояния, дружелюбия и успешное поглаживание овцы.
+        /// Подписывается на смену состояния, дружелюбия и успешное кормление овцы.
         /// </summary>
         private void OnEnable()
         {
@@ -69,8 +76,8 @@ namespace Game.Sheep.AI
                     OnStateChanged;
                 sheepBrain.FriendlyChanged +=
                     OnFriendlyChanged;
-                sheepBrain.PetPerformed +=
-                    OnPetPerformed;
+                sheepBrain.FeedSucceeded +=
+                    OnFeedSucceeded;
             }
 
             if (_woolGrowth != null)
@@ -90,6 +97,7 @@ namespace Game.Sheep.AI
                 animationPresenter.RefreshAnimator();
             }
 
+            ApplyAnimatorPlaybackSpeed();
             RefreshFromBrain();
         }
 
@@ -98,6 +106,7 @@ namespace Game.Sheep.AI
         /// </summary>
         private void Update()
         {
+            ApplyAnimatorPlaybackSpeed();
             ApplyMovementAnimation();
         }
 
@@ -106,14 +115,16 @@ namespace Game.Sheep.AI
         /// </summary>
         private void OnDisable()
         {
+            RestoreAnimatorPlaybackSpeed();
+
             if (sheepBrain != null)
             {
                 sheepBrain.StateChanged -=
                     OnStateChanged;
                 sheepBrain.FriendlyChanged -=
                     OnFriendlyChanged;
-                sheepBrain.PetPerformed -=
-                    OnPetPerformed;
+                sheepBrain.FeedSucceeded -=
+                    OnFeedSucceeded;
             }
 
             if (_woolGrowth != null)
@@ -132,6 +143,48 @@ namespace Game.Sheep.AI
         {
             ApplyState(nextState);
             ApplyMood();
+            ApplyAnimatorPlaybackSpeed();
+        }
+
+        /// <summary>
+        /// Ускоряет воспроизведение текущего клипа только во время испуга и сохраняет базовую скорость Animator.
+        /// </summary>
+        private void ApplyAnimatorPlaybackSpeed()
+        {
+            if (animationPresenter == null)
+            {
+                return;
+            }
+
+            Animator activeAnimator = animationPresenter.Animator;
+            if (activeAnimator == null)
+            {
+                return;
+            }
+
+            if (_playbackSpeedAnimator != activeAnimator)
+            {
+                _playbackSpeedAnimator = activeAnimator;
+                _normalAnimatorSpeed = activeAnimator.speed;
+            }
+
+            float multiplier = sheepBrain != null && sheepBrain.IsScared
+                ? Mathf.Max(0.1f, scaredPlaybackSpeedMultiplier)
+                : 1f;
+
+            activeAnimator.speed = _normalAnimatorSpeed * multiplier;
+        }
+
+        /// <summary>
+        /// Возвращает Animator исходную скорость при отключении компонента.
+        /// </summary>
+        private void RestoreAnimatorPlaybackSpeed()
+        {
+            if (_playbackSpeedAnimator != null)
+            {
+                _playbackSpeedAnimator.speed = _normalAnimatorSpeed;
+                _playbackSpeedAnimator = null;
+            }
         }
 
         /// <summary>
@@ -144,9 +197,9 @@ namespace Game.Sheep.AI
         }
 
         /// <summary>
-        /// Запускает короткую визуальную реакцию на успешное поглаживание.
+        /// Запускает короткую визуальную реакцию на успешное кормление.
         /// </summary>
-        private void OnPetPerformed()
+        private void OnFeedSucceeded()
         {
             if (animationPresenter == null)
             {
@@ -286,6 +339,19 @@ namespace Game.Sheep.AI
                 sheepBrain.IsFriendly
                     ? AnimalAnimationMood.Friendly
                     : AnimalAnimationMood.Calm
+            );
+        }
+
+        /// <summary>
+        /// Не допускает нулевого или отрицательного множителя проигрывания клипа в Inspector.
+        /// </summary>
+        private void OnValidate()
+        {
+            walkAnimationSpeed = Mathf.Clamp01(walkAnimationSpeed);
+            runAnimationSpeed = Mathf.Clamp01(runAnimationSpeed);
+            scaredPlaybackSpeedMultiplier = Mathf.Max(
+                0.1f,
+                scaredPlaybackSpeedMultiplier
             );
         }
     }

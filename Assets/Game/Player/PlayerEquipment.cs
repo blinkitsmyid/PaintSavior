@@ -11,7 +11,8 @@ namespace Game.Player
     public enum EquippedTool
     {
         None = 0,
-        Slingshot = 1
+        Slingshot = 1,
+        Carrot = 2
     }
 
     /// <summary>
@@ -20,7 +21,6 @@ namespace Game.Player
     [DisallowMultipleComponent]
     public sealed class PlayerEquipment : MonoBehaviour
     {
-        [SerializeField] private bool startWithPaintGun;
         [Tooltip("Корневой объект рогатки. Все дочерние части включаются и выключаются вместе с ним.")]
         [SerializeField] private GameObject slingshotRoot;
 
@@ -45,12 +45,8 @@ namespace Game.Player
             _inputActions =
                 new PlayerInputActions();
 
-            CurrentTool =
-                startWithPaintGun
-                    ? EquippedTool.Slingshot
-                    : EquippedTool.None;
-
-            ApplySlingshotVisibility(IsSlingshotEquipped);
+            CurrentTool = EquippedTool.None;
+            ApplySlingshotVisibility(false);
         }
 
         /// <summary>
@@ -95,12 +91,19 @@ namespace Game.Player
         }
 
         /// <summary>
-        /// Переключает состояние рогатки между руками игрока и пустыми руками.
+        /// Переключает экипировку по кругу: пустые руки, рогатка, морковка.
         /// </summary>
         private void OnToggleSlingshot(
             InputAction.CallbackContext context)
         {
-            SetSlingshotEquipped(!IsSlingshotEquipped);
+            EquippedTool nextTool = CurrentTool switch
+            {
+                EquippedTool.None => EquippedTool.Slingshot,
+                EquippedTool.Slingshot => EquippedTool.Carrot,
+                _ => EquippedTool.None
+            };
+
+            SetEquippedTool(nextTool);
         }
 
         /// <summary>
@@ -114,15 +117,42 @@ namespace Game.Player
                     ? EquippedTool.Slingshot
                     : EquippedTool.None;
 
-            if (CurrentTool == nextTool)
+            SetEquippedTool(nextTool);
+        }
+
+        /// <summary>
+        /// Устанавливает предмет в руках, обновляет видимость рогатки и сообщает об изменении подписчикам.
+        /// </summary>
+        public void SetEquippedTool(
+            EquippedTool tool)
+        {
+            if (!Enum.IsDefined(typeof(EquippedTool), tool) || CurrentTool == tool)
             {
                 return;
             }
 
-            CurrentTool = nextTool;
+            CurrentTool = tool;
             ApplySlingshotVisibility(IsSlingshotEquipped);
             EquipmentChanged?.Invoke(IsSlingshotEquipped);
             ToolChanged?.Invoke(CurrentTool);
+        }
+
+        /// <summary>
+        /// Выбирает морковку или убирает её из рук, если она была текущим предметом.
+        /// </summary>
+        public void SetCarrotEquipped(
+            bool equipped)
+        {
+            if (equipped)
+            {
+                SetEquippedTool(EquippedTool.Carrot);
+                return;
+            }
+
+            if (CurrentTool == EquippedTool.Carrot)
+            {
+                SetEquippedTool(EquippedTool.None);
+            }
         }
 
         /// <summary>

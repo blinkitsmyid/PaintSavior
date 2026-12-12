@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Items.ItemDefinition
   itemId: berry_red
   displayName: Red Berry
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 510d225a6aaf49c5a1bc56064b3dba70, type: 3}
   category: 0
   maxStack: 10
   usesColorVariant: 0

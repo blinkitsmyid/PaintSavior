@@ -1,7 +1,6 @@
 using UnityEngine;
 
 using Game.Items;
-using Game.Paint;
 
 namespace Game.Player
 {
@@ -27,9 +26,6 @@ namespace Game.Player
         [Tooltip("Система экипировки, определяющая, находится ли рогатка в руках.")]
         [SerializeField] private PlayerEquipment equipment;
 
-        [Tooltip("Контроллер прицеливания, определяющий момент показа ягоды в обойме.")]
-        [SerializeField] private PaintShooter shooter;
-
         [Tooltip("Renderer визуальной ягоды. Если список пуст, Renderer ищутся внутри berryVisual.")]
         [SerializeField] private Renderer[] visualRenderers;
 
@@ -43,10 +39,8 @@ namespace Game.Player
         [SerializeField] private Color purpleColor = new Color(0.7921569f, 0.5764706f, 0.92156863f, 1f);
 
         private MaterialPropertyBlock _propertyBlock;
-        private bool _lastAimingState;
-
         /// <summary>
-        /// Находит зависимости на родителях и подготавливает MaterialPropertyBlock для цвета ягоды.
+        /// Находит инвентарь и экипировку, затем подготавливает блок свойств материала.
         /// </summary>
         private void Awake()
         {
@@ -60,12 +54,6 @@ namespace Game.Player
             {
                 equipment =
                     GetComponentInParent<PlayerEquipment>();
-            }
-
-            if (shooter == null)
-            {
-                shooter =
-                    GetComponentInParent<PaintShooter>();
             }
 
             if ((visualRenderers == null || visualRenderers.Length == 0) &&
@@ -101,30 +89,10 @@ namespace Game.Player
         }
 
         /// <summary>
-        /// Обновляет начальное состояние ягоды после инициализации инвентаря и экипировки.
+        /// Показывает выбранную ягоду, если рогатка уже экипирована и боеприпас есть.
         /// </summary>
         private void Start()
         {
-            _lastAimingState =
-                shooter != null && shooter.IsAiming;
-
-            RefreshVisual();
-        }
-
-        /// <summary>
-        /// Обновляет визуал при начале или завершении прицеливания без создания отдельного обработчика ввода.
-        /// </summary>
-        private void Update()
-        {
-            bool isAiming =
-                shooter != null && shooter.IsAiming;
-
-            if (isAiming == _lastAimingState)
-            {
-                return;
-            }
-
-            _lastAimingState = isAiming;
             RefreshVisual();
         }
 
@@ -179,7 +147,7 @@ namespace Game.Player
         }
 
         /// <summary>
-        /// Показывает ягоду только при экипированной рогатке и наличии выбранного боеприпаса.
+        /// Показывает ягоду при экипированной рогатке и наличии выбранного боеприпаса.
         /// </summary>
         private void RefreshVisual()
         {
@@ -195,8 +163,6 @@ namespace Game.Player
 
             bool shouldShow =
                 equipment.IsSlingshotEquipped &&
-                shooter != null &&
-                shooter.IsAiming &&
                 inventory.HasBerry(selectedType);
 
             berryVisual.SetActive(shouldShow);

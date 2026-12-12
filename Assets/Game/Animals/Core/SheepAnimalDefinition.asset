@@ -16,19 +16,19 @@ MonoBehaviour:
   walkSpeed: 2
   arrivalDistance: 0.2
   minimumIdleDuration: 1.5
-  maximumIdleDuration: 7
+  maximumIdleDuration: 4
   minimumWanderDuration: 5
   maximumWanderDuration: 5
   minimumWanderDistance: 1
-  maximumWanderPointAttempts: 3
+  maximumWanderPointAttempts: 20
   needChoiceChance: 0.6
   eatingDuration: 6
   drinkingDuration: 3
   restingDuration: 4
   friendlyDistance: 6
-  petDistance: 2
+  petDistance: 5
   scaredDuration: 10
-  minimumFleeDistance: 7
+  minimumFleeDistance: 3
   hitsBeforeWash: 1
   washBlobDuration: 2
   woolClumpCount: 2

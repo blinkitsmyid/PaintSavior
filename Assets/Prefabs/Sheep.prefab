@@ -110,6 +110,7 @@ GameObject:
   - component: {fileID: 1901807379294226364}
   - component: {fileID: 7611379487600067863}
   - component: {fileID: 3502210862290895168}
+  - component: {fileID: 7298416503182746501}
   m_Layer: 6
   m_Name: Sheep
   m_TagString: Untagged
@@ -134,6 +135,7 @@ Transform:
   - {fileID: 2155328354267453278}
   - {fileID: 4430126553361504436}
   - {fileID: 73829825034198452}
+  - {fileID: 9186750681956471179}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &-859088932218401245
@@ -148,13 +150,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92ed0bea2f809d04c9fc7502a5666462, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Paint.SheepPaintController
-  maxBlobsPerSide: 20
-  minBlobSize: 0.03
-  maxBlobSize: 0.06
+  maxBlobsPerSide: 60
+  minBlobSize: 0.06
+  maxBlobSize: 0.2
   paintSurfaceCollider: {fileID: 5747289147321047828}
   paintSurfaceRenderer: {fileID: 2871776250250486485}
   paintSurfaceMeshFilter: {fileID: 0}
-  paintSurfaceColliderScale: {x: 1, y: 1, z: 1}
+  paintSurfaceColliderScale: {x: 0.25, y: 0.25, z: 0.25}
 --- !u!114 &8228522854931629496
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203,8 +205,17 @@ MonoBehaviour:
   restingDuration: 4
   friendlyDistance: 3
   petDistance: 2.5
+  feedingFrontHalfAngle: 45
   scaredDuration: 5
   minimumFleeDistance: 3
+  scaredRunSpeedMultiplier: 1.75
+  playerBlockWaitDuration: 2
+  playerBlockDetectDistance: 4
+  playerBlockCorridorHalfWidth: 0.65
+  playerBlockConfirmDuration: 0.25
+  playerBlockDetourDistance: 3
+  playerBlockNavMeshSampleRadius: 1
+  playerBlockDetourTimeout: 4
   hitsBeforeWash: 3
   washBlobDuration: 1
   shearingDuration: 0
@@ -264,7 +275,7 @@ MonoBehaviour:
   initialStage: 2
   shavedWoolVisual: {fileID: 6104523723056568616}
   mediumWoolVisual: {fileID: 4074701332248390354}
-  fullWoolVisual: {fileID: 0}
+  fullWoolVisual: {fileID: 8655001941251541626}
   shavedWoolClumpCount: 0
   mediumWoolClumpCount: 2
   fullWoolClumpCount: 4
@@ -434,6 +445,7 @@ MonoBehaviour:
   agent: {fileID: 0}
   walkAnimationSpeed: 0.5
   runAnimationSpeed: 1
+  scaredPlaybackSpeedMultiplier: 1.25
 --- !u!114 &3502210862290895168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -449,6 +461,56 @@ MonoBehaviour:
   promptAnchor: {fileID: 0}
   promptText: E
   promptEnabled: 1
+--- !u!114 &7298416503182746501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4894181608101839767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f34b7d2a9d846a0b1c7e3f6258d4a19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Sheep.AI.SheepFeedHeartPresenter
+  sheepBrain: {fileID: 862676375549233464}
+  effectAnchor: {fileID: 9186750681956471179}
+  heartPrefab: {fileID: 1205332464014217727, guid: bf07b7ce669688a49b1d79aa7e34e6ac, type: 3}
+  localOffset: {x: 0, y: 0, z: 0}
+  heartScale: 1
+  scaleAnimationDuration: 0.2
+  holdDuration: 1.5
+--- !u!1 &4910427560712402069
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9186750681956471179}
+  m_Layer: 6
+  m_Name: HeartAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9186750681956471179
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4910427560712402069}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 0.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2243593378699098597}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5805793908448696655
 GameObject:
   m_ObjectHideFlags: 0
@@ -758,5 +820,10 @@ PrefabInstance:
 --- !u!4 &8311233426840424640 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5aa9eaa4d3c6d0a458d41f6484911e19, type: 3}
+  m_PrefabInstance: {fileID: 8421124068535727915}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8655001941251541626 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 5aa9eaa4d3c6d0a458d41f6484911e19, type: 3}
   m_PrefabInstance: {fileID: 8421124068535727915}
   m_PrefabAsset: {fileID: 0}

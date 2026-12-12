@@ -5,6 +5,7 @@ using UnityEngine;
 using Game.Animals.Core;
 using Game.Items;
 using Game.Paint;
+using Game.Player;
 
 namespace Game.Sheep.AI
 {
@@ -43,8 +44,19 @@ namespace Game.Sheep.AI
         [Header("Player Reaction")]
         [SerializeField, Min(0.1f)] private float friendlyDistance = 3f;
         [SerializeField, Min(0.1f)] private float petDistance = 2.5f;
+        [SerializeField, Range(0f, 180f)] private float feedingFrontHalfAngle = 45f;
         [SerializeField, Min(0.1f)] private float scaredDuration = 5f;
         [SerializeField, Min(0.1f)] private float minimumFleeDistance = 3f;
+        [SerializeField, Min(1f)] private float scaredRunSpeedMultiplier = 1.75f;
+
+        [Header("Player Blocks Path")]
+        [SerializeField, Min(0f)] private float playerBlockWaitDuration = 3f;
+        [SerializeField, Min(0.1f)] private float playerBlockDetectDistance = 2.5f;
+        [SerializeField, Min(0.1f)] private float playerBlockCorridorHalfWidth = 1f;
+        [SerializeField, Min(0f)] private float playerBlockConfirmDuration = 0.25f;
+        [SerializeField, Min(0.2f)] private float playerBlockDetourDistance = 1.5f;
+        [SerializeField, Min(0.1f)] private float playerBlockNavMeshSampleRadius = 1f;
+        [SerializeField, Min(0.1f)] private float playerBlockDetourTimeout = 4f;
 
         [Header("Contamination")]
         [SerializeField, Min(1)] private int hitsBeforeWash = 3;
@@ -78,9 +90,10 @@ namespace Game.Sheep.AI
         private SheepPetBehaviorSource _petBehaviorSource;
         private SheepFriendlyReaction _friendlyReaction;
         private SheepContaminationState _contaminationState;
+        private SheepPathBlockReaction _pathBlockReaction;
         private AnimalBehaviorCoordinator _behaviorCoordinator;
         private Vector3 _lastThreatPosition;
-        private bool _requiresPettingAfterScare;
+        private bool _requiresFeedingAfterScare;
 
         public bool IsFriendly { get; private set; }
         public bool IsScared => CurrentStateId == SheepStateId.ScaredRun;
@@ -122,7 +135,7 @@ namespace Game.Sheep.AI
 
         public event Action<SheepStateId, SheepStateId> StateChanged;
         public event Action<bool> FriendlyChanged;
-        public event Action PetPerformed;
+        public event Action FeedSucceeded;
 
         /// <summary>
         /// Находит зависимости овцы и создаёт экземпляры её состояний.
@@ -139,10 +152,41 @@ namespace Game.Sheep.AI
                 perception = GetComponent<AnimalPerception>();
             }
 
+            if (playerTarget == null)
+            {
+                PlayerSheepInteractor playerInteractor =
+                    FindFirstObjectByType<PlayerSheepInteractor>();
+
+                if (playerInteractor != null)
+                {
+                    playerTarget = playerInteractor.transform;
+                }
+                else if (logPlayerReactions)
+                {
+                    Debug.LogWarning(
+                        $"{name}: player path reaction has no PlayerSheepInteractor target.",
+                        this
+                    );
+                }
+            }
+
             if (perception != null && playerTarget != null)
             {
                 perception.SetTarget(playerTarget);
             }
+
+            _pathBlockReaction = new SheepPathBlockReaction(
+                transform,
+                locomotion,
+                playerBlockWaitDuration,
+                playerBlockDetectDistance,
+                playerBlockCorridorHalfWidth,
+                playerBlockConfirmDuration,
+                playerBlockDetourDistance,
+                playerBlockNavMeshSampleRadius,
+                playerBlockDetourTimeout,
+                logPlayerReactions
+            );
 
             if (woolGrowth == null)
             {
@@ -204,6 +248,7 @@ namespace Game.Sheep.AI
                 wanderArea,
                 GetScaredDuration,
                 GetMinimumFleeDistance(),
+                scaredRunSpeedMultiplier,
                 GetMaximumWanderPointAttempts(),
                 ReturnToIdle
             );
@@ -293,7 +338,20 @@ namespace Game.Sheep.AI
         private void Update()
         {
             TryProcessBehaviorRequests(out _);
-            _stateMachine.Tick(Time.deltaTime);
+
+            bool pauseStateMachine = _pathBlockReaction != null &&
+                _pathBlockReaction.Tick(
+                    Time.deltaTime,
+                    playerTarget,
+                    CurrentStateId,
+                    !IsScared
+                );
+
+            if (!pauseStateMachine)
+            {
+                _stateMachine.Tick(Time.deltaTime);
+            }
+
             UpdateFriendlyState();
         }
 
@@ -340,7 +398,12 @@ namespace Game.Sheep.AI
         {
             if (interactionType == AnimalInteractionType.Pet)
             {
-                return TryPet(actor);
+                return TryFeed(actor);
+            }
+
+            if (interactionType == AnimalInteractionType.Feed)
+            {
+                return TryFeed(actor);
             }
 
             if (interactionType == AnimalInteractionType.Shear)
@@ -375,11 +438,11 @@ namespace Game.Sheep.AI
         }
 
         /// <summary>
-        /// Проверяет возможность поглаживания и возвращает напуганную овцу к дружелюбию.
+        /// Проверяет дистанцию и положение игрока в переднем секторе овцы перед кормлением.
         /// </summary>
-        public bool TryPet(Transform player)
+        public bool CanBeFedBy(Transform player)
         {
-            if (!IsScared || player == null)
+            if (player == null)
             {
                 return false;
             }
@@ -388,9 +451,37 @@ namespace Game.Sheep.AI
             offset.y = 0f;
 
             float configuredPetDistance = GetPetDistance();
+            float distanceSquared = offset.sqrMagnitude;
+            if (distanceSquared >
+                    configuredPetDistance * configuredPetDistance ||
+                distanceSquared <= 0.0001f)
+            {
+                return false;
+            }
 
-            if (offset.sqrMagnitude >
-                configuredPetDistance * configuredPetDistance)
+            Vector3 forward = transform.forward;
+            forward.y = 0f;
+            if (forward.sqrMagnitude <= 0.0001f)
+            {
+                return false;
+            }
+
+            forward.Normalize();
+            offset /= Mathf.Sqrt(distanceSquared);
+
+            float minimumForwardDot = Mathf.Cos(
+                feedingFrontHalfAngle * Mathf.Deg2Rad
+            );
+
+            return Vector3.Dot(forward, offset) >= minimumForwardDot;
+        }
+
+        /// <summary>
+        /// Проверяет дистанцию и передний сектор, затем принимает кормление и запускает дружелюбную реакцию.
+        /// </summary>
+        private bool TryFeed(Transform player)
+        {
+            if (!CanBeFedBy(player))
             {
                 return false;
             }
@@ -817,7 +908,7 @@ namespace Game.Sheep.AI
         private void OnPaintHitReceived(PaintHit hit, Color color)
         {
             _contaminationState.RegisterHit();
-            _requiresPettingAfterScare = true;
+            _requiresFeedingAfterScare = true;
             _lastThreatPosition = hit.SourcePosition;
             SetFriendly(false, "paint hit");
             _scaredBehaviorSource.Request();
@@ -907,19 +998,19 @@ namespace Game.Sheep.AI
                 }
 
                 _contaminationState.CancelWashIntent();
-                _requiresPettingAfterScare = false;
-                SetFriendly(true, "petting");
+                _requiresFeedingAfterScare = false;
+                SetFriendly(true, "feeding");
                 ReturnToIdle();
 
                 if (logPlayerReactions)
                 {
                     Debug.Log(
-                        $"{name}: petting succeeded; friendly = {IsFriendly}.",
+                        $"{name}: feeding succeeded; friendly = {IsFriendly}.",
                         this
                     );
                 }
 
-                PetPerformed?.Invoke();
+                FeedSucceeded?.Invoke();
 
                 return true;
             }
@@ -936,7 +1027,7 @@ namespace Game.Sheep.AI
                     playerTarget,
                     IsScared,
                     IsFriendly,
-                    _requiresPettingAfterScare,
+                    _requiresFeedingAfterScare,
                     out Transform target))
             {
                 return;
@@ -994,8 +1085,21 @@ namespace Game.Sheep.AI
             restingDuration = Mathf.Max(0f, restingDuration);
             friendlyDistance = Mathf.Max(0.1f, friendlyDistance);
             petDistance = Mathf.Max(0.1f, petDistance);
+            feedingFrontHalfAngle = Mathf.Clamp(
+                feedingFrontHalfAngle,
+                0f,
+                180f
+            );
             scaredDuration = Mathf.Max(0.1f, scaredDuration);
             minimumFleeDistance = Mathf.Max(0.1f, minimumFleeDistance);
+            scaredRunSpeedMultiplier = Mathf.Max(1f, scaredRunSpeedMultiplier);
+            playerBlockWaitDuration = Mathf.Max(0f, playerBlockWaitDuration);
+            playerBlockDetectDistance = Mathf.Max(0.1f, playerBlockDetectDistance);
+            playerBlockCorridorHalfWidth = Mathf.Max(0.1f, playerBlockCorridorHalfWidth);
+            playerBlockConfirmDuration = Mathf.Max(0f, playerBlockConfirmDuration);
+            playerBlockDetourDistance = Mathf.Max(0.2f, playerBlockDetourDistance);
+            playerBlockNavMeshSampleRadius = Mathf.Max(0.1f, playerBlockNavMeshSampleRadius);
+            playerBlockDetourTimeout = Mathf.Max(0.1f, playerBlockDetourTimeout);
             hitsBeforeWash = Mathf.Max(1, hitsBeforeWash);
             washBlobDuration = Mathf.Max(0f, washBlobDuration);
             shearingDuration = Mathf.Max(0f, shearingDuration);

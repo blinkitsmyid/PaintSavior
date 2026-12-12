@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Items.ItemDefinition
   itemId: berry_cyan
   displayName: Cyan Berry
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: ca29ad6611cf47128ca704ac5b6d300f, type: 3}
   category: 0
   maxStack: 10
   usesColorVariant: 0

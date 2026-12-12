@@ -141,7 +141,8 @@ namespace Game.Items
         public bool TryAddBerry(
             BerryType type,
             int amount,
-            out int addedAmount)
+            out int addedAmount,
+            bool notifyAsPickup = false)
         {
             addedAmount = 0;
 
@@ -164,7 +165,8 @@ namespace Game.Items
             return itemInventory.TryAddItem(
                 definition,
                 requestedAmount,
-                out addedAmount
+                out addedAmount,
+                notifyAsPickup: notifyAsPickup
             );
         }
 

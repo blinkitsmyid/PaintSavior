@@ -81,7 +81,8 @@ namespace Game.Items
                 inventory.TryAddBerry(
                     berryType,
                     requestedAmount,
-                    out int addedAmount
+                    out int addedAmount,
+                    notifyAsPickup: true
                 );
 
             if (!collected || addedAmount <= 0)

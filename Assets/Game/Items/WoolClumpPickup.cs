@@ -192,7 +192,8 @@ namespace Game.Items
                             woolItemDefinition,
                             1,
                             out int addedAmount,
-                            (Color32)woolColor
+                            (Color32)woolColor,
+                            notifyAsPickup: true
                         ) &&
                         addedAmount == 1;
 

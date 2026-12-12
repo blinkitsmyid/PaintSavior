@@ -21,6 +21,11 @@ namespace Game.Items
         public event Action<ItemDefinition, Color32, int, int> ItemAmountChanged;
 
         /// <summary>
+        /// Сообщает о предметах, явно добавленных в результате подбора в игровом мире.
+        /// </summary>
+        public event Action<ItemDefinition, Color32, int> ItemPickedUp;
+
+        /// <summary>
         /// Возвращает количество предмета с указанным цветовым вариантом.
         /// </summary>
         public int GetAmount(
@@ -66,13 +71,14 @@ namespace Game.Items
         }
 
         /// <summary>
-        /// Добавляет предметы до лимита стека и возвращает фактически добавленное количество.
+        /// Добавляет предметы до лимита стека и при необходимости сообщает об успешном подборе.
         /// </summary>
         public bool TryAddItem(
             ItemDefinition definition,
             int amount,
             out int addedAmount,
-            Color32 colorVariant = default)
+            Color32 colorVariant = default,
+            bool notifyAsPickup = false)
         {
             addedAmount = 0;
 
@@ -122,6 +128,15 @@ namespace Game.Items
                 newAmount,
                 definition.MaxStack
             );
+
+            if (notifyAsPickup)
+            {
+                ItemPickedUp?.Invoke(
+                    definition,
+                    normalizedColor,
+                    addedAmount
+                );
+            }
 
             return true;
         }

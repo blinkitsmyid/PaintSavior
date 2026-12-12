@@ -8,7 +8,8 @@ namespace Game.Animals.Core
     public enum AnimalInteractionType
     {
         Pet = 0,
-        Shear = 1
+        Shear = 1,
+        Feed = 2
     }
 
     /// <summary>

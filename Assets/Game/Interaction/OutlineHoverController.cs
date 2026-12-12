@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 
+using Game.Player;
 using Game.Sheep.AI;
 
 namespace Game.Interaction
@@ -30,11 +31,18 @@ namespace Game.Interaction
         private QueryTriggerInteraction triggerInteraction = QueryTriggerInteraction.Ignore;
 
         private OutlineTarget _currentTarget;
+        private PlayerEquipment _playerEquipment;
 
         /// <summary>
         /// Возвращает объект, на который в данный момент наведён луч игрока.
         /// </summary>
         public OutlineTarget CurrentTarget => _currentTarget;
+
+        /// <summary>
+        /// Показывает, доступно ли действие для текущей цели с учётом экипировки игрока.
+        /// </summary>
+        public bool IsCurrentTargetActionAvailable =>
+            IsActionAvailable(_currentTarget);
 
         /// <summary>
         /// Сообщает о смене цели наведения; null означает, что подходящая цель отсутствует.
@@ -46,6 +54,8 @@ namespace Game.Interaction
         /// </summary>
         private void Awake()
         {
+            _playerEquipment = GetComponent<PlayerEquipment>();
+
             if (playerCamera == null)
             {
                 playerCamera = GetComponentInChildren<Camera>();
@@ -125,13 +135,36 @@ namespace Game.Interaction
                 return;
             }
 
+            _currentTarget.SetHighlighted(
+                IsActionAvailable(_currentTarget)
+            );
+        }
+
+        /// <summary>
+        /// Определяет доступность кормления, стрижки или обычного взаимодействия для цели наведения.
+        /// </summary>
+        private bool IsActionAvailable(OutlineTarget target)
+        {
+            if (target == null)
+            {
+                return false;
+            }
+
             SheepBrain sheepBrain =
-                _currentTarget.GetComponentInParent<SheepBrain>();
+                target.GetComponentInParent<SheepBrain>();
 
-            bool shouldHighlight =
-                sheepBrain == null || sheepBrain.CanBeSheared;
+            if (sheepBrain == null)
+            {
+                return true;
+            }
 
-            _currentTarget.SetHighlighted(shouldHighlight);
+            if (_playerEquipment != null &&
+                _playerEquipment.CurrentTool == EquippedTool.Carrot)
+            {
+                return sheepBrain.CanBeFedBy(transform);
+            }
+
+            return sheepBrain.CanBeSheared;
         }
 
         /// <summary>

@@ -143,8 +143,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.71010506
-  m_Center: {x: 0.05001986, y: 0.11665344, z: 0.072632074}
+  m_Radius: 0.98478645
+  m_Center: {x: 0.05001983, y: 0.20248169, z: -0.1162208}
 --- !u!114 &6838697966928475064
 MonoBehaviour:
   m_ObjectHideFlags: 0

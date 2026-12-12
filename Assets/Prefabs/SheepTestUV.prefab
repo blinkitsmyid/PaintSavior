@@ -167,6 +167,7 @@ MonoBehaviour:
   restingDuration: 4
   friendlyDistance: 3
   petDistance: 2.5
+  feedingFrontHalfAngle: 45
   scaredDuration: 5
   minimumFleeDistance: 3
   hitsBeforeWash: 3

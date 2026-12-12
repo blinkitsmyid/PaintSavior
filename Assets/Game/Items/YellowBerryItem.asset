@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Items.ItemDefinition
   itemId: berry_yellow
   displayName: Yellow Berry
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 18e3693cb5f24e5aab2af5add65d9e33, type: 3}
   category: 0
   maxStack: 10
   usesColorVariant: 0

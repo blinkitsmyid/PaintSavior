@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 using Game.Animals.Core;
-using Game.Paint;
 
 namespace Game.Player
 {
@@ -10,7 +9,6 @@ namespace Game.Player
     public sealed class PlayerSheepInteractor : MonoBehaviour
     {
         [Header("References")]
-        [SerializeField] private PaintShooter paintShooter;
         [SerializeField] private Camera playerCamera;
 
         [Header("Interaction")]
@@ -18,18 +16,16 @@ namespace Game.Player
         [SerializeField] private LayerMask interactionMask = ~0;
 
         private PlayerInputActions _inputActions;
+        private PlayerEquipment _equipment;
 
         /// <summary>
-        /// Находит ссылки на стрельбу и камеру игрока.
+        /// Находит экипировку игрока и камеру, используемую для выбора цели взаимодействия.
         /// </summary>
         private void Awake()
         {
             _inputActions = new PlayerInputActions();
 
-            if (paintShooter == null)
-            {
-                paintShooter = GetComponent<PaintShooter>();
-            }
+            _equipment = GetComponent<PlayerEquipment>();
 
             if (playerCamera == null)
             {
@@ -38,15 +34,10 @@ namespace Game.Player
         }
 
         /// <summary>
-        /// Подписывается на действие игрока без оружия для запуска взаимодействия.
+        /// Подписывается на действие E для стрижки или кормления животного.
         /// </summary>
         private void OnEnable()
         {
-            if (paintShooter != null)
-            {
-                paintShooter.UnarmedPrimaryAction += TryPetSheep;
-            }
-
             _inputActions.Player.Interact.performed += OnInteract;
             _inputActions.Player.Enable();
         }
@@ -56,11 +47,6 @@ namespace Game.Player
         /// </summary>
         private void OnDisable()
         {
-            if (paintShooter != null)
-            {
-                paintShooter.UnarmedPrimaryAction -= TryPetSheep;
-            }
-
             if (_inputActions == null)
             {
                 return;
@@ -85,45 +71,7 @@ namespace Game.Player
         }
 
         /// <summary>
-        /// Выполняет Raycast и передаёт животному команду поглаживания.
-        /// </summary>
-        private void TryPetSheep()
-        {
-            if (playerCamera == null)
-            {
-                return;
-            }
-
-            Ray ray = playerCamera.ViewportPointToRay(
-                new Vector3(0.5f, 0.5f, 0f)
-            );
-
-            if (!Physics.Raycast(
-                    ray,
-                    out RaycastHit hit,
-                    interactionDistance,
-                    interactionMask,
-                    QueryTriggerInteraction.Ignore))
-            {
-                return;
-            }
-
-            IAnimalInteractable animal =
-                hit.collider.GetComponentInParent(
-                    typeof(IAnimalInteractable)
-                ) as IAnimalInteractable;
-
-            if (animal != null)
-            {
-                animal.TryInteract(
-                    AnimalInteractionType.Pet,
-                    transform
-                );
-            }
-        }
-
-        /// <summary>
-        /// Передаёт овце команду стрижки при нажатии клавиши E.
+        /// Передаёт животному команду кормления или стрижки в зависимости от предмета в руках.
         /// </summary>
         private void OnInteract(
             InputAction.CallbackContext context)
@@ -154,6 +102,22 @@ namespace Game.Player
 
             if (animal != null)
             {
+                if (_equipment != null &&
+                    _equipment.CurrentTool == EquippedTool.Carrot)
+                {
+                    bool feedingSucceeded = animal.TryInteract(
+                        AnimalInteractionType.Feed,
+                        transform
+                    );
+
+                    if (feedingSucceeded)
+                    {
+                        _equipment.SetCarrotEquipped(false);
+                    }
+
+                    return;
+                }
+
                 animal.TryInteract(
                     AnimalInteractionType.Shear,
                     transform

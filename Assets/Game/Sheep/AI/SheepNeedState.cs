@@ -14,12 +14,16 @@ namespace Game.Sheep.AI
         private readonly Func<float> _actionDurationProvider;
         private readonly Action _finishState;
 
+        private SheepNeedPoint _activePoint;
         private bool _hasMoveOrder;
         private bool _isPerformingAction;
         private float _remainingActionTime;
 
         public SheepStateId Id => _id;
 
+        /// <summary>
+        /// Связывает состояние потребности с передвижением, доступными точками и завершением действия.
+        /// </summary>
         public SheepNeedState(
             SheepStateId id,
             SheepNeedType needType,
@@ -40,13 +44,20 @@ namespace Game.Sheep.AI
                 throw new ArgumentNullException(nameof(finishState));
         }
 
+        /// <summary>
+        /// Сбрасывает ход предыдущего действия и начинает отсчёт длительности потребности.
+        /// </summary>
         public void Enter()
         {
+            _activePoint = null;
             _hasMoveOrder = false;
             _isPerformingAction = false;
             _remainingActionTime = _actionDurationProvider();
         }
 
+        /// <summary>
+        /// Отправляет овцу к точке потребности, разворачивает к объекту перед действием и завершает его по таймеру.
+        /// </summary>
         public void Tick(float deltaTime)
         {
             if (!_hasMoveOrder)
@@ -74,6 +85,15 @@ namespace Game.Sheep.AI
                 }
 
                 _locomotion.Stop();
+
+                if (_activePoint != null &&
+                    !_locomotion.FaceTowards(
+                        _activePoint.transform.position,
+                        deltaTime))
+                {
+                    return;
+                }
+
                 _isPerformingAction = true;
             }
 
@@ -88,13 +108,20 @@ namespace Game.Sheep.AI
             _finishState();
         }
 
+        /// <summary>
+        /// Останавливает движение и очищает выбранную точку при прерывании потребности.
+        /// </summary>
         public void Exit()
         {
             _locomotion?.Stop();
+            _activePoint = null;
             _hasMoveOrder = false;
             _isPerformingAction = false;
         }
 
+        /// <summary>
+        /// Выбирает доступную точку нужды и сохраняет её для перемещения и последующего разворота овцы.
+        /// </summary>
         private bool TryStartMovement()
         {
             if (_locomotion == null || _environment == null ||
@@ -104,12 +131,12 @@ namespace Game.Sheep.AI
                 return false;
             }
 
-            if (!_environment.TryGetRandomPoint(_needType, out SheepNeedPoint point))
+            if (!_environment.TryGetRandomPoint(_needType, out _activePoint))
             {
                 return false;
             }
 
-            return _locomotion.TryMoveTo(point.Position);
+            return _locomotion.TryMoveTo(_activePoint.Position);
         }
     }
 }

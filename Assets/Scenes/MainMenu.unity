@@ -179,10 +179,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.9607843, g: 0.74509805, b: 0.37254903, a: 1}
-    m_HighlightedColor: {r: 0.96862745, g: 0.79607844, b: 0.49803922, a: 1}
-    m_PressedColor: {r: 0.8454902, g: 0.6556863, b: 0.32784316, a: 1}
-    m_SelectedColor: {r: 0.96862745, g: 0.79607844, b: 0.49803922, a: 1}
+    m_NormalColor: {r: 0.8805031, g: 0.8805031, b: 0.8805031, a: 1}
+    m_HighlightedColor: {r: 0.8490566, g: 0.84217083, b: 0.8303667, a: 1}
+    m_PressedColor: {r: 0.7169812, g: 0.7169812, b: 0.7169812, a: 1}
+    m_SelectedColor: {r: 0.899371, g: 0.89418596, b: 0.88522995, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -227,7 +227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.9607843, g: 0.74509805, b: 0.37254903, a: 1}
+  m_Color: {r: 0.38039216, g: 0.5803922, b: 0.2784314, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -309,7 +309,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0418\u0413\u0420\u0410\u0422\u042C"
+  m_text: "\u0418\u0433\u0440\u0430\u0442\u044C"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
   m_sharedMaterial: {fileID: -6646860957334150466, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
@@ -318,8 +318,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281680708
-  m_fontColor: {r: 0.26666668, g: 0.2627451, b: 0.20784314, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -446,7 +446,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0412\u042B\u0425\u041E\u0414"
+  m_text: "\u0412\u044B\u0445\u043E\u0434"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
   m_sharedMaterial: {fileID: -6646860957334150466, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
@@ -455,8 +455,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281680708
-  m_fontColor: {r: 0.26666668, g: 0.2627451, b: 0.20784314, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -604,7 +604,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.6745098, g: 0.8117647, b: 0.6156863, a: 1}
+  m_Color: {r: 0.29803923, g: 0.2, b: 0.14901961, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -678,7 +678,7 @@ RectTransform:
   m_AnchorMin: {x: 0.69, y: 0.5}
   m_AnchorMax: {x: 0.69, y: 0.5}
   m_AnchoredPosition: {x: -93.099976, y: -30}
-  m_SizeDelta: {x: 450, y: 300}
+  m_SizeDelta: {x: 480, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &637253775
 MonoBehaviour:
@@ -700,12 +700,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "WASD  - \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435\nShift  - \u0431\u0435\u0433\n\u041F\u0440\u043E\u0431\u0435\u043B 
-    - \u043F\u0440\u044B\u0436\u043E\u043A\nQ  - \u0432\u0437\u044F\u0442\u044C /
-    \u0443\u0431\u0440\u0430\u0442\u044C \u0440\u043E\u0433\u0430\u0442\u043A\u0443\n\u0417\u0430\u0436\u0430\u0442\u044C
+  m_text: "Shift - \u0431\u0435\u0433\nQ  - \u0432\u0437\u044F\u0442\u044C / \u0443\u0431\u0440\u0430\u0442\u044C
+    \u0440\u043E\u0433\u0430\u0442\u043A\u0443\nE  - \u0432\u0437\u0430\u0438\u043C\u043E\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\n\u0417\u0430\u0436\u0430\u0442\u044C
     \u041B\u041A\u041C - \u043D\u0430\u0442\u044F\u043D\u0443\u0442\u044C, \u043E\u0442\u043F\u0443\u0441\u0442\u0438\u0442\u044C
     - \u0432\u044B\u0441\u0442\u0440\u0435\u043B\n\u041F\u041A\u041C  - \u043E\u0442\u043C\u0435\u043D\u0438\u0442\u044C
-    \u0432\u044B\u0441\u0442\u0440\u0435\u043B\nE  - \u0432\u0437\u0430\u0438\u043C\u043E\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435"
+    \u0432\u044B\u0441\u0442\u0440\u0435\u043B\n\u041A\u043E\u043B\u0435\u0441\u043E
+    \u043C\u044B\u0448\u0438 - \u0441\u043C\u0435\u043D\u0438\u0442\u044C \u0441\u043D\u0430\u0440\u044F\u0434\n\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
   m_sharedMaterial: {fileID: -6646860957334150466, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
@@ -835,7 +835,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.98039216, g: 0.95686275, b: 0.87058824, a: 1}
+  m_Color: {r: 0.8679245, g: 0.7810522, b: 0.6304734, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1024,7 +1024,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0423\u041F\u0420\u0410\u0412\u041B\u0415\u041D\u0418\u0415"
+  m_text: "\u0423\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
   m_sharedMaterial: {fileID: -6646860957334150466, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
@@ -1033,8 +1033,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281948994
-  m_fontColor: {r: 0.25882354, g: 0.35686275, b: 0.22352941, a: 1}
+    rgba: 4282536785
+  m_fontColor: {r: 0.31764707, g: 0.3254902, b: 0.25882354, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1051,14 +1051,14 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 38
-  m_fontSizeBase: 38
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 2
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -1868,7 +1868,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1754045273}
   - component: {fileID: 1754045275}
-  - component: {fileID: 1754045274}
   m_Layer: 0
   m_Name: ControlsCard
   m_TagString: Untagged
@@ -1897,36 +1896,6 @@ RectTransform:
   m_AnchoredPosition: {x: -136, y: 0}
   m_SizeDelta: {x: 490, y: 420}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1754045274
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1754045272}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.91764706, g: 0.9019608, b: 0.79607844, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!222 &1754045275
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2006,7 +1975,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbfa299a48291504cad75245471390e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.MainMenuController
-  gameplaySceneName: 
+  gameplaySceneName: LevelCodeTest
 --- !u!4 &1957829443
 Transform:
   m_ObjectHideFlags: 0
@@ -2082,10 +2051,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.83137256, g: 0.52156866, b: 0.39607844, a: 1}
-    m_HighlightedColor: {r: 0.86509806, g: 0.6172549, b: 0.51686275, a: 1}
-    m_PressedColor: {r: 0.73160785, g: 0.4589804, b: 0.34854904, a: 1}
-    m_SelectedColor: {r: 0.86509806, g: 0.6172549, b: 0.51686275, a: 1}
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 0.8490566, g: 0.8463866, b: 0.8463866, a: 1}
+    m_SelectedColor: {r: 0.9686275, g: 0.96470594, b: 0.96470594, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -2130,7 +2099,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.83137256, g: 0.52156866, b: 0.39607844, a: 1}
+  m_Color: {r: 0.7607843, g: 0.36078432, b: 0.27058825, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
