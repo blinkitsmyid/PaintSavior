@@ -1,4 +1,5 @@
 using UnityEngine;
+using Game.Animals.Core;
 
 namespace Game.Sheep.AI
 {
@@ -7,20 +8,29 @@ namespace Game.Sheep.AI
     {
         [SerializeField] private SheepNeedPoint[] points;
 
+        /// <summary>
+        /// Проверяет наличие свободного места для выбранной потребности.
+        /// </summary>
         public bool HasAvailablePoint(SheepNeedType need)
         {
             return CountAvailablePoints(need) > 0;
         }
 
-        public bool TryGetRandomPoint(
+        /// <summary>
+        /// Выбирает случайную свободную точку и сразу закрепляет её за животным.
+        /// </summary>
+        public bool TryReserveRandomPoint(
             SheepNeedType need,
-            out SheepNeedPoint point)
+            AnimalLocomotion owner,
+            out SheepNeedPoint point,
+            out Vector3 position)
         {
             point = null;
+            position = default;
 
             int availableCount = CountAvailablePoints(need);
 
-            if (availableCount == 0)
+            if (owner == null || availableCount == 0)
             {
                 return false;
             }
@@ -38,14 +48,22 @@ namespace Game.Sheep.AI
 
                 if (selectedIndex-- == 0)
                 {
-                    point = candidate;
-                    return true;
+                    if (candidate.TryReserve(owner, out position))
+                    {
+                        point = candidate;
+                        return true;
+                    }
+
+                    return false;
                 }
             }
 
             return false;
         }
 
+        /// <summary>
+        /// Считает активные точки нужного типа, которые ещё никто не занял.
+        /// </summary>
         private int CountAvailablePoints(SheepNeedType need)
         {
             if (points == null)
@@ -66,12 +84,14 @@ namespace Game.Sheep.AI
             return count;
         }
 
+        /// <summary>
+        /// Проверяет тип и свободное место у точки потребности.
+        /// </summary>
         private static bool IsAvailableFor(
             SheepNeedPoint point,
             SheepNeedType need)
         {
-            return point != null && point.isActiveAndEnabled &&
-                point.NeedType == need;
+            return point != null && point.IsFree && point.NeedType == need;
         }
     }
 }

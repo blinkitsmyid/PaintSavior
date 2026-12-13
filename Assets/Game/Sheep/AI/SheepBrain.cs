@@ -81,7 +81,7 @@ namespace Game.Sheep.AI
         private SheepScaredState _scaredState;
         private SheepSeekingWaterState _seekingWaterState;
         private SheepWashingState _washingState;
-        private SheepShearingState _shearingState;
+        private SheepShearingAction _shearingAction;
         private SheepScaredBehaviorSource _scaredBehaviorSource;
         private SheepSeekingWaterBehaviorSource _seekingWaterBehaviorSource;
         private SheepWanderingBehaviorSource _wanderingBehaviorSource;
@@ -99,13 +99,16 @@ namespace Game.Sheep.AI
         public bool IsScared => CurrentStateId == SheepStateId.ScaredRun;
 
         /// <summary>
+        /// Показывает, выполняется ли независимое действие стрижки поверх текущего состояния овцы.
+        /// </summary>
+        public bool IsShearing =>
+            _shearingAction != null && _shearingAction.IsActive;
+
+        /// <summary>
         /// Показывает, выполнены ли условия для начала стрижки овцы.
         /// </summary>
         public bool CanBeSheared =>
-            !IsScared &&
-            CurrentStateId != SheepStateId.SeekingWater &&
-            CurrentStateId != SheepStateId.Washing &&
-            CurrentStateId != SheepStateId.Shearing &&
+            !IsShearing &&
             woolGrowth != null &&
             woolGrowth.IsFullyGrown &&
             HasRequiredPaintForShearing();
@@ -264,8 +267,7 @@ namespace Game.Sheep.AI
                 GetWashBlobDuration,
                 FinishWashing
             );
-            _shearingState = new SheepShearingState(
-                locomotion,
+            _shearingAction = new SheepShearingAction(
                 GetShearingDuration,
                 FinishShearing
             );
@@ -339,6 +341,8 @@ namespace Game.Sheep.AI
         {
             TryProcessBehaviorRequests(out _);
 
+            _shearingAction?.Tick(Time.deltaTime);
+
             bool pauseStateMachine = _pathBlockReaction != null &&
                 _pathBlockReaction.Tick(
                     Time.deltaTime,
@@ -360,6 +364,8 @@ namespace Game.Sheep.AI
         /// </summary>
         private void OnDisable()
         {
+            _shearingAction?.Cancel();
+
             if (paintController != null)
             {
                 paintController.PaintHitReceived -= OnPaintHitReceived;
@@ -433,8 +439,8 @@ namespace Game.Sheep.AI
                 this
             );
 
-            _stateMachine.TransitionTo(_shearingState);
-            return true;
+            return _shearingAction != null &&
+                _shearingAction.TryStart();
         }
 
         /// <summary>
@@ -556,15 +562,13 @@ namespace Game.Sheep.AI
         }
 
         /// <summary>
-        /// Завершает состояние стрижки и возвращает овцу к обычному поведению.
+        /// Завершает независимое действие стрижки, сохраняя текущее состояние поведения овцы.
         /// </summary>
         private void FinishShearing()
         {
             woolDropSpawner?.SpawnCurrentWool();
             woolGrowth?.ResetToShaved();
-            _contaminationState.CancelWashIntent();
             paintController?.ClearAllBlobs();
-            ReturnToIdle();
         }
 
         /// <summary>

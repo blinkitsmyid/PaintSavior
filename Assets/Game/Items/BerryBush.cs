@@ -1,3 +1,5 @@
+using System.Collections;
+
 using UnityEngine;
 
 using Game.Audio;
@@ -17,6 +19,7 @@ namespace Game.Items
         [Header("Visual Stock")]
         [Tooltip("Модели ягод на кусте в порядке их исчезновения. Пустой список сохраняет прежнее бесконечное поведение куста.")]
         [SerializeField] private GameObject[] berryVisuals;
+        [SerializeField, Min(0f)] private float berryRespawnDelay = 30f;
 
         [Header("Collection Feedback")]
         [SerializeField] private AudioSource collectionAudioSource;
@@ -148,7 +151,22 @@ namespace Game.Items
                 }
 
                 berryVisual.SetActive(false);
+                StartCoroutine(RespawnBerryVisual(berryVisual));
                 remainingAmount--;
+            }
+        }
+
+        /// <summary>
+        /// Возвращает собранную визуальную ягоду на куст после заданной задержки.
+        /// </summary>
+        private IEnumerator RespawnBerryVisual(
+            GameObject berryVisual)
+        {
+            yield return new WaitForSeconds(berryRespawnDelay);
+
+            if (berryVisual != null)
+            {
+                berryVisual.SetActive(true);
             }
         }
 

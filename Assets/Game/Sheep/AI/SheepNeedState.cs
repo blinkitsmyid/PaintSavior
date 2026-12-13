@@ -1,6 +1,7 @@
 using System;
 
 using Game.Animals.Core;
+using UnityEngine;
 
 namespace Game.Sheep.AI
 {
@@ -17,6 +18,11 @@ namespace Game.Sheep.AI
         private SheepNeedPoint _activePoint;
         private bool _hasMoveOrder;
         private bool _isPerformingAction;
+        private bool _isLeaving;
+        private bool _hasDepartureOrder;
+        private Vector3 _interactionPosition;
+        private float _departureTime;
+        private float _departureRetryTime;
         private float _remainingActionTime;
 
         public SheepStateId Id => _id;
@@ -52,6 +58,8 @@ namespace Game.Sheep.AI
             _activePoint = null;
             _hasMoveOrder = false;
             _isPerformingAction = false;
+            _isLeaving = false;
+            _hasDepartureOrder = false;
             _remainingActionTime = _actionDurationProvider();
         }
 
@@ -69,6 +77,49 @@ namespace Game.Sheep.AI
                 }
 
                 _hasMoveOrder = true;
+            }
+
+            if (_activePoint == null ||
+                !_activePoint.IsReservedBy(_locomotion))
+            {
+                _finishState();
+                return;
+            }
+
+            if (_isLeaving)
+            {
+                _departureTime -= deltaTime;
+                if (_departureTime <= 0f)
+                {
+                    _finishState();
+                    return;
+                }
+
+                if (!_hasDepartureOrder || _locomotion.HasInvalidPath)
+                {
+                    _departureRetryTime -= deltaTime;
+                    if (_departureRetryTime <= 0f)
+                    {
+                        _hasDepartureOrder = _locomotion.TryMoveAwayFrom(
+                            _activePoint.transform.position,
+                            _activePoint.DepartureDistance);
+                        _departureRetryTime = 0.5f;
+                    }
+
+                    return;
+                }
+
+                Vector3 offset = _locomotion.Position - _interactionPosition;
+                offset.y = 0f;
+                if (offset.sqrMagnitude >=
+                        _activePoint.DepartureDistance *
+                        _activePoint.DepartureDistance * 0.64f ||
+                    _locomotion.HasReachedDestination)
+                {
+                    _finishState();
+                }
+
+                return;
             }
 
             if (!_isPerformingAction)
@@ -105,7 +156,12 @@ namespace Game.Sheep.AI
             }
 
             _woolGrowth.TryCompleteNeed(_needType);
-            _finishState();
+            _isLeaving = true;
+            _departureTime = _activePoint.DepartureTimeout;
+            _hasDepartureOrder = _locomotion.TryMoveAwayFrom(
+                _activePoint.transform.position,
+                _activePoint.DepartureDistance);
+            _departureRetryTime = 0.5f;
         }
 
         /// <summary>
@@ -113,10 +169,13 @@ namespace Game.Sheep.AI
         /// </summary>
         public void Exit()
         {
+            _activePoint?.Release(_locomotion);
             _locomotion?.Stop();
             _activePoint = null;
             _hasMoveOrder = false;
             _isPerformingAction = false;
+            _isLeaving = false;
+            _hasDepartureOrder = false;
         }
 
         /// <summary>
@@ -131,12 +190,23 @@ namespace Game.Sheep.AI
                 return false;
             }
 
-            if (!_environment.TryGetRandomPoint(_needType, out _activePoint))
+            if (!_environment.TryReserveRandomPoint(
+                    _needType,
+                    _locomotion,
+                    out _activePoint,
+                    out _interactionPosition))
             {
                 return false;
             }
 
-            return _locomotion.TryMoveTo(_activePoint.Position);
+            if (_locomotion.TryMoveTo(_interactionPosition))
+            {
+                return true;
+            }
+
+            _activePoint.Release(_locomotion);
+            _activePoint = null;
+            return false;
         }
     }
 }

@@ -37,6 +37,6 @@ MonoBehaviour:
   washPriority: 90
   scaredPriority: 80
   interactionPriority: 70
-  needPriority: 40
+  needPriority: 10
   wanderingPriority: 20
-  idlePriority: 10
+  idlePriority: 40

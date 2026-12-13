@@ -10,6 +10,7 @@ namespace Game.Animals.Core
     [RequireComponent(typeof(NavMeshAgent))]
     public sealed class AnimalLocomotion : MonoBehaviour
     {
+        private NavMeshPath _departurePath;
         [Header("Configuration")]
         [SerializeField] private AnimalDefinition definition;
 
@@ -88,6 +89,8 @@ namespace Game.Animals.Core
         /// </summary>
         private void Awake()
         {
+            _departurePath = new NavMeshPath();
+
             if (agent == null)
             {
                 agent = GetComponent<NavMeshAgent>();
@@ -137,6 +140,48 @@ namespace Game.Animals.Core
             agent.isStopped = false;
 
             return agent.SetDestination(destination);
+        }
+
+        /// <summary>
+        /// Находит достижимое место для отхода от объекта и начинает движение к нему.
+        /// </summary>
+        public bool TryMoveAwayFrom(Vector3 source, float distance)
+        {
+            if (!IsReady || distance <= 0f)
+            {
+                return false;
+            }
+
+            Vector3 direction = Position - source;
+            direction.y = 0f;
+            if (direction.sqrMagnitude < 0.01f)
+            {
+                direction = transform.forward;
+                direction.y = 0f;
+            }
+
+            direction.Normalize();
+            int firstOffset = Random.Range(0, 8);
+            for (int attempt = 0; attempt < 8; attempt++)
+            {
+                float angle = ((firstOffset + attempt) % 8) * 45f;
+                Vector3 candidate = Position +
+                    Quaternion.Euler(0f, angle, 0f) * direction * distance;
+
+                if (!NavMesh.SamplePosition(candidate, out NavMeshHit hit,
+                        0.75f, agent.areaMask) ||
+                    (hit.position - source).sqrMagnitude <
+                    distance * distance * 0.64f ||
+                    !agent.CalculatePath(hit.position, _departurePath) ||
+                    _departurePath.status != NavMeshPathStatus.PathComplete)
+                {
+                    continue;
+                }
+
+                return TryMoveTo(hit.position);
+            }
+
+            return false;
         }
 
         /// <summary>
