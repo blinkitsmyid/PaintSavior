@@ -293,8 +293,8 @@ public sealed class LDTestGrassPainter : EditorWindow
         var prefabs = new GameObject[VariantNames.Length];
         for (var i = 0; i < VariantNames.Length; i++)
         {
-            var texturePath = $"Assets/Art/props/{VariantNames[i]}/{VariantNames[i]}_Texture_01.png";
-            var modelPath = $"Assets/Art/props/{VariantNames[i]}/{VariantNames[i]}.fbx";
+            var texturePath = $"Assets/Art/Environment Props/Models/Props/{VariantNames[i]}/{VariantNames[i]}_Texture_01.png";
+            var modelPath = $"Assets/Art/Environment Props/Models/{VariantNames[i]}.fbx";
             var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath);
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(modelPath);
             if (texture == null || model == null)

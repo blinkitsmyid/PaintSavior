@@ -24,7 +24,7 @@ public sealed class TerrainTreeBrush : EditorWindow
     void OnEnable()
     {
         palette = Enumerable.Range(1, 10)
-            .Select(i => AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Art/props/Tree{i}/Tree{i}.fbx"))
+            .Select(i => AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Art/Environment Props/Models/Tree{i}.fbx"))
             .Where(model => model).ToArray();
         names = new[] { "Своя модель / образец" }.Concat(palette.Select(model => model.name)).ToArray();
         if (!tree) tree = palette.FirstOrDefault();
