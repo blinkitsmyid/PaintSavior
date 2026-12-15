@@ -16,6 +16,8 @@ namespace Game.Player
         [SerializeField] private Camera playerCamera;
         [SerializeField] private BerryInventory berryInventory;
         [SerializeField] private MailPanelUI mailPanel;
+        [SerializeField] private CraftUI craftUI;
+        [SerializeField] private ItemInventory itemInventory;
 
         [Header("Interaction")]
         [SerializeField, Min(0.1f)] private float interactionDistance = 3f;
@@ -32,6 +34,8 @@ namespace Game.Player
             _inputActions =
                 new PlayerInputActions();
             _mailPanel = mailPanel != null ? mailPanel : GetComponent<MailPanelUI>();
+            if (craftUI == null) craftUI = FindFirstObjectByType<CraftUI>();
+            if (itemInventory == null) itemInventory = GetComponent<ItemInventory>();
 
             if (playerCamera == null)
             {
@@ -119,6 +123,13 @@ namespace Game.Player
                 {
                     _mailPanel.Open(mailbox);
                 }
+                return;
+            }
+
+            SpinningStation station = hit.collider.GetComponentInParent<SpinningStation>();
+            if (station != null)
+            {
+                if (craftUI != null) craftUI.Open(itemInventory);
                 return;
             }
 

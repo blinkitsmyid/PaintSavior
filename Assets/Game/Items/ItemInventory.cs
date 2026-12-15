@@ -71,6 +71,25 @@ namespace Game.Items
         }
 
         /// <summary>
+        /// Находит цветовой стек, которого достаточно для передачи заказа.
+        /// </summary>
+        public bool TryFindColor(ItemDefinition definition, int amount, out Color32 color)
+        {
+            color = default;
+            if (definition == null || !definition.UsesColorVariant || amount <= 0 ||
+                !_amounts.TryGetValue(definition, out Dictionary<Color32, int> variants))
+                return false;
+
+            foreach (KeyValuePair<Color32, int> variant in variants)
+            {
+                if (variant.Value < amount) continue;
+                color = variant.Key;
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
         /// Добавляет предметы до лимита стека и при необходимости сообщает об успешном подборе.
         /// </summary>
         public bool TryAddItem(

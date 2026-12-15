@@ -18,9 +18,28 @@ namespace Game.Items
         [SerializeField] private AudioCue mailReceivedCue;
         [SerializeField] private AudioService audioService;
 
-        private readonly List<MailLetter> _letters = new List<MailLetter>();
+        /// <summary>
+        /// Хранит состояние конкретного полученного письма независимо от его шаблона.
+        /// </summary>
+        public sealed class Entry
+        {
+            public MailLetter Letter { get; }
+            public bool SketchClaimed { get; internal set; }
+            public bool ReplySent { get; internal set; }
+            public string SentMessage { get; internal set; }
 
-        public IReadOnlyList<MailLetter> Letters => _letters;
+            /// <summary>
+            /// Создаёт запись для одного доставленного письма.
+            /// </summary>
+            internal Entry(MailLetter letter)
+            {
+                Letter = letter;
+            }
+        }
+
+        private readonly List<Entry> _letters = new List<Entry>();
+
+        public IReadOnlyList<Entry> Letters => _letters;
         public bool HasMail => _letters.Count > 0;
         public event Action MailChanged;
 
@@ -43,7 +62,7 @@ namespace Game.Items
             {
                 if (letter != null)
                 {
-                    _letters.Add(letter);
+                    _letters.Add(new Entry(letter));
                 }
             }
         }
@@ -69,7 +88,7 @@ namespace Game.Items
                 return false;
             }
 
-            _letters.Add(letter);
+            _letters.Add(new Entry(letter));
             MailChanged?.Invoke();
             if (audioService != null)
             {
@@ -80,17 +99,63 @@ namespace Game.Items
         }
 
         /// <summary>
-        /// Удаляет письмо после успешного получения эскиза игроком.
+        /// Отмечает получение эскиза, сохраняя письмо в списке.
         /// </summary>
-        public bool RemoveLetter(MailLetter letter)
+        public bool MarkSketchClaimed(Entry entry)
         {
-            if (!_letters.Remove(letter))
+            if (entry == null || !_letters.Contains(entry) || entry.SketchClaimed)
             {
                 return false;
             }
 
+            entry.SketchClaimed = true;
             MailChanged?.Invoke();
             return true;
+        }
+
+        /// <summary>
+        /// Передаёт готовый заказ из инвентаря и сохраняет отправленный ответ один раз.
+        /// </summary>
+        public bool TrySendReply(Entry entry, ItemInventory inventory, string message)
+        {
+            if (entry == null || !_letters.Contains(entry) || entry.ReplySent ||
+                entry.Letter == null || inventory == null || string.IsNullOrWhiteSpace(message))
+            {
+                return false;
+            }
+
+            ItemDefinition product = entry.Letter.CompletedProduct;
+            int amount = entry.Letter.RequiredAmount;
+            if (!CanFulfill(entry.Letter, inventory, out Color32 color))
+            {
+                return false;
+            }
+
+            entry.ReplySent = true;
+            if (!inventory.TryConsumeItem(product, amount, color))
+            {
+                entry.ReplySent = false;
+                return false;
+            }
+
+            entry.SentMessage = message;
+            MailChanged?.Invoke();
+            return true;
+        }
+
+        /// <summary>
+        /// Проверяет наличие готового заказа и выбирает цвет списываемого предмета.
+        /// </summary>
+        public static bool CanFulfill(MailLetter letter, ItemInventory inventory, out Color32 color)
+        {
+            color = default;
+            if (letter == null || inventory == null || letter.CompletedProduct == null) return false;
+            ItemDefinition product = letter.CompletedProduct;
+            if (product.UsesColorVariant && letter.AcceptAnyColor)
+                return inventory.TryFindColor(product, letter.RequiredAmount, out color);
+
+            color = letter.ProductColor;
+            return inventory.HasItem(product, letter.RequiredAmount, color);
         }
     }
 }

@@ -56,7 +56,7 @@ namespace Game.UI
         /// </summary>
         private void Update()
         {
-            if (MailPanelUI.BlocksPause)
+            if (MailPanelUI.BlocksPause || CraftUI.BlocksPause)
             {
                 return;
             }

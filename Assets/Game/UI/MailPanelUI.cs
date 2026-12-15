@@ -6,7 +6,7 @@ using Game.Items;
 namespace Game.UI
 {
     /// <summary>
-    /// Показывает письма ящика и передаёт выбранный эскиз в инвентарь игрока.
+    /// Показывает письма, эскизы и ответы на заказы через инвентарь игрока.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class MailPanelUI : MonoBehaviour
@@ -44,13 +44,17 @@ namespace Game.UI
         [SerializeField, Min(1f)] private float messageFontSize = 24f;
 
         [Header("Buttons Layout")]
-        [SerializeField] private Vector2 claimPosition = new Vector2(170, -225);
+        [SerializeField] private Vector2 claimPosition = new Vector2(65, -225);
         [SerializeField] private Vector2 claimSize = new Vector2(270, 65);
         [SerializeField] private Vector2 sketchPosition = new Vector2(-115, 0);
         [SerializeField] private Vector2 sketchSize = new Vector2(40, 40);
         [SerializeField] private Vector2 closePosition = new Vector2(380, 260);
         [SerializeField] private Vector2 closeSize = new Vector2(150, 40);
         [SerializeField, Min(1f)] private float buttonFontSize = 20f;
+        [SerializeField] private Vector2 replyPosition = new Vector2(350, -225);
+        [SerializeField] private Vector2 replySize = new Vector2(180, 65);
+        [SerializeField] private Vector2 attachmentPosition = new Vector2(175, -160);
+        [SerializeField] private Vector2 attachmentSize = new Vector2(500, 45);
 
         private GameObject _panel;
         private Transform _list;
@@ -59,8 +63,15 @@ namespace Game.UI
         private Image _portrait;
         private Image _sketchIcon;
         private Button _claim;
+        private Button _reply;
+        private GameObject _messageViewport;
+        private TMP_InputField _replyInput;
+        private TMP_Text _attachment;
+        private Image _productIcon;
         private Mailbox _mailbox;
-        private MailLetter _selected;
+        private Mailbox.Entry _selected;
+        private enum View { Letter, Compose, Sent }
+        private View _view;
         private CursorLockMode _previousLock;
         private bool _previousVisible;
         private float _previousScale;
@@ -89,6 +100,7 @@ namespace Game.UI
             _mailbox = mailbox;
             _openPanel = this;
             _mailbox.MailChanged += RefreshList;
+            if (inventory != null) inventory.ItemAmountChanged += OnInventoryChanged;
             _previousLock = Cursor.lockState;
             _previousVisible = Cursor.visible;
             _previousScale = Time.timeScale;
@@ -113,6 +125,7 @@ namespace Game.UI
         {
             if (_mailbox == null) return;
             _mailbox.MailChanged -= RefreshList;
+            if (inventory != null) inventory.ItemAmountChanged -= OnInventoryChanged;
             _mailbox = null;
             _openPanel = null;
             _closedFrame = Time.frameCount;
@@ -152,22 +165,25 @@ namespace Game.UI
         {
             if (_mailbox == null) return;
             foreach (Transform child in _list) Destroy(child.gameObject);
+            Mailbox.Entry previous = _selected;
             _selected = null;
             _sender.text = "";
             _message.text = "";
             _portrait.enabled = false;
             _sketchIcon.enabled = false;
             _claim.interactable = false;
-            foreach (MailLetter letter in _mailbox.Letters)
+            foreach (Mailbox.Entry entry in _mailbox.Letters)
             {
+                MailLetter letter = entry.Letter;
                 if (letter == null) continue;
-                MailLetter captured = letter;
                 Button button = MakeButton(_list, letter.SenderName + "\n" + Preview(letter.Message), letterButtonSize);
-                button.onClick.AddListener(() => Select(captured));
+                button.onClick.AddListener(() => Select(entry));
             }
-            if (_mailbox.HasMail) Select(_mailbox.Letters[0]);
+            if (_mailbox.HasMail)
+                Select(previous != null ? previous : _mailbox.Letters[0]);
             else
             {
+                SetView(View.Letter);
                 _sender.text = "Почтовый ящик";
                 _message.text = "Писем пока нет.";
             }
@@ -185,32 +201,154 @@ namespace Game.UI
         /// <summary>
         /// Показывает полное письмо и изображение доступного эскиза.
         /// </summary>
-        private void Select(MailLetter letter)
+        private void Select(Mailbox.Entry entry)
         {
+            MailLetter letter = entry != null ? entry.Letter : null;
             if (letter == null) return;
-            _selected = letter;
+            _selected = entry;
+            SetView(View.Letter);
+            _claim.GetComponent<RectTransform>().anchoredPosition = claimPosition;
             _sender.text = letter.SenderName;
             _message.text = letter.Message;
             _portrait.sprite = letter.SenderPortrait;
             _portrait.enabled = letter.SenderPortrait != null;
             _sketchIcon.sprite = letter.SketchItem != null ? letter.SketchItem.Icon : null;
             _sketchIcon.enabled = _sketchIcon.sprite != null;
-            _claim.interactable = letter.SketchItem != null;
+            _claim.interactable = letter.SketchItem != null && !entry.SketchClaimed;
+            SetButtonText(_claim, entry.SketchClaimed ? "Эскиз получен" : "Забрать эскиз");
+            _reply.interactable = true;
+            SetButtonText(_reply, entry.ReplySent ? "Ответ" : "Ответить");
+            UpdateReplyVisibility();
         }
 
         /// <summary>
-        /// Выдаёт эскиз с уведомлением и убирает письмо только после успешной выдачи.
+        /// Выдаёт эскиз один раз и сохраняет исходное письмо в почте.
         /// </summary>
         private void Claim()
         {
+            if (_view == View.Compose)
+            {
+                Select(_selected);
+                return;
+            }
             if (_mailbox == null || _selected == null || inventory == null ||
-                _selected.SketchItem == null) return;
-            if (!inventory.TryAddItem(_selected.SketchItem, 1, out int added,
+                _selected.SketchClaimed || _selected.Letter.SketchItem == null) return;
+            if (!inventory.TryAddItem(_selected.Letter.SketchItem, 1, out int added,
                     notifyAsPickup: true) || added <= 0) return;
-            Mailbox mailbox = _mailbox;
-            MailLetter letter = _selected;
+            _mailbox.MarkSketchClaimed(_selected);
             Close();
-            mailbox.RemoveLetter(letter);
+        }
+
+        /// <summary>
+        /// Переключает просмотр письма, подготовку ответа и просмотр отправленного ответа.
+        /// </summary>
+        private void Reply()
+        {
+            if (_selected == null || _mailbox == null) return;
+            if (_view == View.Compose)
+            {
+                Mailbox.Entry entry = _selected;
+                string message = _replyInput.text;
+                if (_mailbox.TrySendReply(entry, inventory, message))
+                {
+                    Select(entry);
+                    ShowSent();
+                }
+                return;
+            }
+            if (_view == View.Sent)
+            {
+                Select(_selected);
+                return;
+            }
+            if (_selected.ReplySent)
+            {
+                ShowSent();
+                return;
+            }
+            SetView(View.Compose);
+            _sender.text = "Ответ для " + _selected.Letter.SenderName;
+            _portrait.enabled = false;
+            _claim.GetComponent<RectTransform>().anchoredPosition = new Vector2(30, -225);
+            _claim.interactable = true;
+            _replyInput.text = _selected.Letter.ReplyMessage ?? "";
+            SetButtonText(_claim, "Назад");
+            SetButtonText(_reply, "Отправить");
+            UpdateSendAvailability();
+        }
+
+        /// <summary>
+        /// Показывает сохранённый ответ и предмет, переданный с заказом.
+        /// </summary>
+        private void ShowSent()
+        {
+            SetView(View.Sent);
+            _sender.text = "Ваш ответ для " + _selected.Letter.SenderName;
+            _portrait.enabled = false;
+            _message.text = _selected.SentMessage;
+            SetButtonText(_reply, "К письму");
+        }
+
+        /// <summary>
+        /// Меняет видимые элементы почты и показывает данные предмета заказа.
+        /// </summary>
+        private void SetView(View view)
+        {
+            _view = view;
+            _messageViewport.SetActive(view != View.Compose);
+            _replyInput.gameObject.SetActive(view == View.Compose);
+            _claim.gameObject.SetActive(_selected != null && view != View.Sent);
+            _reply.gameObject.SetActive(_selected != null);
+            bool showProduct = _selected != null && view != View.Letter;
+            ItemDefinition product = showProduct ? _selected.Letter.CompletedProduct : null;
+            _attachment.gameObject.SetActive(showProduct);
+            _productIcon.gameObject.SetActive(showProduct && product != null && product.Icon != null);
+            if (showProduct)
+            {
+                _attachment.text = product != null
+                    ? $"Заказ: {product.DisplayName} ×{_selected.Letter.RequiredAmount}"
+                    : "Предмет заказа не назначен";
+                _productIcon.sprite = product != null ? product.Icon : null;
+            }
+            _sketchIcon.gameObject.SetActive(view == View.Letter);
+        }
+
+        /// <summary>
+        /// Разрешает отправку при наличии текста и нужного количества готовых предметов.
+        /// </summary>
+        private void UpdateSendAvailability()
+        {
+            if (_view != View.Compose || _selected == null) return;
+            _reply.interactable = Mailbox.CanFulfill(_selected.Letter, inventory, out _) &&
+                !string.IsNullOrWhiteSpace(_replyInput.text);
+        }
+
+        /// <summary>
+        /// Показывает действие ответа только для выполненного заказа или сохранённого ответа.
+        /// </summary>
+        private void UpdateReplyVisibility()
+        {
+            if (_view != View.Letter) return;
+            MailLetter letter = _selected != null ? _selected.Letter : null;
+            bool ready = Mailbox.CanFulfill(letter, inventory, out _);
+            _reply.gameObject.SetActive(_selected != null && (_selected.ReplySent || ready));
+        }
+
+        /// <summary>
+        /// Обновляет доступность ответа при изменении количества предметов игрока.
+        /// </summary>
+        private void OnInventoryChanged(ItemDefinition item, Color32 color, int amount, int maxStack)
+        {
+            UpdateReplyVisibility();
+            UpdateSendAvailability();
+        }
+
+        /// <summary>
+        /// Обновляет подпись кнопки при смене действия.
+        /// </summary>
+        private static void SetButtonText(Button button, string text)
+        {
+            button.GetComponentInChildren<TMP_Text>(true).text = text;
         }
 
         /// <summary>
@@ -259,6 +397,7 @@ namespace Game.UI
             _sender = Label(root, senderSize, senderPosition, senderFontSize);
             RectTransform messageViewport = Box(root, "Message scroll", messageSize,
                 messagePosition, Color.clear);
+            _messageViewport = messageViewport.gameObject;
             messageViewport.gameObject.AddComponent<RectMask2D>();
             ScrollRect messageScroll = messageViewport.gameObject.AddComponent<ScrollRect>();
             messageScroll.viewport = messageViewport;
@@ -274,6 +413,23 @@ namespace Game.UI
             messageFit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             messageScroll.content = messageRect;
             _message.alignment = TextAlignmentOptions.TopLeft;
+            RectTransform inputRect = Box(root, "Reply input", messageSize,
+                messagePosition, new Color(0.94f, 0.88f, 0.79f));
+            inputRect.gameObject.AddComponent<RectMask2D>();
+            _replyInput = inputRect.gameObject.AddComponent<TMP_InputField>();
+            _replyInput.textViewport = inputRect;
+            TMP_Text inputText = Label(inputRect, messageSize, Vector2.zero, messageFontSize);
+            inputText.alignment = TextAlignmentOptions.TopLeft;
+            inputText.textWrappingMode = TextWrappingModes.Normal;
+            _replyInput.textComponent = inputText;
+            _replyInput.lineType = TMP_InputField.LineType.MultiLineNewline;
+            _replyInput.onValueChanged.AddListener(OnReplyTextChanged);
+            _attachment = Label(root, attachmentSize, attachmentPosition, messageFontSize);
+            _attachment.alignment = TextAlignmentOptions.Center;
+            _productIcon = Box(_attachment.rectTransform, "Order product", new Vector2(38, 38),
+                new Vector2(-225, 0), Color.white).GetComponent<Image>();
+            _productIcon.preserveAspect = true;
+            _productIcon.raycastTarget = false;
             _claim = MakeButton(root, "Забрать эскиз", claimSize);
             RectTransform claimRect = _claim.GetComponent<RectTransform>();
             claimRect.anchorMin = claimRect.anchorMax = new Vector2(0.5f, 0.5f);
@@ -282,11 +438,25 @@ namespace Game.UI
                 .GetComponent<Image>();
             _sketchIcon.preserveAspect = true;
             _claim.onClick.AddListener(Claim);
+            _reply = MakeButton(root, "Ответить", replySize);
+            RectTransform replyRect = _reply.GetComponent<RectTransform>();
+            replyRect.anchorMin = replyRect.anchorMax = new Vector2(0.5f, 0.5f);
+            replyRect.anchoredPosition = replyPosition;
+            _reply.onClick.AddListener(Reply);
             Button close = MakeButton(root, "Закрыть", closeSize);
             RectTransform closeRect = close.GetComponent<RectTransform>();
             closeRect.anchorMin = closeRect.anchorMax = new Vector2(0.5f, 0.5f);
             closeRect.anchoredPosition = closePosition;
             close.onClick.AddListener(Close);
+            SetView(View.Letter);
+        }
+
+        /// <summary>
+        /// Обновляет доступность отправки при редактировании текста ответа.
+        /// </summary>
+        private void OnReplyTextChanged(string value)
+        {
+            UpdateSendAvailability();
         }
 
         /// <summary>
