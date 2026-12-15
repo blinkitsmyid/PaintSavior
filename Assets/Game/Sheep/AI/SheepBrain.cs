@@ -1,6 +1,7 @@
 using System;
 
 using UnityEngine;
+using UnityEngine.AI;
 
 using Game.Animals.Core;
 using Game.Items;
@@ -49,6 +50,12 @@ namespace Game.Sheep.AI
         [SerializeField, Min(0.1f)] private float minimumFleeDistance = 3f;
         [SerializeField, Min(1f)] private float scaredRunSpeedMultiplier = 1.75f;
 
+        [Header("Paint Hit Hop")]
+        [SerializeField] private Transform hitHopVisualRoot;
+        [SerializeField, Min(0f)] private float hitHopDistance = 0.4f;
+        [SerializeField, Min(0f)] private float hitHopHeight = 0.2f;
+        [SerializeField, Min(0.01f)] private float hitHopDuration = 0.25f;
+
         [Header("Player Blocks Path")]
         [SerializeField, Min(0f)] private float playerBlockWaitDuration = 3f;
         [SerializeField, Min(0.1f)] private float playerBlockDetectDistance = 2.5f;
@@ -91,6 +98,7 @@ namespace Game.Sheep.AI
         private SheepFriendlyReaction _friendlyReaction;
         private SheepContaminationState _contaminationState;
         private SheepPathBlockReaction _pathBlockReaction;
+        private SheepHitHopReaction _hitHopReaction;
         private AnimalBehaviorCoordinator _behaviorCoordinator;
         private Vector3 _lastThreatPosition;
         private bool _requiresFeedingAfterScare;
@@ -216,6 +224,19 @@ namespace Game.Sheep.AI
                 woolDropSpawner = GetComponent<SheepWoolDropSpawner>();
             }
 
+            if (hitHopVisualRoot == null)
+            {
+                hitHopVisualRoot = transform.Find("SheepVisual");
+            }
+
+            _hitHopReaction = new SheepHitHopReaction(
+                GetComponent<NavMeshAgent>(),
+                hitHopVisualRoot,
+                hitHopDistance,
+                hitHopHeight,
+                hitHopDuration
+            );
+
             _stateMachine = new SheepStateMachine();
             _stateMachine.StateChanged += OnStateChanged;
 
@@ -339,9 +360,15 @@ namespace Game.Sheep.AI
         /// </summary>
         private void Update()
         {
-            TryProcessBehaviorRequests(out _);
-
             _shearingAction?.Tick(Time.deltaTime);
+
+            if (_hitHopReaction != null &&
+                _hitHopReaction.Tick(Time.deltaTime))
+            {
+                return;
+            }
+
+            TryProcessBehaviorRequests(out _);
 
             bool pauseStateMachine = _pathBlockReaction != null &&
                 _pathBlockReaction.Tick(
@@ -364,6 +391,7 @@ namespace Game.Sheep.AI
         /// </summary>
         private void OnDisable()
         {
+            _hitHopReaction?.Cancel();
             _shearingAction?.Cancel();
 
             if (paintController != null)
@@ -915,6 +943,12 @@ namespace Game.Sheep.AI
             _requiresFeedingAfterScare = true;
             _lastThreatPosition = hit.SourcePosition;
             SetFriendly(false, "paint hit");
+            if (!IsScared &&
+                _hitHopReaction != null &&
+                !_hitHopReaction.IsActive)
+            {
+                _hitHopReaction.Start(hit.SourcePosition, hit.WorldPosition);
+            }
             _scaredBehaviorSource.Request();
         }
 
@@ -1097,6 +1131,9 @@ namespace Game.Sheep.AI
             scaredDuration = Mathf.Max(0.1f, scaredDuration);
             minimumFleeDistance = Mathf.Max(0.1f, minimumFleeDistance);
             scaredRunSpeedMultiplier = Mathf.Max(1f, scaredRunSpeedMultiplier);
+            hitHopDistance = Mathf.Max(0f, hitHopDistance);
+            hitHopHeight = Mathf.Max(0f, hitHopHeight);
+            hitHopDuration = Mathf.Max(0.01f, hitHopDuration);
             playerBlockWaitDuration = Mathf.Max(0f, playerBlockWaitDuration);
             playerBlockDetectDistance = Mathf.Max(0.1f, playerBlockDetectDistance);
             playerBlockCorridorHalfWidth = Mathf.Max(0.1f, playerBlockCorridorHalfWidth);

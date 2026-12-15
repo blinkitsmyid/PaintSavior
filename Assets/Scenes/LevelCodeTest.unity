@@ -3092,6 +3092,7 @@ Transform:
   - {fileID: 1121541914}
   - {fileID: 1602216376}
   - {fileID: 1539673994}
+  - {fileID: 423339483}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &356652329
@@ -4064,6 +4065,52 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 413962755}
   m_Mesh: {fileID: -8524547844719368960, guid: 8eeed58789d2bbf41b57f5b7d763972a, type: 3}
+--- !u!1 &423339482
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 423339483}
+  - component: {fileID: 423339484}
+  m_Layer: 0
+  m_Name: TutorialRoot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &423339483
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 423339482}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1199205011}
+  m_Father: {fileID: 336292055}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &423339484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 423339482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04afc3362222cdd4db2da83281fcb009, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Tutorial.TutorialController
+  definition: {fileID: 11400000, guid: eb48ab3d3593ad844adf7ae9b69ecc15, type: 2}
 --- !u!1001 &432375296
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12178,6 +12225,54 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.1259608, y: 6, z: 0.45}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1199205010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1199205011}
+  - component: {fileID: 1199205012}
+  m_Layer: 0
+  m_Name: TutorialObserver
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1199205011
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1199205010}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 423339483}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1199205012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1199205010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be6cc73d27969ac428a83adb92b1d8c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Tutorial.TutorialInventoryObserver
+  tutorialController: {fileID: 423339484}
+  inventory: {fileID: 1672590408}
+  woolItem: {fileID: 0}
+  inventoryItemsToWatch: []
 --- !u!1 &1206168157
 GameObject:
   m_ObjectHideFlags: 0
@@ -13978,10 +14073,6 @@ PrefabInstance:
     - target: {fileID: 4935589029035184920, guid: 0f884e69355736348952762552f684a0, type: 3}
       propertyPath: m_LocalScale.z
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4954853492857218681, guid: 0f884e69355736348952762552f684a0, type: 3}
-      propertyPath: m_Speed
-      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6916490363772011410, guid: 0f884e69355736348952762552f684a0, type: 3}
       propertyPath: m_LocalScale.x
@@ -17752,6 +17843,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8401945047697166171, guid: b32468d07207c8b44abbaaf66496b127, type: 3}
   m_PrefabInstance: {fileID: 1672590402}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1672590408 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5570571207557383603, guid: b32468d07207c8b44abbaaf66496b127, type: 3}
+  m_PrefabInstance: {fileID: 1672590402}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e1c5a7b3d4f2860b2a6e8c1d5f73904, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Items.ItemInventory
 --- !u!1 &1678920601
 GameObject:
   m_ObjectHideFlags: 0
@@ -20853,10 +20955,6 @@ PrefabInstance:
     - target: {fileID: 4935589029035184920, guid: 0f884e69355736348952762552f684a0, type: 3}
       propertyPath: m_LocalScale.z
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4954853492857218681, guid: 0f884e69355736348952762552f684a0, type: 3}
-      propertyPath: m_Speed
-      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6916490363772011410, guid: 0f884e69355736348952762552f684a0, type: 3}
       propertyPath: m_LocalScale.x
