@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 using Game.Items;
+using Game.UI;
 
 namespace Game.Player
 {
@@ -14,12 +15,14 @@ namespace Game.Player
         [Header("References")]
         [SerializeField] private Camera playerCamera;
         [SerializeField] private BerryInventory berryInventory;
+        [SerializeField] private MailPanelUI mailPanel;
 
         [Header("Interaction")]
         [SerializeField, Min(0.1f)] private float interactionDistance = 3f;
         [SerializeField] private LayerMask interactionMask = ~0;
 
         private PlayerInputActions _inputActions;
+        private MailPanelUI _mailPanel;
 
         /// <summary>
         /// Создаёт экземпляр действий ввода и автоматически находит ссылки на камеру и инвентарь.
@@ -28,6 +31,7 @@ namespace Game.Player
         {
             _inputActions =
                 new PlayerInputActions();
+            _mailPanel = mailPanel != null ? mailPanel : GetComponent<MailPanelUI>();
 
             if (playerCamera == null)
             {
@@ -85,7 +89,7 @@ namespace Game.Player
         private void OnInteract(
             InputAction.CallbackContext context)
         {
-            if (playerCamera == null || berryInventory == null)
+            if (playerCamera == null)
             {
                 return;
             }
@@ -108,7 +112,17 @@ namespace Game.Player
             BerryBush bush =
                 hit.collider.GetComponentInParent<BerryBush>();
 
-            if (bush == null)
+            Mailbox mailbox = hit.collider.GetComponentInParent<Mailbox>();
+            if (mailbox != null)
+            {
+                if (_mailPanel != null)
+                {
+                    _mailPanel.Open(mailbox);
+                }
+                return;
+            }
+
+            if (bush == null || berryInventory == null)
             {
                 return;
             }

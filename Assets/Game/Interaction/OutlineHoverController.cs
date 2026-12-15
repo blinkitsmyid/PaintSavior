@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 
 using Game.Player;
+using Game.Items;
 using Game.Sheep.AI;
 
 namespace Game.Interaction
@@ -148,6 +149,12 @@ namespace Game.Interaction
             if (target == null)
             {
                 return false;
+            }
+
+            Mailbox mailbox = target.GetComponentInParent<Mailbox>();
+            if (mailbox != null)
+            {
+                return true;
             }
 
             SheepBrain sheepBrain =

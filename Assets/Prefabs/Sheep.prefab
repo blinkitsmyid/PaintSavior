@@ -208,7 +208,11 @@ MonoBehaviour:
   feedingFrontHalfAngle: 45
   scaredDuration: 5
   minimumFleeDistance: 3
-  scaredRunSpeedMultiplier: 1.75
+  scaredRunSpeedMultiplier: 2.5
+  hitHopVisualRoot: {fileID: 0}
+  hitHopDistance: 0.4
+  hitHopHeight: 0.2
+  hitHopDuration: 0.25
   playerBlockWaitDuration: 2
   playerBlockDetectDistance: 4
   playerBlockCorridorHalfWidth: 0.65

@@ -56,6 +56,11 @@ namespace Game.UI
         /// </summary>
         private void Update()
         {
+            if (MailPanelUI.BlocksPause)
+            {
+                return;
+            }
+
             if (Keyboard.current == null ||
                 !Keyboard.current.escapeKey.wasPressedThisFrame)
             {
