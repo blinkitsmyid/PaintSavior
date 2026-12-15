@@ -18,7 +18,21 @@ MonoBehaviour:
     title: "\u0423\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435"
     tasks:
     - id: 011
-      checklistText: 
-      conditions: []
-      hints: []
+      checklistText: "\u041E\u0441\u043C\u043E\u0442\u0440\u0438 \u043C\u0435\u0441\u0442\u043D\u043E\u0441\u0442\u044C"
+      conditions:
+      - conditionType: 0
+        requiredAmount: 1
+        item: {fileID: 0}
+        targetId:
+      - conditionType: 1
+        requiredAmount: 1
+        item: {fileID: 0}
+        targetId:
+      hints:
+      - id: 
+        trigger: 2
+        title: 
+        message: "\u041C\u043E\u043B\u043E\u0434\u0435\u0446"
+        illustration: {fileID: 0}
+        visibleDuration: 0
       rewards: []

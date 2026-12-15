@@ -2980,6 +2980,79 @@ Transform:
   - {fileID: 423339483}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &353822944
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1000, guid: 137aec26e55d488aa8144ca1adcf00db, type: 3}
+      propertyPath: m_Name
+      value: SpinningStation
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 137aec26e55d488aa8144ca1adcf00db, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3.1953328
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 137aec26e55d488aa8144ca1adcf00db, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 4.634673
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 137aec26e55d488aa8144ca1adcf00db, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3.1953328
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 137aec26e55d488aa8144ca1adcf00db, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.0777068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 137aec26e55d488aa8144ca1adcf00db, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -8.34
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 137aec26e55d488aa8144ca1adcf00db, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 19.09952
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 137aec26e55d488aa8144ca1adcf00db, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 137aec26e55d488aa8144ca1adcf00db, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 137aec26e55d488aa8144ca1adcf00db, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 137aec26e55d488aa8144ca1adcf00db, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 137aec26e55d488aa8144ca1adcf00db, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 137aec26e55d488aa8144ca1adcf00db, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 137aec26e55d488aa8144ca1adcf00db, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1003, guid: 137aec26e55d488aa8144ca1adcf00db, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -3963241562183589234, guid: 825acd0c4bd887340a144b70c7caa9d3, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 137aec26e55d488aa8144ca1adcf00db, type: 3}
 --- !u!1 &356652329
 GameObject:
   m_ObjectHideFlags: 0
@@ -3955,6 +4028,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5322596631651722068, guid: 63edd7fe5388f2d46a13cb2a1deaf8ad, type: 3}
   m_PrefabInstance: {fileID: 8390635529768394101}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &423339484 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7694108731750367198, guid: 63edd7fe5388f2d46a13cb2a1deaf8ad, type: 3}
+  m_PrefabInstance: {fileID: 8390635529768394101}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04afc3362222cdd4db2da83281fcb009, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Tutorial.TutorialController
 --- !u!1001 &432375296
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6035,7 +6119,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1001, guid: 1bfa38101f854dc8b6a36f64c927e410, type: 3}
       propertyPath: m_LocalScale.y
-      value: 3.2752986
+      value: 7.151706
       objectReference: {fileID: 0}
     - target: {fileID: 1001, guid: 1bfa38101f854dc8b6a36f64c927e410, type: 3}
       propertyPath: m_LocalScale.z
@@ -12570,6 +12654,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c2330ea60fdd33e4aaefe39935ef5118, type: 3}
+--- !u!20 &1274366993 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 8742746584325721643, guid: b32468d07207c8b44abbaaf66496b127, type: 3}
+  m_PrefabInstance: {fileID: 1672590402}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1275342210
 GameObject:
   m_ObjectHideFlags: 0
@@ -16808,6 +16897,10 @@ PrefabInstance:
       propertyPath: 'gameplayControls.Array.data[0]'
       value: 
       objectReference: {fileID: 1672590420}
+    - target: {fileID: 4850058266506840545, guid: b32468d07207c8b44abbaaf66496b127, type: 3}
+      propertyPath: tutorialController
+      value: 
+      objectReference: {fileID: 423339484}
     - target: {fileID: 5209882415368162776, guid: b32468d07207c8b44abbaaf66496b127, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
@@ -16864,6 +16957,14 @@ PrefabInstance:
       propertyPath: mailPanel
       value: 
       objectReference: {fileID: 1766468304}
+    - target: {fileID: 7294151566133871588, guid: b32468d07207c8b44abbaaf66496b127, type: 3}
+      propertyPath: gameplayControls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7294151566133871588, guid: b32468d07207c8b44abbaaf66496b127, type: 3}
+      propertyPath: 'gameplayControls.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1672590420}
     - target: {fileID: 7412310220092518119, guid: b32468d07207c8b44abbaaf66496b127, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -22975,6 +23076,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: TutorialRoot
       objectReference: {fileID: 0}
+    - target: {fileID: 6467539134115906734, guid: 63edd7fe5388f2d46a13cb2a1deaf8ad, type: 3}
+      propertyPath: completedAlpha
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6467539134115906734, guid: 63edd7fe5388f2d46a13cb2a1deaf8ad, type: 3}
+      propertyPath: tutorialController
+      value: 
+      objectReference: {fileID: 423339484}
+    - target: {fileID: 7256413982746135201, guid: 63edd7fe5388f2d46a13cb2a1deaf8ad, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1672590420}
+    - target: {fileID: 7256413982746135201, guid: 63edd7fe5388f2d46a13cb2a1deaf8ad, type: 3}
+      propertyPath: playerCamera
+      value: 
+      objectReference: {fileID: 1274366993}
     - target: {fileID: 7595727743912152072, guid: 63edd7fe5388f2d46a13cb2a1deaf8ad, type: 3}
       propertyPath: inventory
       value: 
@@ -23152,3 +23269,4 @@ SceneRoots:
   - {fileID: 2078293498}
   - {fileID: 1974125098}
   - {fileID: 695052385}
+  - {fileID: 353822944}

@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1001}
+  - component: {fileID: 1002}
+  m_Layer: 0
+  m_Name: TaskTabUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a483f2fa1c8bf8542938c4d7e181878d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TaskTabUI
+  tutorialController: {fileID: 0}
+  taskContainer: {fileID: 0}
+  rowTemplate: {fileID: 0}
+  panelImage: {fileID: 0}
+  headerImage: {fileID: 0}
+  panelBackground: {fileID: 0}
+  headerBackground: {fileID: 0}
+  panelColor: {r: 1, g: 0.91, b: 0.78, a: 1}
+  headerColor: {r: 0.55, g: 0.32, b: 0.18, a: 1}
+  panelSize: {x: 380, y: 340}
+  panelOffset: {x: 20, y: -20}
+  chapterText: {fileID: 0}
+  font: {fileID: 11400000, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
+  titleColor: {r: 1, g: 1, b: 1, a: 1}
+  taskTextColor: {r: 0.38, g: 0.23, b: 0.15, a: 1}
+  titleFontSize: 25
+  taskFontSize: 20
+  taskBackground: {fileID: 0}
+  taskBackgroundColor: {r: 0, g: 0, b: 0, a: 0}
+  completedAlpha: 0.45
+  pendingAlpha: 0.7
