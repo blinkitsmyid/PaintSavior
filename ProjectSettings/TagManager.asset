@@ -35,7 +35,7 @@ TagManager:
   - 
   - 
   - 
-  - 
+  - CameraLens
   - OutlineTarget
   m_SortingLayers:
   - name: Default

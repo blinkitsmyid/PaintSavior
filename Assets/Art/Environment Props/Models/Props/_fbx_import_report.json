@@ -1,0 +1,191 @@
+[
+  {
+    "name": "LambM",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\LambM.fbx",
+    "meshes": 1,
+    "textures": [
+      "LambM_Texture_01.png"
+    ]
+  },
+  {
+    "name": "Tree1",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\Tree1.fbx",
+    "meshes": 1,
+    "textures": [
+      "Tree1_Texture_01.png"
+    ]
+  },
+  {
+    "name": "Tree2",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\Tree2.fbx",
+    "meshes": 1,
+    "textures": [
+      "Tree2_Texture_01.png"
+    ]
+  },
+  {
+    "name": "Tree3",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\Tree3.fbx",
+    "meshes": 1,
+    "textures": [
+      "Tree3_Texture_01.png"
+    ]
+  },
+  {
+    "name": "Tree4",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\Tree4.fbx",
+    "meshes": 1,
+    "textures": [
+      "Tree4_Texture_01.png"
+    ]
+  },
+  {
+    "name": "berrie",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\berrie.fbx",
+    "meshes": 1,
+    "textures": [
+      "berrie_Texture_01.png"
+    ]
+  },
+  {
+    "name": "berry_bunch",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\berry_bunch.fbx",
+    "meshes": 1,
+    "textures": [
+      "berry_bunch_Texture_01.png"
+    ]
+  },
+  {
+    "name": "bunch",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\bunch.fbx",
+    "meshes": 1,
+    "textures": [
+      "bunch_Texture_01.png"
+    ]
+  },
+  {
+    "name": "bunch1",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\bunch1.fbx",
+    "meshes": 1,
+    "textures": [
+      "bunch1_Texture_01.png"
+    ]
+  },
+  {
+    "name": "flower1",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\flower1.fbx",
+    "meshes": 1,
+    "textures": [
+      "flower1_Texture_01.png"
+    ]
+  },
+  {
+    "name": "flower2",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\flower2.fbx",
+    "meshes": 1,
+    "textures": [
+      "flower2_Texture_01.png"
+    ]
+  },
+  {
+    "name": "flower3",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\flower3.fbx",
+    "meshes": 1,
+    "textures": [
+      "flower3_Texture_01.png"
+    ]
+  },
+  {
+    "name": "grass",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\grass.fbx",
+    "meshes": 1,
+    "textures": [
+      "grass_Texture_01.png"
+    ]
+  },
+  {
+    "name": "grass1",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\grass1.fbx",
+    "meshes": 1,
+    "textures": [
+      "grass1_Texture_01.png"
+    ]
+  },
+  {
+    "name": "grass2",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\grass2.fbx",
+    "meshes": 1,
+    "textures": [
+      "grass2_Texture_01.png"
+    ]
+  },
+  {
+    "name": "grass3",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\grass3.fbx",
+    "meshes": 1,
+    "textures": [
+      "grass3_Texture_01.png"
+    ]
+  },
+  {
+    "name": "stone",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\stone.fbx",
+    "meshes": 1,
+    "textures": [
+      "stone_Texture_01.png"
+    ]
+  },
+  {
+    "name": "stone1",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\stone1.fbx",
+    "meshes": 1,
+    "textures": [
+      "stone1_Texture_01.png"
+    ]
+  },
+  {
+    "name": "stone2",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\stone2.fbx",
+    "meshes": 1,
+    "textures": [
+      "stone2_Texture_01.png"
+    ]
+  },
+  {
+    "name": "water_grass",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\water_grass.fbx",
+    "meshes": 1,
+    "textures": [
+      "water_grass_Texture_01.png"
+    ]
+  },
+  {
+    "name": "water_lily",
+    "status": "exported",
+    "fbx": "D:\\Projects\\Colourfur\\Assets\\Art\\Environment Props\\Models\\water_lily.fbx",
+    "meshes": 1,
+    "textures": [
+      "water_lily_Texture_01.png"
+    ]
+  }
+]

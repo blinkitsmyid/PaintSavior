@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: b2b5e3f2c30547c2bd120a73ba208d6d
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures:
+  - _GrassTile: {fileID: 2800000, guid: 7a0699ed1c829c5479f61e71b6e3f78e, type: 3}
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
