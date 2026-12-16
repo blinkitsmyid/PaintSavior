@@ -153,3 +153,6 @@ LightingData.asset     binary
 Assets/Scenes/LD_[Tt]est/LDTest_HillyTerrain.asset binary !eol -linguist-language
 Assets/Scenes/LD_[Tt]est/TerrainData_*.asset binary !eol -linguist-language
 Assets/Game/Environment/Grass/Generated/*_Scatter.asset filter=lfs diff=lfs merge=lfs -text
+"Assets/Scenes/LD_[Tt]est/Level1 Fields/*.asset" binary !eol -linguist-language
+"Assets/Scenes/LD_[Tt]est/Level1 Mountains/*.asset" binary !eol -linguist-language
+"Assets/Scenes/LevelCodeTest Terrains/*.asset" binary !eol -linguist-language
