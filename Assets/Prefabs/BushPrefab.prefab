@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2029187258034502453}
   - component: {fileID: 8108485810094047572}
   - component: {fileID: 7405327345573649900}
-  - component: {fileID: 6583323969213149026}
+  - component: {fileID: 6000523324264374290}
   m_Layer: 6
   m_Name: BushPrefab
   m_TagString: Untagged
@@ -29,13 +29,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1105783312105119016}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -7.38, y: -7.46, z: 1.68}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &3464325130006980526
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -113,6 +113,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  berryRespawnDelay: 30
   collectionAudioSource: {fileID: 0}
   collectionAudioClip: {fileID: 0}
   leafParticles: {fileID: 0}
@@ -137,7 +138,7 @@ MonoBehaviour:
   outlineLayerMask:
     serializedVersion: 2
     m_Bits: 2147483648
---- !u!65 &6583323969213149026
+--- !u!65 &6000523324264374290
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -156,5 +157,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.016235348, y: 0.014379904, z: 0.009741202}
-  m_Center: {x: 0.000516322, y: -0.0014291437, z: 0.0045863017}
+  m_Size: {x: 0.016235348, y: 0.0097412, z: 0.0143799}
+  m_Center: {x: 0.000516322, y: 0.004586301, z: 0.0014291434}
