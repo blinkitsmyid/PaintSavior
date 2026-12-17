@@ -11,8 +11,11 @@ namespace Game.Sheep.AI
         [SerializeField, Min(0.01f)] private float navMeshSampleDistance = 1f;
         [SerializeField] private int navMeshAreaMask = NavMesh.AllAreas;
 
+        private Terrain terrain;
+
         private void Awake()
         {
+            terrain = GetComponent<Terrain>();
             ResolveCollider();
         }
 
@@ -45,6 +48,9 @@ namespace Game.Sheep.AI
                     bounds.center.y,
                     Random.Range(bounds.min.z, bounds.max.z)
                 );
+
+                if (terrain != null)
+                    candidate.y = terrain.transform.position.y + terrain.SampleHeight(candidate);
 
                 if (!NavMesh.SamplePosition(
                         candidate,
@@ -96,6 +102,9 @@ namespace Game.Sheep.AI
                     bounds.center.y,
                     Random.Range(bounds.min.z, bounds.max.z)
                 );
+
+                if (terrain != null)
+                    candidate.y = terrain.transform.position.y + terrain.SampleHeight(candidate);
 
                 if (!NavMesh.SamplePosition(
                         candidate,

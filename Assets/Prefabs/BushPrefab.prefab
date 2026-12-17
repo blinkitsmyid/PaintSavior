@@ -8,6 +8,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+  - component: {fileID: 296915086090870055}
   - component: {fileID: 3634053852203900457}
   - component: {fileID: 3464325130006980526}
   - component: {fileID: 2029187258034502453}
@@ -159,3 +160,25 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.016235348, y: 0.0097412, z: 0.0143799}
   m_Center: {x: 0.000516322, y: 0.004586301, z: 0.0014291434}
+--- !u!64 &296915086090870055
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105783312105119016}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -8524547844719368960, guid: 28648697c9ebbf3488bb9290aa8be2a7, type: 3}
