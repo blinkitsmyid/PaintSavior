@@ -42,12 +42,12 @@ namespace Game.UI
         [SerializeField] private Vector2 messageSize = new Vector2(500, 300);
         [SerializeField, Min(1f)] private float senderFontSize = 30f;
         [SerializeField, Min(1f)] private float messageFontSize = 24f;
+        [SerializeField] private Vector2 sketchPreviewSize = new Vector2(140, 140);
+        [SerializeField, Min(0f)] private float sketchTextGap = 12f;
 
         [Header("Buttons Layout")]
         [SerializeField] private Vector2 claimPosition = new Vector2(65, -225);
         [SerializeField] private Vector2 claimSize = new Vector2(270, 65);
-        [SerializeField] private Vector2 sketchPosition = new Vector2(-115, 0);
-        [SerializeField] private Vector2 sketchSize = new Vector2(40, 40);
         [SerializeField] private Vector2 closePosition = new Vector2(380, 260);
         [SerializeField] private Vector2 closeSize = new Vector2(150, 40);
         [SerializeField, Min(1f)] private float buttonFontSize = 20f;
@@ -60,6 +60,9 @@ namespace Game.UI
         private Transform _list;
         private TMP_Text _sender;
         private TMP_Text _message;
+        private TMP_Text _messageBelow;
+        private RectTransform _messageContent;
+        private ScrollRect _messageScroll;
         private Image _portrait;
         private Image _sketchIcon;
         private Button _claim;
@@ -168,9 +171,8 @@ namespace Game.UI
             Mailbox.Entry previous = _selected;
             _selected = null;
             _sender.text = "";
-            _message.text = "";
+            SetMessage("", null);
             _portrait.enabled = false;
-            _sketchIcon.enabled = false;
             _claim.interactable = false;
             foreach (Mailbox.Entry entry in _mailbox.Letters)
             {
@@ -185,7 +187,7 @@ namespace Game.UI
             {
                 SetView(View.Letter);
                 _sender.text = "Почтовый ящик";
-                _message.text = "Писем пока нет.";
+                SetMessage("Писем пока нет.", null);
             }
         }
 
@@ -209,11 +211,9 @@ namespace Game.UI
             SetView(View.Letter);
             _claim.GetComponent<RectTransform>().anchoredPosition = claimPosition;
             _sender.text = letter.SenderName;
-            _message.text = letter.Message;
+            SetMessage(letter.Message, letter.SketchItem != null ? letter.SketchItem.Icon : null);
             _portrait.sprite = letter.SenderPortrait;
             _portrait.enabled = letter.SenderPortrait != null;
-            _sketchIcon.sprite = letter.SketchItem != null ? letter.SketchItem.Icon : null;
-            _sketchIcon.enabled = _sketchIcon.sprite != null;
             _claim.interactable = letter.SketchItem != null && !entry.SketchClaimed;
             SetButtonText(_claim, entry.SketchClaimed ? "Эскиз получен" : "Забрать эскиз");
             _reply.interactable = true;
@@ -285,7 +285,7 @@ namespace Game.UI
             SetView(View.Sent);
             _sender.text = "Ваш ответ для " + _selected.Letter.SenderName;
             _portrait.enabled = false;
-            _message.text = _selected.SentMessage;
+            SetMessage(_selected.SentMessage, null);
             SetButtonText(_reply, "К письму");
         }
 
@@ -310,7 +310,73 @@ namespace Game.UI
                     : "Предмет заказа не назначен";
                 _productIcon.sprite = product != null ? product.Icon : null;
             }
-            _sketchIcon.gameObject.SetActive(view == View.Letter);
+            _sketchIcon.gameObject.SetActive(view == View.Letter && _sketchIcon.sprite != null);
+        }
+
+        /// <summary>
+        /// Размещает текст письма рядом с эскизом и продолжает его под изображением.
+        /// </summary>
+        private void SetMessage(string text, Sprite sketch)
+        {
+            text = text ?? string.Empty;
+            float width = Mathf.Max(1f, messageSize.x - 10f);
+            bool hasSketch = sketch != null && sketchPreviewSize.x > 0f && sketchPreviewSize.y > 0f;
+            float sketchWidth = hasSketch ? Mathf.Min(sketchPreviewSize.x, width * 0.45f) : 0f;
+            float gap = Mathf.Max(0f, sketchTextGap);
+            float belowTop = hasSketch ? sketchPreviewSize.y + gap : 0f;
+
+            _sketchIcon.sprite = sketch;
+            _sketchIcon.gameObject.SetActive(hasSketch && _view == View.Letter);
+            RectTransform sketchRect = _sketchIcon.rectTransform;
+            sketchRect.sizeDelta = new Vector2(sketchWidth, sketchPreviewSize.y);
+            _message.gameObject.SetActive(hasSketch);
+
+            if (hasSketch)
+            {
+                float sideWidth = Mathf.Max(1f, width - sketchWidth - gap);
+                RectTransform sideRect = _message.rectTransform;
+                sideRect.sizeDelta = new Vector2(sideWidth, sketchPreviewSize.y);
+                sideRect.anchoredPosition = new Vector2(sketchWidth + gap, 0f);
+                int split = FindSideTextEnd(text, sideWidth, sketchPreviewSize.y);
+                _message.text = text.Substring(0, split).TrimEnd(' ', '\t');
+                _messageBelow.text = text.Substring(split).TrimStart(' ', '\t');
+            }
+            else
+            {
+                _message.text = string.Empty;
+                _messageBelow.text = text;
+            }
+
+            RectTransform belowRect = _messageBelow.rectTransform;
+            float belowHeight = _messageBelow.GetPreferredValues(_messageBelow.text, width, 10000f).y;
+            belowRect.sizeDelta = new Vector2(width, belowHeight);
+            belowRect.anchoredPosition = new Vector2(0f, -belowTop);
+            _messageContent.sizeDelta = new Vector2(-10f,
+                Mathf.Max(messageSize.y, belowTop + belowHeight));
+            _messageScroll.verticalNormalizedPosition = 1f;
+        }
+
+        /// <summary>
+        /// Находит последнюю часть текста, которая помещается по высоте рядом с эскизом.
+        /// </summary>
+        private int FindSideTextEnd(string text, float width, float height)
+        {
+            int low = 0;
+            int high = text.Length;
+            while (low < high)
+            {
+                int middle = low + (high - low + 1) / 2;
+                float preferredHeight = _message.GetPreferredValues(text.Substring(0, middle), width, 10000f).y;
+                if (preferredHeight <= height) low = middle;
+                else high = middle - 1;
+            }
+
+            if (low == text.Length) return low;
+            for (int i = low; i > 0; i--)
+            {
+                if (char.IsWhiteSpace(text[i - 1])) return i;
+            }
+            return low;
         }
 
         /// <summary>
@@ -399,20 +465,32 @@ namespace Game.UI
                 messagePosition, Color.clear);
             _messageViewport = messageViewport.gameObject;
             messageViewport.gameObject.AddComponent<RectMask2D>();
-            ScrollRect messageScroll = messageViewport.gameObject.AddComponent<ScrollRect>();
-            messageScroll.viewport = messageViewport;
-            messageScroll.horizontal = false;
-            _message = Label(messageViewport, new Vector2(messageSize.x - 10, 0), Vector2.zero, messageFontSize);
-            RectTransform messageRect = _message.rectTransform;
-            messageRect.anchorMin = new Vector2(0, 1);
-            messageRect.anchorMax = new Vector2(1, 1);
-            messageRect.pivot = new Vector2(0.5f, 1);
-            messageRect.sizeDelta = new Vector2(-10, 0);
-            messageRect.anchoredPosition = Vector2.zero;
-            ContentSizeFitter messageFit = _message.gameObject.AddComponent<ContentSizeFitter>();
-            messageFit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            messageScroll.content = messageRect;
-            _message.alignment = TextAlignmentOptions.TopLeft;
+            _messageScroll = messageViewport.gameObject.AddComponent<ScrollRect>();
+            _messageScroll.viewport = messageViewport;
+            _messageScroll.horizontal = false;
+            _messageContent = Box(messageViewport, "Message content", new Vector2(messageSize.x - 10, messageSize.y),
+                Vector2.zero, Color.clear);
+            _messageContent.anchorMin = new Vector2(0f, 1f);
+            _messageContent.anchorMax = new Vector2(1f, 1f);
+            _messageContent.pivot = new Vector2(0.5f, 1f);
+            _messageContent.sizeDelta = new Vector2(-10f, messageSize.y);
+            _messageContent.anchoredPosition = Vector2.zero;
+            _messageScroll.content = _messageContent;
+            _sketchIcon = Box(_messageContent, "Sketch", sketchPreviewSize, Vector2.zero,
+                Color.white).GetComponent<Image>();
+            _sketchIcon.rectTransform.anchorMin = _sketchIcon.rectTransform.anchorMax = new Vector2(0f, 1f);
+            _sketchIcon.rectTransform.pivot = new Vector2(0f, 1f);
+            _sketchIcon.preserveAspect = true;
+            _sketchIcon.raycastTarget = false;
+            _message = Label(_messageContent, Vector2.zero, Vector2.zero, messageFontSize);
+            _messageBelow = Label(_messageContent, Vector2.zero, Vector2.zero, messageFontSize);
+            foreach (TMP_Text messagePart in new[] { _message, _messageBelow })
+            {
+                messagePart.rectTransform.anchorMin = messagePart.rectTransform.anchorMax = new Vector2(0f, 1f);
+                messagePart.rectTransform.pivot = new Vector2(0f, 1f);
+                messagePart.alignment = TextAlignmentOptions.TopLeft;
+                messagePart.textWrappingMode = TextWrappingModes.Normal;
+            }
             RectTransform inputRect = Box(root, "Reply input", messageSize,
                 messagePosition, new Color(0.94f, 0.88f, 0.79f));
             inputRect.gameObject.AddComponent<RectMask2D>();
@@ -434,9 +512,6 @@ namespace Game.UI
             RectTransform claimRect = _claim.GetComponent<RectTransform>();
             claimRect.anchorMin = claimRect.anchorMax = new Vector2(0.5f, 0.5f);
             claimRect.anchoredPosition = claimPosition;
-            _sketchIcon = Box(claimRect, "Sketch", sketchSize, sketchPosition, Color.white)
-                .GetComponent<Image>();
-            _sketchIcon.preserveAspect = true;
             _claim.onClick.AddListener(Claim);
             _reply = MakeButton(root, "Ответить", replySize);
             RectTransform replyRect = _reply.GetComponent<RectTransform>();
