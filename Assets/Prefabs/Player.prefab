@@ -566,8 +566,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcc78202d19d1bd4ab97bc56469adfff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Player.PlayerController
-  moveSpeed: 5
-  runSpeed: 8
+  moveSpeed: 10
+  runSpeed: 16
   gravity: -20
   jumpHeight: 1.5
   cameraRoot: {fileID: 2641991509559993340}
@@ -785,37 +785,7 @@ MonoBehaviour:
   handAnchor: {fileID: 8291642085317000022}
   heldItemVisuals:
   - tool: 2
-    visualPrefab: {fileID: 100100000, guid: d4e9f7a1b5c34820a6d31f8e9c2b7405, type: 3}
     visualPrefab: {fileID: 8300000000000000001, guid: d4e9f7a1b5c34820a6d31f8e9c2b7405, type: 3}
---- !u!114 &6154389172543601723
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 558949705739710070}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5440a7abe4784d73a08a9964c22de086, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.PauseMenuController
-  gameplayInputBehaviours:
-  - {fileID: 6205643020252646356}
-  - {fileID: 6213542563583893290}
-  - {fileID: 6049947771505790704}
-  - {fileID: 3999128929742176792}
-  - {fileID: 7175379590648416848}
-  - {fileID: 4974927355073286569}
-  fontAsset: {fileID: 11400000, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
-  title: "\u041F\u0430\u0443\u0437\u0430"
-  subtitle: "\u0418\u0433\u0440\u0430 \u043F\u0440\u0438\u043E\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0430"
-  continueLabel: "\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C"
-  exitLabel: "\u0412\u044B\u0445\u043E\u0434"
-  overlayColor: {r: 0, g: 0, b: 0, a: 0.62}
-  panelColor: {r: 0.98, g: 0.92, b: 0.82, a: 1}
-  textColor: {r: 0.3, g: 0.2, b: 0.15, a: 1}
-  continueButtonColor: {r: 0.38, g: 0.58, b: 0.28, a: 1}
-  exitButtonColor: {r: 0.76, g: 0.36, b: 0.27, a: 1}
 --- !u!1 &637353476213558526
 GameObject:
   m_ObjectHideFlags: 0
@@ -3660,7 +3630,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8508985470841284188}
-  - component: {fileID: 4789178889215456222}
+  - component: {fileID: 6154389172543601723}
   m_Layer: 0
   m_Name: PauseMenu
   m_TagString: Untagged
@@ -3683,7 +3653,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8401945047697166171}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4789178889215456222
+--- !u!114 &6154389172543601723
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3702,7 +3672,7 @@ MonoBehaviour:
   - {fileID: 3999128929742176792}
   - {fileID: 7175379590648416848}
   - {fileID: 4974927355073286569}
-  fontAsset: {fileID: 0}
+  fontAsset: {fileID: 11400000, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
   title: "\u041F\u0430\u0443\u0437\u0430"
   subtitle: "\u0418\u0433\u0440\u0430 \u043F\u0440\u0438\u043E\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0430"
   continueLabel: "\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C"

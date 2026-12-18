@@ -157,3 +157,4 @@ Assets/Game/Environment/Grass/Generated/*_Scatter.asset filter=lfs diff=lfs merg
 "Assets/Scenes/LD_[Tt]est/Level1 Mountains/*.asset" binary !eol -linguist-language
 "Assets/Scenes/LevelCodeTest Terrains/*.asset" binary !eol -linguist-language
 Assets/Scenes/LevelCodeTest/NavMesh-Navigation.asset binary !eol -linguist-language
+"Assets/Build And Connect NavMesh Surfaces/Terrains/Islands.asset" binary !eol -linguist-language

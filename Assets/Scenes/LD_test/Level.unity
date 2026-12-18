@@ -10585,11 +10585,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6205643020252646356, guid: b32468d07207c8b44abbaaf66496b127, type: 3}
       propertyPath: runSpeed
-      value: 16
+      value: 32
       objectReference: {fileID: 0}
     - target: {fileID: 6205643020252646356, guid: b32468d07207c8b44abbaaf66496b127, type: 3}
       propertyPath: moveSpeed
-      value: 10
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 7419222111240371887, guid: b32468d07207c8b44abbaaf66496b127, type: 3}
       propertyPath: m_SizeDelta.x
