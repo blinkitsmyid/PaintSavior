@@ -17,7 +17,8 @@ namespace Game.Audio
         Friendly,
         Pet,
         Wash,
-        Shear
+        Shear,
+        ReadyToShear
     }
 
     /// <summary>
@@ -81,6 +82,10 @@ namespace Game.Audio
         [SerializeField]
         private AudioCue shearCue;
 
+        [Tooltip("Повторяющееся напоминание, когда шерсть готова к стрижке.")]
+        [SerializeField]
+        private AudioCue readyToShearCue;
+
         /// <summary>
         /// Находит AudioService, если он не был задан через Inspector.
         /// </summary>
@@ -140,6 +145,8 @@ namespace Game.Audio
                     return washCue;
                 case AnimalAudioAction.Shear:
                     return shearCue;
+                case AnimalAudioAction.ReadyToShear:
+                    return readyToShearCue;
                 default:
                     return null;
             }

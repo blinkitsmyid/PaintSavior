@@ -443,14 +443,15 @@ MonoBehaviour:
   idleCue: {fileID: 0}
   walkCue: {fileID: 0}
   runCue: {fileID: 0}
-  eatCue: {fileID: 0}
+  eatCue: {fileID: 11400000, guid: 194467968f074c1abf6e5be192990d5d, type: 2}
   drinkCue: {fileID: 0}
   restCue: {fileID: 0}
   scaredCue: {fileID: 0}
   friendlyCue: {fileID: 0}
   petCue: {fileID: 0}
-  washCue: {fileID: 0}
-  shearCue: {fileID: 0}
+  washCue: {fileID: 11400000, guid: 608f388946384578a3fd173cd5c312fa, type: 2}
+  shearCue: {fileID: 11400000, guid: 5aeb376860124a9ba0cf66f7608dd21d, type: 2}
+  readyToShearCue: {fileID: 11400000, guid: 25e3648b77404c06b4bbd1208debe142, type: 2}
 --- !u!114 &1901807379294226364
 MonoBehaviour:
   m_ObjectHideFlags: 0

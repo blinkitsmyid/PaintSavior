@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.UI;
 
 namespace Game.Audio
 {
@@ -30,6 +31,14 @@ namespace Game.Audio
 
         [SerializeField]
         private AudioMixerGroup uiGroup;
+
+        [Header("UI")]
+        [SerializeField]
+        private AudioCue buttonClickCue;
+
+        private readonly List<Button> _hookedButtons =
+            new List<Button>(32);
+        private bool _uiButtonsInitialized;
 
         private readonly List<VoiceRecord> _activeVoices =
             new List<VoiceRecord>(64);
@@ -75,6 +84,47 @@ namespace Game.Audio
                 Debug.LogError(
                     $"{name}: AudioService requires an AudioSourcePool.",
                     this);
+            }
+        }
+
+        /// <summary>
+        /// Подключает общий звук ко всем кнопкам, созданным в сцене к началу игры.
+        /// </summary>
+        private void Start()
+        {
+            _uiButtonsInitialized = true;
+            HookUiButtons();
+        }
+
+        private void OnEnable()
+        {
+            if (_uiButtonsInitialized)
+            {
+                HookUiButtons();
+            }
+        }
+
+        private void HookUiButtons()
+        {
+            Button[] buttons = FindObjectsByType<Button>(
+                FindObjectsInactive.Include,
+                FindObjectsSortMode.None);
+
+            for (int index = 0; index < buttons.Length; index++)
+            {
+                Button button = buttons[index];
+                if (button == null)
+                {
+                    continue;
+                }
+
+                if (_hookedButtons.Contains(button))
+                {
+                    continue;
+                }
+
+                button.onClick.AddListener(PlayButtonClick);
+                _hookedButtons.Add(button);
             }
         }
 
@@ -284,7 +334,22 @@ namespace Game.Audio
         /// </summary>
         private void OnDisable()
         {
+            for (int index = 0; index < _hookedButtons.Count; index++)
+            {
+                if (_hookedButtons[index] != null)
+                {
+                    _hookedButtons[index].onClick.RemoveListener(
+                        PlayButtonClick);
+                }
+            }
+
+            _hookedButtons.Clear();
             StopAll();
+        }
+
+        private void PlayButtonClick()
+        {
+            TryPlay(buttonClickCue, Vector3.zero);
         }
     }
 }

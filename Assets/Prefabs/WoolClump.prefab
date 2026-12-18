@@ -163,5 +163,7 @@ MonoBehaviour:
   visualRoot: {fileID: 7331711738340229018}
   visualPalette: {fileID: 11400000, guid: 7f3c1a9d5e8b4c20a6d7e9f102345678, type: 2}
   attractionSpeed: 8
+  pickupCue: {fileID: 11400000, guid: 938acc24630148a690a2a4314e38586b, type: 2}
+  audioService: {fileID: 0}
   collectionDistance: 0.1
   logSuccessfulPickup: 1
