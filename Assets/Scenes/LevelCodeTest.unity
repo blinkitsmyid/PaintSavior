@@ -2725,6 +2725,26 @@ PrefabInstance:
       propertyPath: m_TerrainData
       value: 
       objectReference: {fileID: 15600000, guid: d0456837bd4747beab484d34b6210066, type: 2}
+    - target: {fileID: 4525201244325540752, guid: b8801d0f55ff1774f833fa6067ee0c3c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.519316
+      objectReference: {fileID: 0}
+    - target: {fileID: 4525201244325540752, guid: b8801d0f55ff1774f833fa6067ee0c3c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.21818
+      objectReference: {fileID: 0}
+    - target: {fileID: 4525201244325540752, guid: b8801d0f55ff1774f833fa6067ee0c3c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.13904
+      objectReference: {fileID: 0}
+    - target: {fileID: 4525201244325540752, guid: b8801d0f55ff1774f833fa6067ee0c3c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.814408
+      objectReference: {fileID: 0}
+    - target: {fileID: 4525201244325540752, guid: b8801d0f55ff1774f833fa6067ee0c3c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 65
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -5417,6 +5437,7 @@ GameObject:
   - component: {fileID: 1367189282}
   - component: {fileID: 1367189281}
   - component: {fileID: 1367189283}
+  - component: {fileID: 1367189284}
   m_Layer: 0
   m_Name: AudioSystem
   m_TagString: Untagged
@@ -5471,6 +5492,23 @@ MonoBehaviour:
   ambienceGroup: {fileID: -5419970335741028385, guid: e58095ed89166da4abf09d81007bc529, type: 2}
   sfxGroup: {fileID: -4495752170167834153, guid: e58095ed89166da4abf09d81007bc529, type: 2}
   uiGroup: {fileID: -7146801284492303856, guid: e58095ed89166da4abf09d81007bc529, type: 2}
+  buttonClickCue: {fileID: 11400000, guid: cda408985beb4fd298fe6a52f30a40f6, type: 2}
+--- !u!114 &1367189284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1367189280}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d304509714440fea0d73df97f8fed79, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Audio.AudioEmitter
+  cue: {fileID: 11400000, guid: b86f6b1f3d854b7b98554dd73e473d0a, type: 2}
+  playOnEnable: 1
+  followEmitter: 0
+  audioService: {fileID: 1367189283}
 --- !u!1 &1379439363
 GameObject:
   m_ObjectHideFlags: 0

@@ -15,8 +15,8 @@ MonoBehaviour:
   displayName: Sheep
   walkSpeed: 2
   arrivalDistance: 0.2
-  minimumIdleDuration: 1.5
-  maximumIdleDuration: 4
+  minimumIdleDuration: 4.125
+  maximumIdleDuration: 4.125
   minimumWanderDuration: 5
   maximumWanderDuration: 5
   minimumWanderDistance: 1

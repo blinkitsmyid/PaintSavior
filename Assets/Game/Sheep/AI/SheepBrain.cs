@@ -2,6 +2,7 @@ using System;
 
 using UnityEngine;
 
+using Game.Audio;
 using Game.Animals.Core;
 using Game.Items;
 using Game.Paint;
@@ -23,11 +24,12 @@ namespace Game.Sheep.AI
         [SerializeField] private SheepPaintController paintController;
         [SerializeField] private SheepPaintCoverage paintCoverage;
         [SerializeField] private SheepWoolDropSpawner woolDropSpawner;
+        [SerializeField] private AnimalAudioPresenter audioPresenter;
         [SerializeField] private Transform playerTarget;
 
         [Header("Idle")]
-        [SerializeField, Min(0f)] private float minimumIdleDuration = 1.5f;
-        [SerializeField, Min(0f)] private float maximumIdleDuration = 4f;
+        [SerializeField, Min(0f)] private float minimumIdleDuration = 4.125f;
+        [SerializeField, Min(0f)] private float maximumIdleDuration = 4.125f;
 
         [Header("Wandering")]
         [SerializeField, Min(0f)] private float minimumWanderDuration = 2f;
@@ -64,6 +66,7 @@ namespace Game.Sheep.AI
 
         [Header("Shearing")]
         [SerializeField, Min(0f)] private float shearingDuration = 2f;
+        [SerializeField, Min(1f)] private float readyToShearAudioInterval = 30f;
 
         [Header("Debug")]
         [SerializeField] private bool logStateTransitions = true;
@@ -94,6 +97,7 @@ namespace Game.Sheep.AI
         private AnimalBehaviorCoordinator _behaviorCoordinator;
         private Vector3 _lastThreatPosition;
         private bool _requiresFeedingAfterScare;
+        private float _readyToShearAudioTimer;
 
         public bool IsFriendly { get; private set; }
         public bool IsScared => CurrentStateId == SheepStateId.ScaredRun;
@@ -213,11 +217,16 @@ namespace Game.Sheep.AI
                 woolDropSpawner = GetComponent<SheepWoolDropSpawner>();
             }
 
+            if (audioPresenter == null)
+            {
+                audioPresenter = GetComponent<AnimalAudioPresenter>();
+            }
+
             _stateMachine = new SheepStateMachine();
             _stateMachine.StateChanged += OnStateChanged;
 
             _idleState = new SheepIdleState(
-                GetRandomIdleDuration,
+                GetIdleAnimationDuration,
                 TryStartCalmBehaviour
             );
             _wanderingState = new SheepWanderingState(
@@ -353,6 +362,30 @@ namespace Game.Sheep.AI
             }
 
             UpdateFriendlyState();
+
+            UpdateReadyToShearAudio(Time.deltaTime);
+        }
+
+        /// <summary>
+        /// Повторяет короткое напоминание каждые 30 секунд, пока овцу можно стричь.
+        /// </summary>
+        private void UpdateReadyToShearAudio(float deltaTime)
+        {
+            if (!CanBeSheared)
+            {
+                _readyToShearAudioTimer = 0f;
+                return;
+            }
+
+            _readyToShearAudioTimer += deltaTime;
+            float interval = Mathf.Max(1f, readyToShearAudioInterval);
+            if (_readyToShearAudioTimer < interval)
+            {
+                return;
+            }
+
+            _readyToShearAudioTimer %= interval;
+            audioPresenter?.TryPlay(AnimalAudioAction.ReadyToShear);
         }
 
         /// <summary>
@@ -501,7 +534,14 @@ namespace Game.Sheep.AI
                 return false;
             }
 
-            return request.BehaviorId == SheepPetBehaviorSource.BehaviorId;
+            bool feedingSucceeded =
+                request.BehaviorId == SheepPetBehaviorSource.BehaviorId;
+            if (feedingSucceeded)
+            {
+                audioPresenter?.TryPlay(AnimalAudioAction.Eat);
+            }
+
+            return feedingSucceeded;
         }
 
         /// <summary>
@@ -572,6 +612,11 @@ namespace Game.Sheep.AI
         /// </summary>
         private bool TryStartCalmBehaviour()
         {
+            if (TryStartWandering())
+            {
+                return true;
+            }
+
             bool shouldTryNeed = woolGrowth != null &&
                 needsEnvironment != null &&
                 UnityEngine.Random.value <= GetNeedChoiceChance();
@@ -583,11 +628,6 @@ namespace Game.Sheep.AI
             }
 
             if (shouldTryNeed && TryStartAvailableNeed())
-            {
-                return true;
-            }
-
-            if (TryStartWandering())
             {
                 return true;
             }
@@ -651,14 +691,41 @@ namespace Game.Sheep.AI
         }
 
         /// <summary>
-        /// Возвращает случайную длительность состояния Idle.
+        /// Возвращает длительность Idle-клипа активной модели овцы.
         /// </summary>
-        private float GetRandomIdleDuration()
+        private float GetIdleAnimationDuration()
         {
-            return UnityEngine.Random.Range(
-                GetMinimumIdleDuration(),
-                GetMaximumIdleDuration()
-            );
+            AnimalAnimationPresenter presenter =
+                GetComponent<AnimalAnimationPresenter>();
+            Animator animator = presenter != null
+                ? presenter.Animator
+                : null;
+
+            if (animator != null && animator.runtimeAnimatorController != null)
+            {
+                AnimationClip[] clips =
+                    animator.runtimeAnimatorController.animationClips;
+                float longestIdleClip = 0f;
+
+                for (int index = 0; index < clips.Length; index++)
+                {
+                    AnimationClip clip = clips[index];
+                    if (clip != null &&
+                        clip.name.IndexOf("Idle", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        longestIdleClip = Mathf.Max(longestIdleClip, clip.length);
+                    }
+                }
+
+                if (longestIdleClip > 0f)
+                {
+                    return longestIdleClip;
+                }
+            }
+
+            return definition != null
+                ? definition.MinimumIdleDuration
+                : Mathf.Max(minimumIdleDuration, 100f / 24f);
         }
 
         /// <summary>
@@ -1112,6 +1179,16 @@ namespace Game.Sheep.AI
             SheepStateId previousState,
             SheepStateId nextState)
         {
+            if (nextState == SheepStateId.Washing)
+            {
+                audioPresenter?.TryPlay(AnimalAudioAction.Wash);
+            }
+            else if (nextState == SheepStateId.Shearing)
+            {
+                _readyToShearAudioTimer = 0f;
+                audioPresenter?.TryPlay(AnimalAudioAction.Shear);
+            }
+
             if (logStateTransitions)
             {
                 Debug.Log(

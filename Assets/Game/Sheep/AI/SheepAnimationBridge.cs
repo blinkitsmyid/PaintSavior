@@ -209,7 +209,6 @@ namespace Game.Sheep.AI
             animationPresenter.SetMood(
                 AnimalAnimationMood.Friendly
             );
-            animationPresenter.PlayPetReaction();
         }
 
         /// <summary>
@@ -261,13 +260,9 @@ namespace Game.Sheep.AI
             switch (state)
             {
                 case SheepStateId.Eating:
-                    action = AnimalAnimationAction.Eat;
-                    break;
                 case SheepStateId.Drinking:
-                    action = AnimalAnimationAction.Drink;
-                    break;
                 case SheepStateId.Resting:
-                    action = AnimalAnimationAction.Rest;
+                    action = AnimalAnimationAction.Drink;
                     break;
                 case SheepStateId.Washing:
                     action = AnimalAnimationAction.Wash;

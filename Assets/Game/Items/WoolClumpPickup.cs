@@ -2,6 +2,7 @@ using System.Collections;
 
 using UnityEngine;
 
+using Game.Audio;
 using Game.Sheep.AI;
 
 namespace Game.Items
@@ -38,6 +39,9 @@ namespace Game.Items
         [Tooltip("Расстояние до точки игрока, при котором клочок считается собранным.")]
         [SerializeField, Min(0.01f)] private float collectionDistance = 0.1f;
 
+        [SerializeField] private AudioCue pickupCue;
+        [SerializeField] private AudioService audioService;
+
         [Tooltip("Выводит в Console количество шерсти после успешного подбора.")]
         [SerializeField] private bool logSuccessfulPickup;
 
@@ -62,6 +66,11 @@ namespace Game.Items
         /// </summary>
         private void Awake()
         {
+            if (audioService == null)
+            {
+                audioService = FindFirstObjectByType<AudioService>();
+            }
+
             _pickupCollider =
                 GetComponent<SphereCollider>();
 
@@ -199,6 +208,8 @@ namespace Game.Items
 
                     if (added)
                     {
+                        audioService?.TryPlay(pickupCue, transform.position);
+
                         if (logSuccessfulPickup)
                         {
                             Debug.Log(
