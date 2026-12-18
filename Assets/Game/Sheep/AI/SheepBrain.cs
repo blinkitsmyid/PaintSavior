@@ -129,24 +129,26 @@ namespace Game.Sheep.AI
         /// </summary>
         private bool HasRequiredPaintForShearing()
         {
+            if (paintController == null ||
+                paintController.BlobsInOrder.Count == 0)
+            {
+                return false;
+            }
+
             if (paintCoverage != null &&
                 paintCoverage.IsThresholdReached)
             {
                 return true;
             }
 
-            if (!allowShearingAfterAnyPaintHitForTesting ||
-                paintController == null)
-            {
-                return false;
-            }
-
-            return paintController.BlobsInOrder.Count > 0;
+            return allowShearingAfterAnyPaintHitForTesting;
         }
 
         public event Action<SheepStateId, SheepStateId> StateChanged;
         public event Action<bool> FriendlyChanged;
         public event Action FeedSucceeded;
+        public event Action WashingCompleted;
+        public event Action ShearingCompleted;
 
         /// <summary>
         /// Находит зависимости овцы и создаёт экземпляры её состояний.
@@ -587,6 +589,7 @@ namespace Game.Sheep.AI
         {
             _contaminationState.CancelWashIntent();
             ReturnToIdle();
+            WashingCompleted?.Invoke();
         }
 
         /// <summary>
@@ -597,6 +600,7 @@ namespace Game.Sheep.AI
             woolDropSpawner?.SpawnCurrentWool();
             woolGrowth?.ResetToShaved();
             paintController?.ClearAllBlobs();
+            ShearingCompleted?.Invoke();
         }
 
         /// <summary>

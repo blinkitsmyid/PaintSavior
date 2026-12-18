@@ -1,4 +1,7 @@
+using System;
 using Game.Items;
+using Game.Player;
+using Game.Paint;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -33,16 +36,27 @@ namespace Game.UI
         };
 
         [Header("Appearance")]
+        [SerializeField] private GameUITheme theme;
         [SerializeField] private TMP_FontAsset font;
         [SerializeField] private Sprite panelBackground;
         [SerializeField] private Sprite buttonBackground;
         [SerializeField] private Vector2 panelSize = new Vector2(900, 520);
         [SerializeField] private Vector2 panelPosition;
         [SerializeField, Min(0.5f)] private float uiScale = 1f;
+        [SerializeField] private Vector2 sectionSize = new Vector2(380, 305);
+        [SerializeField] private Vector2 sketchPosition = new Vector2(-205, 0);
+        [SerializeField] private Vector2 palettePosition = new Vector2(205, 0);
+        [SerializeField] private Vector2 sketchSize = new Vector2(290, 225);
+        [SerializeField, Min(30f)] private float swatchSize = 76f;
+        [SerializeField] private Vector2 paletteSpacing = new Vector2(108, 100);
+        [SerializeField] private Vector2 craftButtonPosition = new Vector2(0, -225);
+        [SerializeField, Min(12f)] private float bodyFontSize = 24f;
+        [SerializeField, Min(12f)] private float titleFontSize = 30f;
         [Header("Confirmation")]
         [Tooltip("Белая иконка ресурса с прозрачным фоном. Окрашивается в выбранный цвет.")]
         [SerializeField] private Sprite confirmationIcon;
         [SerializeField] private Vector2 confirmationSize = new Vector2(310, 285);
+        [SerializeField] private Vector2 confirmationPosition;
         [Header("Controls")]
         [SerializeField] private Behaviour[] gameplayControls;
 
@@ -70,11 +84,42 @@ namespace Game.UI
 
         public static bool BlocksPause => _active != null || _closedFrame == Time.frameCount;
 
+        public event Action<SpinningStation> Opened;
+        public event Action<ItemDefinition, Color32> ProductCrafted;
+
         /// <summary>
         /// Создаёт панель и круглую иконку выбора цвета.
         /// </summary>
         private void Awake()
         {
+            GameUIEditorLayout editorLayout = FindFirstObjectByType<GameUIEditorLayout>();
+            if (editorLayout != null && editorLayout.Crafting != null)
+            {
+                panelSize = editorLayout.Crafting.sizeDelta;
+                panelPosition = editorLayout.Crafting.anchoredPosition;
+            }
+            if (theme != null)
+            {
+                font = theme.BodyFont;
+                panelBackground = theme.crafting;
+                buttonBackground = theme.button;
+                sketchImage = theme.sketch;
+            }
+            if (gameplayControls == null || gameplayControls.Length == 0)
+            {
+                PlayerController player = GetComponentInParent<PlayerController>();
+                if (player != null)
+                {
+                    gameplayControls = new Behaviour[]
+                    {
+                        player, player.GetComponent<PlayerEquipment>(),
+                        player.GetComponent<PlayerBerryInteractor>(),
+                        player.GetComponent<PlayerSheepInteractor>(),
+                        player.GetComponent<PaintShooter>()
+                    };
+                }
+            }
+
             CreateCircle();
             BuildPanel();
             _canvas.SetActive(false);
@@ -83,7 +128,7 @@ namespace Game.UI
         /// <summary>
         /// Открывает рецепт и временно освобождает курсор для работы с панелью.
         /// </summary>
-        public void Open(ItemInventory inventory)
+        public void Open(ItemInventory inventory, SpinningStation station = null)
         {
             if (_open || _active != null || inventory == null || colors == null || colors.Length == 0) return;
             _inventory = inventory;
@@ -105,7 +150,16 @@ namespace Game.UI
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             _canvas.SetActive(true);
+            for (int i = 0; i < colors.Length; i++)
+            {
+                if (woolItem != null && _inventory.HasItem(woolItem, woolCost, colors[i]))
+                {
+                    _selected = i;
+                    break;
+                }
+            }
             SelectColor(_selected);
+            Opened?.Invoke(station);
         }
 
         /// <summary>
@@ -181,7 +235,7 @@ namespace Game.UI
         {
             if (colors == null || index < 0 || index >= colors.Length) return;
             _selected = index;
-            _preview.color = colors[index];
+            _preview.color = theme != null ? Color.white : colors[index];
             for (int i = 0; i < _borders.Length; i++)
                 _borders[i].color = i == index ? new Color(0.48f, 0.25f, 0.12f) : Color.clear;
             RefreshAvailability();
@@ -205,7 +259,9 @@ namespace Game.UI
                 !room ? "Стек носков заполнен" : $"Шерсть: {amount} / {woolCost}";
             if (_confirmation != null && _confirmation.activeSelf)
             {
-                _confirmIcon.color = colors[_selected];
+                bool hasArt = theme != null && theme.woolColors != null && _selected < theme.woolColors.Length;
+                _confirmIcon.color = hasArt ? Color.white : colors[_selected];
+                if (hasArt) _confirmIcon.sprite = theme.woolColors[_selected];
                 _confirmAmount.text = $"{amount}/{woolCost}";
                 _confirmUse.interactable = configured && hasSketch && room && amount >= woolCost;
             }
@@ -237,6 +293,7 @@ namespace Game.UI
                 return;
             }
             Close();
+            ProductCrafted?.Invoke(socksItem, color);
         }
 
         /// <summary>
@@ -270,6 +327,7 @@ namespace Game.UI
             CanvasScaler scaler = _canvas.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.matchWidthOrHeight = 0.5f;
             RectTransform root = Box(_canvas.transform, "Panel", panelSize, panelPosition,
                 new Color(0.94f, 0.84f, 0.72f));
             root.localScale = Vector3.one * uiScale;
@@ -277,46 +335,59 @@ namespace Game.UI
             {
                 root.GetComponent<Image>().sprite = panelBackground;
                 root.GetComponent<Image>().color = Color.white;
-                root.GetComponent<Image>().type = Image.Type.Sliced;
+                root.GetComponent<Image>().type = Image.Type.Simple;
             }
-            Color sectionColor = new Color(0.98f, 0.90f, 0.81f);
-            Color headingColor = new Color(0.78f, 0.58f, 0.42f);
-            RectTransform colorsSection = Box(root, "Color section", new Vector2(400, 420),
-                new Vector2(-210, 10), sectionColor);
-            RectTransform sketchSection = Box(root, "Sketch section", new Vector2(400, 420),
-                new Vector2(210, 10), sectionColor);
-            RectTransform colorHeader = Box(colorsSection, "Color header", new Vector2(330, 50),
-                new Vector2(0, 170), headingColor);
-            RectTransform sketchHeader = Box(sketchSection, "Sketch header", new Vector2(330, 50),
-                new Vector2(0, 170), headingColor);
-            Label(colorHeader, "Цвет", new Vector2(330, 50), Vector2.zero, 30);
-            Label(sketchHeader, "Эскиз", new Vector2(330, 50), Vector2.zero, 30);
+            TMP_Text heading = Label(root, "Вязание", new Vector2(panelSize.x - 150f, 50f),
+                new Vector2(0f, panelSize.y * 0.43f), titleFontSize);
+            heading.color = Color.white;
+            if (theme != null) heading.font = theme.TitleFont;
+            RectTransform colorsSection = Box(root, "Color section", sectionSize, palettePosition, Color.white);
+            RectTransform sketchSection = Box(root, "Sketch section", sectionSize, sketchPosition, Color.white);
+            if (theme != null)
+            {
+                GameUITheme.Apply(colorsSection.GetComponent<Image>(), theme.craftSlot);
+                GameUITheme.Apply(sketchSection.GetComponent<Image>(), theme.craftSlot);
+            }
             int count = colors != null ? colors.Length : 0;
             _swatches = new Image[count];
             _borders = new Image[count];
             for (int i = 0; i < count; i++)
             {
                 int index = i;
-                Vector2 position = new Vector2(-330 + (i % 4) * 78, 70 - (i / 4) * 78);
-                RectTransform border = Box(root, "Color border", new Vector2(68, 68), position, Color.clear);
+                Vector2 position = i < 2 ? new Vector2((i - 0.5f) * paletteSpacing.x, paletteSpacing.y) :
+                    i < 5 ? new Vector2((i - 3) * paletteSpacing.x, 0f) :
+                    new Vector2((i - 5.5f) * paletteSpacing.x, -paletteSpacing.y);
+                RectTransform border = Box(colorsSection, "Color border", Vector2.one * (swatchSize + 10f), position, Color.clear);
                 _borders[i] = border.GetComponent<Image>();
                 _borders[i].sprite = _circle;
                 Button button = border.gameObject.AddComponent<Button>();
                 button.onClick.AddListener(() => SelectColor(index));
-                RectTransform swatch = Box(border, "Color", new Vector2(56, 56), Vector2.zero, colors[i]);
+                RectTransform backing = Box(border, "Swatch backing", Vector2.one * swatchSize, Vector2.zero,
+                    new Color(0.99f, 0.96f, 0.89f));
+                backing.GetComponent<Image>().sprite = _circle;
+                backing.GetComponent<Image>().raycastTarget = false;
+                RectTransform swatch = Box(backing, "Color", Vector2.one * (swatchSize - 18f), Vector2.zero, colors[i]);
                 _swatches[i] = swatch.GetComponent<Image>();
                 _swatches[i].sprite = _circle;
+                if (theme != null && theme.woolColors != null && i < theme.woolColors.Length)
+                    GameUITheme.Apply(_swatches[i], theme.woolColors[i]);
+                _swatches[i].preserveAspect = true;
                 _swatches[i].raycastTarget = false;
             }
-            RectTransform preview = Box(root, "Sketch", new Vector2(210, 180), new Vector2(210, 35), Color.white);
+            RectTransform preview = Box(sketchSection, "Sketch", sketchSize, Vector2.zero, Color.white);
             _preview = preview.GetComponent<Image>();
             _preview.sprite = sketchImage != null ? sketchImage : sketchItem != null ? sketchItem.Icon : null;
             _preview.preserveAspect = true;
             if (_preview.sprite == null) Label(preview, "Эскиз носков", new Vector2(200, 60), Vector2.zero, 22);
-            _status = Label(root, "", new Vector2(390, 55), new Vector2(-200, -135), 20);
-            _craft = MakeButton(root, "Связать", new Vector2(230, 60), new Vector2(40, -210));
+            _status = Label(root, "", new Vector2(panelSize.x - 100f, 38), new Vector2(0, -184), 20);
+            _craft = MakeButton(root, "Связать", new Vector2(205, 48), craftButtonPosition);
             _craft.onClick.AddListener(Craft);
-            Button close = MakeButton(root, "Закрыть", new Vector2(135, 42), new Vector2(365, 225));
+            Button close = MakeButton(root, "×", new Vector2(30, 30), new Vector2(-panelSize.x * 0.43f, panelSize.y * 0.43f));
+            if (theme != null)
+            {
+                GameUITheme.Apply(close.image, theme.close);
+                close.GetComponentInChildren<TMP_Text>().enabled = false;
+            }
             close.onClick.AddListener(Close);
             BuildConfirmation();
         }
@@ -333,23 +404,26 @@ namespace Game.UI
             overlay.offsetMin = overlay.offsetMax = Vector2.zero;
             _confirmation = overlay.gameObject;
             RectTransform dialog = Box(overlay, "Confirmation panel", confirmationSize,
-                Vector2.zero, new Color(0.94f, 0.84f, 0.72f));
-            if (panelBackground != null)
+                confirmationPosition, new Color(0.94f, 0.84f, 0.72f));
+            dialog.localScale = Vector3.one * uiScale;
+            if (theme != null)
+                GameUITheme.Apply(dialog.GetComponent<Image>(), theme.confirmation);
+            else if (panelBackground != null)
             {
                 Image background = dialog.GetComponent<Image>();
                 background.sprite = panelBackground;
                 background.color = Color.white;
                 background.type = Image.Type.Sliced;
             }
-            RectTransform icon = Box(dialog, "Wool", new Vector2(96, 96), new Vector2(0, 65), Color.white);
+            RectTransform icon = Box(dialog, "Wool", new Vector2(130, 130), new Vector2(0, 50), Color.white);
             _confirmIcon = icon.GetComponent<Image>();
             _confirmIcon.sprite = confirmationIcon != null ? confirmationIcon :
                 woolItem != null && woolItem.Icon != null ? woolItem.Icon : _circle;
             _confirmIcon.preserveAspect = true;
-            _confirmAmount = Label(dialog, "", new Vector2(220, 48), new Vector2(0, -10), 34);
-            _confirmUse = MakeButton(dialog, "Использовать", new Vector2(240, 48), new Vector2(0, -65));
+            _confirmAmount = Label(dialog, "", new Vector2(220, 36), new Vector2(0, -38), 24);
+            _confirmUse = MakeButton(dialog, "Использовать", new Vector2(240, 48), new Vector2(0, -85));
             _confirmUse.onClick.AddListener(ConfirmCraft);
-            Button cancel = MakeButton(dialog, "Отмена", new Vector2(125, 34), new Vector2(0, -112));
+            Button cancel = MakeButton(dialog, "×", new Vector2(28, 28), new Vector2(confirmationSize.x * 0.38f, confirmationSize.y * 0.38f));
             cancel.onClick.AddListener(CancelConfirmation);
             _confirmation.SetActive(false);
         }
@@ -360,6 +434,22 @@ namespace Game.UI
         private void CancelConfirmation()
         {
             _confirmation.SetActive(false);
+        }
+
+        /// <summary>
+        /// Перестраивает оформление в Play Mode без расхода предметов и изменения открытого рецепта.
+        /// </summary>
+        [ContextMenu("Apply Layout (Play Mode)")]
+        private void ApplyLayout()
+        {
+            if (!Application.isPlaying || _canvas == null) return;
+            bool confirming = _confirmation.activeSelf;
+            _canvas.SetActive(false);
+            Destroy(_canvas);
+            BuildPanel();
+            _canvas.SetActive(_open);
+            _confirmation.SetActive(confirming);
+            SelectColor(_selected);
         }
 
         /// <summary>
@@ -393,7 +483,7 @@ namespace Game.UI
             label.text = text;
             label.fontSize = fontSize;
             label.alignment = TextAlignmentOptions.Center;
-            label.color = new Color(0.3f, 0.18f, 0.1f);
+            label.color = theme != null ? theme.textColor : new Color(0.3f, 0.18f, 0.1f);
             label.raycastTarget = false;
             return label;
         }
@@ -404,8 +494,8 @@ namespace Game.UI
         private Button MakeButton(Transform parent, string text, Vector2 size, Vector2 position)
         {
             RectTransform rect = Box(parent, text, size, position, new Color(0.8f, 0.6f, 0.42f));
-            if (buttonBackground != null) rect.GetComponent<Image>().sprite = buttonBackground;
-            Label(rect, text, size, Vector2.zero, 23);
+            GameUITheme.Apply(rect.GetComponent<Image>(), buttonBackground);
+            Label(rect, text, size, Vector2.zero, bodyFontSize);
             return rect.gameObject.AddComponent<Button>();
         }
     }

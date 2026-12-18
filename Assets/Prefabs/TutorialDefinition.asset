@@ -28,11 +28,286 @@ MonoBehaviour:
         requiredAmount: 1
         item: {fileID: 0}
         targetId:
+      - conditionType: 2
+        requiredAmount: 1
+        item: {fileID: 0}
+        targetId:
       hints:
-      - id: 
-        trigger: 2
-        title: 
-        message: "\u041C\u043E\u043B\u043E\u0434\u0435\u0446"
+      - id: look_around
+        trigger: 0
+        title: "Добро пожаловать"
+        message: "Тебя так давно не было в этих краях… Должно быть всё ощущается вновинку… Попробуй тут осмотреться."
+        largePanel: 1
+        controlsText: "WASD — перемещение\nSpace — прыжок\nМышь — поворот\nShift — бег"
         illustration: {fileID: 0}
-        visibleDuration: 0
+        visibleDuration: 12
+      rewards: []
+  - id: 02
+    title: "Ягоды"
+    tasks:
+    - id: 021
+      checklistText: "Найди куст"
+      conditions:
+      - conditionType: 24
+        requiredAmount: 1
+        item: {fileID: 0}
+        targetId:
+      hints:
+      - id: found_bush
+        trigger: 2
+        title: "Ягоды"
+        message: "Смотри! Какие яркие ягоды! Давай соберём немного… на всякий случай"
+        controlsText: "E — собрать ягоды"
+        illustration: {fileID: 0}
+        visibleDuration: 6
+      rewards: []
+    - id: 022
+      checklistText: "Собери 5 ягод"
+      conditions:
+      - conditionType: 3
+        requiredAmount: 5
+        item: {fileID: 0}
+        targetId:
+      hints: []
+      rewards: []
+  - id: 03
+    title: "Стрельба"
+    tasks:
+    - id: 031
+      checklistText: "Подойди к мишени"
+      conditions:
+      - conditionType: 25
+        requiredAmount: 1
+        item: {fileID: 0}
+        targetId: target
+      hints:
+      - id: target_zone
+        trigger: 2
+        title: "Рогатка"
+        message: "Мало кто знает, но ягодами можно стрелять! Достань рогатку клавишей Q и стреляй по мишени."
+        illustration: {fileID: 0}
+        visibleDuration: 7
+      rewards: []
+    - id: 032
+      checklistText: "Попади в мишень"
+      conditions:
+      - conditionType: 4
+        requiredAmount: 1
+        item: {fileID: 0}
+        targetId: target
+      hints:
+      - id: target_painted
+        trigger: 2
+        title: "Цветной след"
+        message: "Сок ягод оставляет цветные следы на шерсти и других впитывающих материалах."
+        illustration: {fileID: 0}
+        visibleDuration: 7
+      rewards: []
+  - id: 04
+    title: "Овца"
+    tasks:
+    - id: 041
+      checklistText: "Найди овечку"
+      conditions:
+      - conditionType: 6
+        requiredAmount: 1
+        item: {fileID: 0}
+        targetId: sheep
+      hints:
+      - id: sheep_found
+        trigger: 2
+        title: "Овечка"
+        message: "Ты нашёл овечку! Если в её шерсть выстрелить ягодой, она поменяет цвет."
+        illustration: {fileID: 0}
+        visibleDuration: 6
+      - id: sheep_color_change
+        trigger: 2
+        title: "Выбор цвета"
+        message: "Для смены цвета ягод используй колёсико мыши."
+        illustration: {fileID: 0}
+        visibleDuration: 5
+      rewards: []
+    - id: 042
+      checklistText: "Попади в овечку 5 раз"
+      conditions:
+      - conditionType: 8
+        requiredAmount: 5
+        item: {fileID: 0}
+        targetId: sheep
+      hints:
+      - id: sheep_scared
+        trigger: 2
+        title: "Овца испугалась"
+        message: "Овцы пугаются и убегают от ягод. Успокой овцу, угостив её морковкой."
+        illustration: {fileID: 0}
+        visibleDuration: 6
+      rewards: []
+    - id: 043
+      checklistText: "Успокой овечку морковкой"
+      conditions:
+      - conditionType: 9
+        requiredAmount: 1
+        item: {fileID: 0}
+        targetId: sheep
+      hints:
+      - id: equip_carrot
+        trigger: 0
+        title: "Морковка"
+        message: "Переключись на морковку клавишей Q, подойди к овце спереди и нажми E."
+        illustration: {fileID: 0}
+        visibleDuration: 7
+      - id: sheep_calm
+        trigger: 2
+        title: "Овечка успокоилась"
+        message: "Вот так-то, ничего страшного, овечка! Когда она спокойна, продолжай красить шерсть ягодами."
+        illustration: {fileID: 0}
+        visibleDuration: 7
+      rewards: []
+    - id: 044
+      checklistText: "Докрась шерсть овечки"
+      conditions:
+      - conditionType: 10
+        requiredAmount: 1
+        item: {fileID: 0}
+        targetId: sheep
+      - conditionType: 8
+        requiredAmount: 1
+        item: {fileID: 0}
+        targetId: sheep
+      hints:
+      - id: sheep_ready_to_shear
+        trigger: 2
+        title: "Шерсть готова"
+        message: "Ты окрасил достаточно шерсти. Теперь её можно состричь."
+        illustration: {fileID: 0}
+        visibleDuration: 6
+      rewards: []
+    - id: 045
+      checklistText: "Постриги овечку"
+      conditions:
+      - conditionType: 13
+        requiredAmount: 1
+        item: {fileID: 0}
+        targetId: sheep
+      hints:
+      - id: shear_before_wash
+        trigger: 0
+        title: "Успей постричь"
+        message: "Овцы очень чистоплотны. Подойди к овце с пустыми руками и нажми E, пока она не смыла краску."
+        illustration: {fileID: 0}
+        visibleDuration: 7
+      - id: sheep_to_water
+        trigger: 3
+        title: "Овца идёт купаться"
+        message: "Она направляется к воде! Успей состричь цветную шерсть."
+        illustration: {fileID: 0}
+        visibleDuration: 5
+      - id: sheep_washed
+        trigger: 4
+        title: "Краска смылась"
+        message: "Овца помылась. Покрась её снова и попробуй постричь до следующего купания."
+        illustration: {fileID: 0}
+        visibleDuration: 7
+      - id: sheep_sheared
+        trigger: 2
+        title: "Цветная шерсть"
+        message: "Вот так и получается цветная шерсть. Осталось только её собрать."
+        illustration: {fileID: 0}
+        visibleDuration: 6
+      rewards: []
+  - id: 05
+    title: "Шерсть"
+    tasks:
+    - id: 051
+      checklistText: "Собери цветную шерсть"
+      conditions:
+      - conditionType: 14
+        requiredAmount: 1
+        item: {fileID: 11400000, guid: 5a13c7e9b2464d0f8a1c3e6b9d527401, type: 2}
+        targetId:
+      hints: []
+      rewards: []
+  - id: 06
+    title: "Почта"
+    tasks:
+    - id: 061
+      checklistText: "Проверь почтовый ящик"
+      conditions:
+      - conditionType: 15
+        requiredAmount: 1
+        item: {fileID: 0}
+        targetId:
+      hints:
+      - id: mail_arrived
+        trigger: 0
+        title: "Письмо"
+        message: "Слышал? Тебе пришло письмо. Загляни в свой новый дом и узнай, что там."
+        illustration: {fileID: 0}
+        visibleDuration: 8
+      rewards: []
+    - id: 062
+      checklistText: "Забери эскиз носков"
+      conditions:
+      - conditionType: 16
+        requiredAmount: 1
+        item: {fileID: 11400000, guid: 71bc38ee78ad4e8b83a299840e11f0b3, type: 2}
+        targetId:
+      hints:
+      - id: claim_socks_sketch
+        trigger: 0
+        title: "Подарок родителям"
+        message: "Отличная идея, носки согреют ноги и сердце. Забери эскиз из письма — осталось найти спицы."
+        illustration: {fileID: 0}
+        visibleDuration: 8
+      rewards: []
+  - id: 07
+    title: "Вязание"
+    tasks:
+    - id: 071
+      checklistText: "Найди дома корзину для вязания"
+      conditions:
+      - conditionType: 26
+        requiredAmount: 1
+        item: {fileID: 0}
+        targetId:
+      hints:
+      - id: find_knitting_basket
+        trigger: 0
+        title: "Начни творить"
+        message: "Найди дома корзину с пряжей. Подойди к ней, наведи на неё взгляд и нажми E."
+        illustration: {fileID: 0}
+        visibleDuration: 8
+      rewards: []
+    - id: 072
+      checklistText: "Свяжи носки"
+      conditions:
+      - conditionType: 20
+        requiredAmount: 1
+        item: {fileID: 11400000, guid: f5e36668e7af463cb61cc9c5a894ec7f, type: 2}
+        targetId:
+      hints:
+      - id: knit_socks
+        trigger: 0
+        title: "Цветная шерсть"
+        message: "Выбери цвет собранной шерсти, нажми «Связать» и подтверди расход кнопкой «Использовать»."
+        illustration: {fileID: 0}
+        visibleDuration: 8
+      rewards: []
+  - id: 08
+    title: "Подарок родителям"
+    tasks:
+    - id: 081
+      checklistText: "Отправь носки родителям"
+      conditions:
+      - conditionType: 22
+        requiredAmount: 1
+        item: {fileID: 11400000, guid: f5e36668e7af463cb61cc9c5a894ec7f, type: 2}
+        targetId:
+      hints:
+      - id: send_socks_home
+        trigger: 0
+        title: "Посылка домой"
+        message: "Носки готовы! Пора отправить их родителям. Открой почтовый ящик, нажми «Ответить» в письме папы и отправь ответ с носками."
+        illustration: {fileID: 0}
+        visibleDuration: 10
       rewards: []

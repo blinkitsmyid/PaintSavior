@@ -17,6 +17,11 @@ namespace Game.UI
         [SerializeField] private TutorialController tutorialController;
         [SerializeField] private RectTransform taskContainer;
         [SerializeField] private TaskRowUI rowTemplate;
+        [SerializeField] private GameUITheme theme;
+        [SerializeField] private bool showChapterTitle;
+        [SerializeField, Min(30f)] private float rowHeight = 60f;
+        [SerializeField, Min(0)] private int minimumVisibleRows = 5;
+        [SerializeField, Min(20f)] private float headerHeight = 76f;
 
         [Header("Panel")]
         [SerializeField] private Image panelImage;
@@ -50,6 +55,12 @@ namespace Game.UI
         /// </summary>
         private void Awake()
         {
+            GameUIEditorLayout editorLayout = FindFirstObjectByType<GameUIEditorLayout>();
+            if (editorLayout != null && editorLayout.Tasks != null)
+            {
+                panelSize = editorLayout.Tasks.sizeDelta;
+                panelOffset = editorLayout.Tasks.anchoredPosition;
+            }
             if (tutorialController == null)
             {
                 tutorialController = GetComponentInParent<TutorialController>();
@@ -148,12 +159,12 @@ namespace Game.UI
 
             if (chapterText != null)
             {
-                chapterText.text = string.IsNullOrWhiteSpace(chapter.Title)
+                chapterText.text = !showChapterTitle || string.IsNullOrWhiteSpace(chapter.Title)
                     ? "Список дел"
                     : chapter.Title;
             }
 
-            if (_shownChapter != chapter || _rows.Count != chapter.Tasks.Count)
+            if (_shownChapter != chapter || _rows.Count != Mathf.Max(minimumVisibleRows, chapter.Tasks.Count))
             {
                 BuildRows(chapter);
             }
@@ -175,10 +186,13 @@ namespace Game.UI
                 return;
             }
 
-            for (int index = 0; index < chapter.Tasks.Count; index++)
+            for (int index = 0; index < Mathf.Max(minimumVisibleRows, chapter.Tasks.Count); index++)
             {
                 TaskRowUI row = Instantiate(rowTemplate, taskContainer);
                 row.gameObject.SetActive(true);
+                row.GetComponent<RectTransform>().sizeDelta = new Vector2(0f, rowHeight);
+                row.GetComponent<LayoutElement>().preferredHeight = rowHeight;
+                row.SetTheme(theme);
                 row.SetAppearance(
                     font,
                     taskBackground,
@@ -202,6 +216,11 @@ namespace Game.UI
 
             for (int index = 0; index < _rows.Count; index++)
             {
+                if (index >= _shownChapter.Tasks.Count)
+                {
+                    _rows[index].SetState("", false, false, completedAlpha, pendingAlpha);
+                    continue;
+                }
                 TutorialTaskDefinition task = _shownChapter.Tasks[index];
 
                 if (task == null)
@@ -324,7 +343,7 @@ namespace Game.UI
                 typeof(Image), typeof(ScrollRect));
             scrollObject.transform.SetParent(panel.transform, false);
             SetStretch(scrollObject.GetComponent<RectTransform>(), Vector2.zero,
-                new Vector2(10f, 10f), new Vector2(-10f, -68f));
+                new Vector2(22f, 30f), new Vector2(-22f, -headerHeight - 10f));
             scrollObject.GetComponent<Image>().color =
                 new Color(1f, 1f, 1f, 0.001f);
 
@@ -434,6 +453,14 @@ namespace Game.UI
         /// </summary>
         private void ApplyAppearance()
         {
+            if (theme != null)
+            {
+                panelBackground = theme.tasks;
+                panelColor = Color.white;
+                headerColor = Color.clear;
+                font = theme.BodyFont;
+                taskTextColor = theme.textColor;
+            }
             ApplyImage(panelImage, panelBackground, panelColor);
             ApplyImage(headerImage, headerBackground, headerColor);
 
@@ -451,11 +478,31 @@ namespace Game.UI
 
             if (font != null)
             {
-                chapterText.font = font;
+                chapterText.font = theme != null ? theme.TitleFont : font;
             }
+
+            if (headerImage != null)
+                headerImage.rectTransform.offsetMin = new Vector2(0f, -headerHeight);
 
             chapterText.fontSize = titleFontSize;
             chapterText.color = titleColor;
+        }
+
+        /// <summary>
+        /// Обновляет размеры списка в Play Mode, сохраняя выполненные задания контроллера.
+        /// </summary>
+        [ContextMenu("Apply Layout (Play Mode)")]
+        private void ApplyLayout()
+        {
+            if (!Application.isPlaying || panelImage == null) return;
+            GameObject previousCanvas = panelImage.canvas.gameObject;
+            ClearRows();
+            _shownChapter = null;
+            previousCanvas.SetActive(false);
+            Destroy(previousCanvas);
+            BuildPanel();
+            rowTemplate.gameObject.SetActive(false);
+            Refresh();
         }
 
         /// <summary>

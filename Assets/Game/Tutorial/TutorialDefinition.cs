@@ -34,7 +34,10 @@ namespace Game.Tutorial
         ProductCrafted = 20,
         ProductPickedUp = 21,
         OrderShipped = 22,
-        InventoryContainsItem = 23
+        InventoryContainsItem = 23,
+        BushFound = 24,
+        TargetZoneEntered = 25,
+        CraftingStationOpened = 26
     }
 
     /// <summary>
@@ -94,6 +97,10 @@ namespace Game.Tutorial
         [TextArea(2, 6)]
         [SerializeField] private string message;
         [SerializeField] private Sprite illustration;
+        [SerializeField] private bool largePanel;
+        [SerializeField, TextArea(1, 5)] private string controlsText;
+        public bool LargePanel => largePanel;
+        public string ControlsText => controlsText;
         [Tooltip("Время до автоматического скрытия сообщения; ноль оставляет подсказку видимой до следующего события.")]
         [SerializeField, Min(0f)] private float visibleDuration = 5f;
 

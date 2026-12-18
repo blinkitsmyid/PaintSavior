@@ -111,6 +111,8 @@ GameObject:
   - component: {fileID: 7611379487600067863}
   - component: {fileID: 3502210862290895168}
   - component: {fileID: 7298416503182746501}
+  - component: {fileID: 9100000000000000401}
+  - component: {fileID: 9100000000000000402}
   m_Layer: 6
   m_Name: Sheep
   m_TagString: Untagged
@@ -318,6 +320,40 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.6347854, y: 0.8882792, z: 1.0233731}
   m_Center: {x: 0.035181522, y: 0.46378505, z: 0.006619692}
+--- !u!135 &9100000000000000401
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4894181608101839767}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 3
+  m_Center: {x: 0, y: 0.5, z: 0}
+--- !u!114 &9100000000000000402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4894181608101839767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 820aeec3203a4bf9970cf0dbc27f5428, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Tutorial.TutorialSheepObserver
+  tracker: {fileID: 0}
 --- !u!114 &924024189985106601
 MonoBehaviour:
   m_ObjectHideFlags: 0

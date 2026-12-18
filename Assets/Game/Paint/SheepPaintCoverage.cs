@@ -17,7 +17,7 @@ namespace Game.Paint
         private bool _thresholdWasReached;
 
         /// <summary>
-        /// Сообщает о первом переходе покрытия через настроенный порог.
+        /// Сообщает о каждом переходе покрытия выше настроенного порога.
         /// </summary>
         public event Action<float> CoverageThresholdReached;
 
@@ -37,7 +37,7 @@ namespace Game.Paint
         public bool IsThresholdReached => _thresholdWasReached;
 
         /// <summary>
-        /// Обновляет процент покрытия и уведомляет подписчиков при первом достижении порога.
+        /// Обновляет процент покрытия и уведомляет подписчиков при пересечении порога снизу вверх.
         /// </summary>
         public void SetCoverage(float normalizedCoverage)
         {
@@ -47,13 +47,16 @@ namespace Game.Paint
             bool thresholdReached =
                 currentCoverage >= coverageThreshold;
 
-            if (_thresholdWasReached || !thresholdReached)
+            if (_thresholdWasReached == thresholdReached)
             {
                 return;
             }
 
-            _thresholdWasReached = true;
-            CoverageThresholdReached?.Invoke(currentCoverage);
+            _thresholdWasReached = thresholdReached;
+            if (thresholdReached)
+            {
+                CoverageThresholdReached?.Invoke(currentCoverage);
+            }
         }
 
         /// <summary>

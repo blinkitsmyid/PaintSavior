@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08c454a6179c4c0baaef37f9d21b6ae1, type: 3}
   m_Name: MailLetter
   m_EditorClassIdentifier: Assembly-CSharp::Game.Items.MailLetter
-  senderName: "\u0418\u043C\u044F"
-  senderPortrait: {fileID: 0}
-  message: "\u0417\u0434\u043E\u0440\u043E\u0432\u0430"
-  sketchItem: {fileID: 11400000, guid: 5a13c7e9b2464d0f8a1c3e6b9d527401, type: 2}
-  completedProduct: {fileID: 11400000, guid: 5a13c7e9b2464d0f8a1c3e6b9d527401, type: 2}
+  senderName: "Папа"
+  senderPortrait: {fileID: 21300000, guid: 917c9129861099846a584478e170c619, type: 3}
+  message: "Привет! Вижу, ты уже освоился и собрал цветную шерсть. Прилагаю эскиз носков. Когда научишься их делать, пришли мне пару. Береги овечек!"
+  sketchItem: {fileID: 11400000, guid: 71bc38ee78ad4e8b83a299840e11f0b3, type: 2}
+  completedProduct: {fileID: 11400000, guid: f5e36668e7af463cb61cc9c5a894ec7f, type: 2}
   requiredAmount: 1
   productColor: {r: 1, g: 1, b: 1, a: 1}
   acceptAnyColor: 1
-  replyMessage: "\u0417\u0434\u043E\u0440\u043E\u0432\u0430, \u043E\u0442\u0435\u0446"
+  replyMessage: "Дорогие мама и папа! Я уже освоился и научился делать цветную шерсть. Отправляю вам носки, которые связал сам. Пусть они согревают вас!"

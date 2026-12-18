@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 
 using Game.Items;
+using Game.Player;
 using UnityEngine;
 
 namespace Game.Tutorial
@@ -43,10 +44,19 @@ namespace Game.Tutorial
         }
 
         /// <summary>
-        /// Подключается к изменениям инвентаря и передаёт начальные остатки настроенных предметов.
+        /// Находит инвентарь игрока, подключается к его событиям и передаёт начальные остатки.
         /// </summary>
         private void OnEnable()
         {
+            if (inventory == null)
+            {
+                PlayerController player = FindFirstObjectByType<PlayerController>();
+                if (player != null)
+                {
+                    inventory = player.GetComponent<ItemInventory>();
+                }
+            }
+
             if (tutorialController == null || inventory == null)
             {
                 Debug.LogError(

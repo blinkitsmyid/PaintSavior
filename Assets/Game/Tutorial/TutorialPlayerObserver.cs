@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 namespace Game.Tutorial
 {
     /// <summary>
-    /// Подтверждает реальное перемещение игрока с WASD и поворот его камеры мышью для обучения.
+    /// Подтверждает ходьбу, поворот камеры и прыжок игрока для обучения.
     /// </summary>
     [DisallowMultipleComponent]
     [AddComponentMenu("Paint Savior/Tutorial/Tutorial Player Observer")]
@@ -27,6 +27,9 @@ namespace Game.Tutorial
         private float _turnedAngle;
         private bool _movementReported;
         private bool _lookingReported;
+        private bool _jumpReported;
+        private bool _jumpRequested;
+        private CharacterController _characterController;
 
         /// <summary>
         /// Находит контроллер обучения и экземпляр игрока, если их не назначили в Inspector.
@@ -119,6 +122,25 @@ namespace Game.Tutorial
                 }
             }
 
+            if (tutorialController.CurrentTask == _observedTask &&
+                !_jumpReported &&
+                TaskHasCondition(TutorialConditionType.PlayerJumped))
+            {
+                if (Keyboard.current != null &&
+                    Keyboard.current.spaceKey.wasPressedThisFrame)
+                {
+                    _jumpRequested = true;
+                }
+
+                if (_jumpRequested && _characterController != null &&
+                    !_characterController.isGrounded)
+                {
+                    _jumpReported = true;
+                    tutorialController.ReportProgress(
+                        TutorialConditionType.PlayerJumped);
+                }
+            }
+
             _previousPosition = position;
             _previousLookRotation = lookRotation;
         }
@@ -137,6 +159,11 @@ namespace Game.Tutorial
             {
                 playerCamera = player.GetComponentInChildren<Camera>();
             }
+
+            if (_characterController == null && player != null)
+            {
+                _characterController = player.GetComponent<CharacterController>();
+            }
         }
 
         /// <summary>
@@ -151,6 +178,8 @@ namespace Game.Tutorial
             _turnedAngle = 0f;
             _movementReported = false;
             _lookingReported = false;
+            _jumpReported = false;
+            _jumpRequested = false;
 
             if (player != null)
             {

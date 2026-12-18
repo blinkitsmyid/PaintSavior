@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,13 +11,14 @@ namespace Game.UI
     /// Показывает письма, эскизы и ответы на заказы через инвентарь игрока.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class MailPanelUI : MonoBehaviour
+    public sealed partial class MailPanelUI : MonoBehaviour
     {
         [SerializeField] private ItemInventory inventory;
         [SerializeField] private Behaviour[] gameplayControls;
         [SerializeField] private TMP_FontAsset font;
 
         [Header("Appearance")]
+        [SerializeField] private GameUITheme theme;
         [Tooltip("Фон всей панели почты. Для рамок можно использовать Sprite с настроенными границами.")]
         [SerializeField] private Sprite panelBackground;
         [Tooltip("Фон кнопок писем, получения эскиза и закрытия панели.")]
@@ -28,6 +31,8 @@ namespace Game.UI
         [SerializeField] private Vector2 panelPosition = Vector2.zero;
         [SerializeField] private Vector2 listSize = new Vector2(300, 490);
         [SerializeField] private Vector2 listPosition = new Vector2(-310, 0);
+        [SerializeField] private Vector2 listPanelSize = new Vector2(320, 590);
+        [SerializeField, Min(0.25f)] private float uiScale = 1f;
         [SerializeField] private Vector2 letterButtonSize = new Vector2(270, 65);
         [SerializeField, Min(0f)] private float listSpacing = 8f;
 
@@ -44,6 +49,7 @@ namespace Game.UI
         [SerializeField, Min(1f)] private float messageFontSize = 24f;
         [SerializeField] private Vector2 sketchPreviewSize = new Vector2(140, 140);
         [SerializeField, Min(0f)] private float sketchTextGap = 12f;
+        [SerializeField, Min(0f)] private float sketchTopOffset = 120f;
 
         [Header("Buttons Layout")]
         [SerializeField] private Vector2 claimPosition = new Vector2(65, -225);
@@ -61,6 +67,10 @@ namespace Game.UI
         private TMP_Text _sender;
         private TMP_Text _message;
         private TMP_Text _messageBelow;
+        private TMP_Text _messageAbove;
+        private RectTransform _sketchFrame;
+        private readonly HashSet<Mailbox.Entry> _readLetters = new HashSet<Mailbox.Entry>();
+        private readonly Dictionary<Mailbox.Entry, GameObject> _unreadMarkers = new Dictionary<Mailbox.Entry, GameObject>();
         private RectTransform _messageContent;
         private ScrollRect _messageScroll;
         private Image _portrait;
@@ -85,10 +95,35 @@ namespace Game.UI
         private static MailPanelUI _openPanel;
 
         /// <summary>
+        /// Сообщает об успешном открытии почтового ящика для заданий обучения.
+        /// </summary>
+        public event Action<Mailbox> MailboxOpened;
+
+        /// <summary>
         /// Подготавливает панель и находит инвентарь на игроке.
         /// </summary>
         private void Awake()
         {
+            GameUIEditorLayout editorLayout = FindFirstObjectByType<GameUIEditorLayout>();
+            if (editorLayout != null)
+            {
+                if (editorLayout.Letter != null)
+                {
+                    panelSize = editorLayout.Letter.sizeDelta;
+                    panelPosition = editorLayout.Letter.anchoredPosition;
+                }
+                if (editorLayout.MailList != null)
+                {
+                    listPanelSize = editorLayout.MailList.sizeDelta;
+                    listPosition = editorLayout.MailList.anchoredPosition - panelPosition;
+                }
+            }
+            if (theme != null)
+            {
+                font = theme.BodyFont;
+                panelBackground = theme.letter;
+                buttonBackground = theme.button;
+            }
             if (inventory == null) inventory = GetComponent<ItemInventory>();
             BuildPanel();
             _panel.SetActive(false);
@@ -119,6 +154,7 @@ namespace Game.UI
             Cursor.visible = true;
             _panel.SetActive(true);
             RefreshList();
+            MailboxOpened?.Invoke(mailbox);
         }
 
         /// <summary>
@@ -168,6 +204,7 @@ namespace Game.UI
         {
             if (_mailbox == null) return;
             foreach (Transform child in _list) Destroy(child.gameObject);
+            _unreadMarkers.Clear();
             Mailbox.Entry previous = _selected;
             _selected = null;
             _sender.text = "";
@@ -178,7 +215,7 @@ namespace Game.UI
             {
                 MailLetter letter = entry.Letter;
                 if (letter == null) continue;
-                Button button = MakeButton(_list, letter.SenderName + "\n" + Preview(letter.Message), letterButtonSize);
+                Button button = CreateLetterButton(entry);
                 button.onClick.AddListener(() => Select(entry));
             }
             if (_mailbox.HasMail)
@@ -208,6 +245,8 @@ namespace Game.UI
             MailLetter letter = entry != null ? entry.Letter : null;
             if (letter == null) return;
             _selected = entry;
+            _readLetters.Add(entry);
+            if (_unreadMarkers.TryGetValue(entry, out GameObject marker)) marker.SetActive(false);
             SetView(View.Letter);
             _claim.GetComponent<RectTransform>().anchoredPosition = claimPosition;
             _sender.text = letter.SenderName;
@@ -269,7 +308,7 @@ namespace Game.UI
             SetView(View.Compose);
             _sender.text = "Ответ для " + _selected.Letter.SenderName;
             _portrait.enabled = false;
-            _claim.GetComponent<RectTransform>().anchoredPosition = new Vector2(30, -225);
+            _claim.GetComponent<RectTransform>().anchoredPosition = claimPosition;
             _claim.interactable = true;
             _replyInput.text = _selected.Letter.ReplyMessage ?? "";
             SetButtonText(_claim, "Назад");
@@ -297,6 +336,13 @@ namespace Game.UI
             _view = view;
             _messageViewport.SetActive(view != View.Compose);
             _replyInput.gameObject.SetActive(view == View.Compose);
+            if (view == View.Compose)
+            {
+                RectTransform inputRect = (RectTransform)_replyInput.transform;
+                inputRect.sizeDelta = new Vector2(messageSize.x, Mathf.Max(50f, messageSize.y - 50f));
+                inputRect.anchoredPosition = messagePosition + new Vector2(0f, 25f);
+                _replyInput.textComponent.rectTransform.sizeDelta = inputRect.sizeDelta;
+            }
             _claim.gameObject.SetActive(_selected != null && view != View.Sent);
             _reply.gameObject.SetActive(_selected != null);
             bool showProduct = _selected != null && view != View.Letter;
@@ -311,6 +357,7 @@ namespace Game.UI
                 _productIcon.sprite = product != null ? product.Icon : null;
             }
             _sketchIcon.gameObject.SetActive(view == View.Letter && _sketchIcon.sprite != null);
+            _sketchFrame.gameObject.SetActive(view == View.Letter && _sketchIcon.sprite != null);
         }
 
         /// <summary>
@@ -323,23 +370,32 @@ namespace Game.UI
             bool hasSketch = sketch != null && sketchPreviewSize.x > 0f && sketchPreviewSize.y > 0f;
             float sketchWidth = hasSketch ? Mathf.Min(sketchPreviewSize.x, width * 0.45f) : 0f;
             float gap = Mathf.Max(0f, sketchTextGap);
-            float belowTop = hasSketch ? sketchPreviewSize.y + gap : 0f;
+            float topHeight = hasSketch ? Mathf.Min(sketchTopOffset, messageSize.y * 0.6f) : 0f;
+            float belowTop = hasSketch ? topHeight + sketchPreviewSize.y + gap : 0f;
 
             _sketchIcon.sprite = sketch;
             _sketchIcon.gameObject.SetActive(hasSketch && _view == View.Letter);
-            RectTransform sketchRect = _sketchIcon.rectTransform;
+            _sketchFrame.gameObject.SetActive(hasSketch && _view == View.Letter);
+            RectTransform sketchRect = _sketchFrame;
             sketchRect.sizeDelta = new Vector2(sketchWidth, sketchPreviewSize.y);
+            sketchRect.anchoredPosition = new Vector2(width - sketchWidth, -topHeight);
             _message.gameObject.SetActive(hasSketch);
+            _messageAbove.gameObject.SetActive(hasSketch && topHeight > 0f);
 
             if (hasSketch)
             {
                 float sideWidth = Mathf.Max(1f, width - sketchWidth - gap);
                 RectTransform sideRect = _message.rectTransform;
                 sideRect.sizeDelta = new Vector2(sideWidth, sketchPreviewSize.y);
-                sideRect.anchoredPosition = new Vector2(sketchWidth + gap, 0f);
-                int split = FindSideTextEnd(text, sideWidth, sketchPreviewSize.y);
-                _message.text = text.Substring(0, split).TrimEnd(' ', '\t');
-                _messageBelow.text = text.Substring(split).TrimStart(' ', '\t');
+                sideRect.anchoredPosition = new Vector2(0f, -topHeight);
+                int topSplit = topHeight > 0f ? FindSideTextEnd(text, width, topHeight) : 0;
+                _messageAbove.rectTransform.sizeDelta = new Vector2(width, topHeight);
+                _messageAbove.rectTransform.anchoredPosition = Vector2.zero;
+                _messageAbove.text = text.Substring(0, topSplit).TrimEnd(' ', '\t');
+                string remaining = text.Substring(topSplit).TrimStart(' ', '\t');
+                int split = FindSideTextEnd(remaining, sideWidth, sketchPreviewSize.y);
+                _message.text = remaining.Substring(0, split).TrimEnd(' ', '\t');
+                _messageBelow.text = remaining.Substring(split).TrimStart(' ', '\t');
             }
             else
             {
@@ -417,183 +473,5 @@ namespace Game.UI
             button.GetComponentInChildren<TMP_Text>(true).text = text;
         }
 
-        /// <summary>
-        /// Создаёт экран почты с прокруткой, областью письма и кнопками.
-        /// </summary>
-        private void BuildPanel()
-        {
-            _panel = new GameObject("Mail Canvas", typeof(RectTransform), typeof(Canvas),
-                typeof(CanvasScaler), typeof(GraphicRaycaster));
-            _panel.transform.SetParent(transform, false);
-            Canvas canvas = _panel.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 100;
-            _panel.GetComponent<CanvasScaler>().uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            _panel.GetComponent<CanvasScaler>().referenceResolution = new Vector2(1920, 1080);
-            RectTransform root = Box(_panel.transform, "Letter panel", panelSize,
-                panelPosition, new Color(0.94f, 0.84f, 0.72f));
-            ApplyBackground(root.GetComponent<Image>(), panelBackground);
-            RectTransform viewport = Box(root, "Scroll", listSize,
-                listPosition, new Color(0.78f, 0.65f, 0.52f));
-            viewport.gameObject.AddComponent<RectMask2D>();
-            ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
-            scroll.viewport = viewport;
-            RectTransform content = Box(viewport, "Letters", new Vector2(290, 0),
-                Vector2.zero, Color.clear);
-            content.anchorMin = new Vector2(0, 1);
-            content.anchorMax = new Vector2(1, 1);
-            content.pivot = new Vector2(0.5f, 1);
-            content.anchoredPosition = Vector2.zero;
-            VerticalLayoutGroup layout = content.gameObject.AddComponent<VerticalLayoutGroup>();
-            layout.spacing = listSpacing;
-            layout.childControlHeight = false;
-            layout.childControlWidth = true;
-            layout.childForceExpandHeight = false;
-            ContentSizeFitter fitter = content.gameObject.AddComponent<ContentSizeFitter>();
-            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            scroll.content = content;
-            scroll.horizontal = false;
-            _list = content;
-            RectTransform portraitFrame = Box(root, "Portrait background", portraitFrameSize,
-                portraitPosition, new Color(0.78f, 0.65f, 0.52f));
-            ApplyBackground(portraitFrame.GetComponent<Image>(), portraitBackground);
-            _portrait = Box(portraitFrame, "Portrait", portraitSize, portraitOffset, Color.white)
-                .GetComponent<Image>();
-            _portrait.preserveAspect = true;
-            _sender = Label(root, senderSize, senderPosition, senderFontSize);
-            RectTransform messageViewport = Box(root, "Message scroll", messageSize,
-                messagePosition, Color.clear);
-            _messageViewport = messageViewport.gameObject;
-            messageViewport.gameObject.AddComponent<RectMask2D>();
-            _messageScroll = messageViewport.gameObject.AddComponent<ScrollRect>();
-            _messageScroll.viewport = messageViewport;
-            _messageScroll.horizontal = false;
-            _messageContent = Box(messageViewport, "Message content", new Vector2(messageSize.x - 10, messageSize.y),
-                Vector2.zero, Color.clear);
-            _messageContent.anchorMin = new Vector2(0f, 1f);
-            _messageContent.anchorMax = new Vector2(1f, 1f);
-            _messageContent.pivot = new Vector2(0.5f, 1f);
-            _messageContent.sizeDelta = new Vector2(-10f, messageSize.y);
-            _messageContent.anchoredPosition = Vector2.zero;
-            _messageScroll.content = _messageContent;
-            _sketchIcon = Box(_messageContent, "Sketch", sketchPreviewSize, Vector2.zero,
-                Color.white).GetComponent<Image>();
-            _sketchIcon.rectTransform.anchorMin = _sketchIcon.rectTransform.anchorMax = new Vector2(0f, 1f);
-            _sketchIcon.rectTransform.pivot = new Vector2(0f, 1f);
-            _sketchIcon.preserveAspect = true;
-            _sketchIcon.raycastTarget = false;
-            _message = Label(_messageContent, Vector2.zero, Vector2.zero, messageFontSize);
-            _messageBelow = Label(_messageContent, Vector2.zero, Vector2.zero, messageFontSize);
-            foreach (TMP_Text messagePart in new[] { _message, _messageBelow })
-            {
-                messagePart.rectTransform.anchorMin = messagePart.rectTransform.anchorMax = new Vector2(0f, 1f);
-                messagePart.rectTransform.pivot = new Vector2(0f, 1f);
-                messagePart.alignment = TextAlignmentOptions.TopLeft;
-                messagePart.textWrappingMode = TextWrappingModes.Normal;
-            }
-            RectTransform inputRect = Box(root, "Reply input", messageSize,
-                messagePosition, new Color(0.94f, 0.88f, 0.79f));
-            inputRect.gameObject.AddComponent<RectMask2D>();
-            _replyInput = inputRect.gameObject.AddComponent<TMP_InputField>();
-            _replyInput.textViewport = inputRect;
-            TMP_Text inputText = Label(inputRect, messageSize, Vector2.zero, messageFontSize);
-            inputText.alignment = TextAlignmentOptions.TopLeft;
-            inputText.textWrappingMode = TextWrappingModes.Normal;
-            _replyInput.textComponent = inputText;
-            _replyInput.lineType = TMP_InputField.LineType.MultiLineNewline;
-            _replyInput.onValueChanged.AddListener(OnReplyTextChanged);
-            _attachment = Label(root, attachmentSize, attachmentPosition, messageFontSize);
-            _attachment.alignment = TextAlignmentOptions.Center;
-            _productIcon = Box(_attachment.rectTransform, "Order product", new Vector2(38, 38),
-                new Vector2(-225, 0), Color.white).GetComponent<Image>();
-            _productIcon.preserveAspect = true;
-            _productIcon.raycastTarget = false;
-            _claim = MakeButton(root, "Забрать эскиз", claimSize);
-            RectTransform claimRect = _claim.GetComponent<RectTransform>();
-            claimRect.anchorMin = claimRect.anchorMax = new Vector2(0.5f, 0.5f);
-            claimRect.anchoredPosition = claimPosition;
-            _claim.onClick.AddListener(Claim);
-            _reply = MakeButton(root, "Ответить", replySize);
-            RectTransform replyRect = _reply.GetComponent<RectTransform>();
-            replyRect.anchorMin = replyRect.anchorMax = new Vector2(0.5f, 0.5f);
-            replyRect.anchoredPosition = replyPosition;
-            _reply.onClick.AddListener(Reply);
-            Button close = MakeButton(root, "Закрыть", closeSize);
-            RectTransform closeRect = close.GetComponent<RectTransform>();
-            closeRect.anchorMin = closeRect.anchorMax = new Vector2(0.5f, 0.5f);
-            closeRect.anchoredPosition = closePosition;
-            close.onClick.AddListener(Close);
-            SetView(View.Letter);
-        }
-
-        /// <summary>
-        /// Обновляет доступность отправки при редактировании текста ответа.
-        /// </summary>
-        private void OnReplyTextChanged(string value)
-        {
-            UpdateSendAvailability();
-        }
-
-        /// <summary>
-        /// Создаёт прямоугольную область интерфейса с заданным фоном.
-        /// </summary>
-        private static RectTransform Box(Transform parent, string name, Vector2 size,
-            Vector2 position, Color color)
-        {
-            GameObject obj = new GameObject(name, typeof(RectTransform), typeof(Image));
-            obj.transform.SetParent(parent, false);
-            RectTransform rect = (RectTransform)obj.transform;
-            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = size;
-            rect.anchoredPosition = position;
-            obj.GetComponent<Image>().color = color;
-            return rect;
-        }
-
-        /// <summary>
-        /// Создаёт текстовую область TextMeshPro.
-        /// </summary>
-        private TMP_Text Label(Transform parent, Vector2 size, Vector2 position, float fontSize)
-        {
-            GameObject obj = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
-            obj.transform.SetParent(parent, false);
-            RectTransform rect = (RectTransform)obj.transform;
-            rect.sizeDelta = size;
-            rect.anchoredPosition = position;
-            TMP_Text label = obj.GetComponent<TMP_Text>();
-            if (font != null) label.font = font;
-            label.fontSize = fontSize;
-            label.color = new Color(0.22f, 0.14f, 0.09f);
-            label.raycastTarget = false;
-            return label;
-        }
-
-        /// <summary>
-        /// Создаёт кнопку письма или действия с текстовой подписью.
-        /// </summary>
-        private Button MakeButton(Transform parent, string text, Vector2 size)
-        {
-            RectTransform rect = Box(parent, "Button", size,
-                Vector2.zero, new Color(0.73f, 0.55f, 0.39f));
-            ApplyBackground(rect.GetComponent<Image>(), buttonBackground);
-            Button button = rect.gameObject.AddComponent<Button>();
-            TMP_Text label = Label(rect, size, Vector2.zero, buttonFontSize);
-            label.alignment = TextAlignmentOptions.Center;
-            label.text = text;
-            return button;
-        }
-
-        /// <summary>
-        /// Назначает спрайт фону и сохраняет границы рамки при изменении размера.
-        /// </summary>
-        private static void ApplyBackground(Image image, Sprite sprite)
-        {
-            if (sprite == null) return;
-            image.sprite = sprite;
-            image.color = Color.white;
-            image.type = sprite.border.sqrMagnitude > 0f
-                ? Image.Type.Sliced
-                : Image.Type.Simple;
-        }
     }
 }

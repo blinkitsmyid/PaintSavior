@@ -7,7 +7,7 @@ using Game.UI;
 namespace Game.Player
 {
     /// <summary>
-    /// Обрабатывает действие Interact и передаёт найденному кусту инвентарь игрока.
+    /// Обрабатывает взаимодействие с кустами, почтовым ящиком и станцией вязания.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class PlayerBerryInteractor : MonoBehaviour
@@ -27,13 +27,15 @@ namespace Game.Player
         private MailPanelUI _mailPanel;
 
         /// <summary>
-        /// Создаёт экземпляр действий ввода и автоматически находит ссылки на камеру и инвентарь.
+        /// Создаёт действия ввода и находит камеру, инвентари и панели взаимодействия.
         /// </summary>
         private void Awake()
         {
             _inputActions =
                 new PlayerInputActions();
-            _mailPanel = mailPanel != null ? mailPanel : GetComponent<MailPanelUI>();
+            _mailPanel = mailPanel != null
+                ? mailPanel
+                : GetComponentInChildren<MailPanelUI>(true);
             if (craftUI == null) craftUI = FindFirstObjectByType<CraftUI>();
             if (itemInventory == null) itemInventory = GetComponent<ItemInventory>();
 
@@ -88,12 +90,12 @@ namespace Game.Player
         }
 
         /// <summary>
-        /// Выполняет взаимодействие с кустом, находящимся в центре экрана на доступной дистанции.
+        /// Открывает почту или вязание либо собирает ягоды с объекта под прицелом, если другие панели закрыты.
         /// </summary>
         private void OnInteract(
             InputAction.CallbackContext context)
         {
-            if (playerCamera == null)
+            if (playerCamera == null || MailPanelUI.BlocksPause || CraftUI.BlocksPause)
             {
                 return;
             }
@@ -129,7 +131,7 @@ namespace Game.Player
             SpinningStation station = hit.collider.GetComponentInParent<SpinningStation>();
             if (station != null)
             {
-                if (craftUI != null) craftUI.Open(itemInventory);
+                if (craftUI != null) craftUI.Open(itemInventory, station);
                 return;
             }
 

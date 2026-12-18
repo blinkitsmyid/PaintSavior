@@ -31,5 +31,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.CraftUI
   woolItem: {fileID: 11400000, guid: 5a13c7e9b2464d0f8a1c3e6b9d527401, type: 2}
   socksItem: {fileID: 11400000, guid: f5e36668e7af463cb61cc9c5a894ec7f, type: 2}
-  sketchItem: {fileID: 0}
+  sketchItem: {fileID: 11400000, guid: 71bc38ee78ad4e8b83a299840e11f0b3, type: 2}
   woolCost: 1
+  theme: {fileID: 11400000, guid: b41c0e318f924eb6887f650d1d2ef41a, type: 2}
+  panelSize: {x: 900, y: 560}
+  panelPosition: {x: 0, y: 0}
+  uiScale: 1
+  confirmationSize: {x: 310, y: 310}
+  font: {fileID: 11400000, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}

@@ -10,6 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 5322596631651722068}
   - component: {fileID: 7694108731750367198}
+  - component: {fileID: 9100000000000000301}
+  - component: {fileID: 9100000000000000302}
+  - component: {fileID: 9100000000000000303}
+  - component: {fileID: 9100000000000000304}
+  - component: {fileID: 9100000000000000305}
   m_Layer: 0
   m_Name: TutorialRoot
   m_TagString: Untagged
@@ -47,6 +52,101 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Tutorial.TutorialController
   definition: {fileID: 11400000, guid: eb48ab3d3593ad844adf7ae9b69ecc15, type: 2}
+--- !u!114 &9100000000000000301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5346089359883895858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0a37dc28e8491da151f412c4e8ed21, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Tutorial.TutorialSheepTracker
+  targetId: sheep
+--- !u!114 &9100000000000000302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5346089359883895858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 720a9eaedc4e461eb8e7d9c13188253f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TutorialHintPanelUI
+  theme: {fileID: 11400000, guid: b41c0e318f924eb6887f650d1d2ef41a, type: 2}
+  tutorialController: {fileID: 7694108731750367198}
+  panelBackground: {fileID: 0}
+  font: {fileID: 11400000, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
+  panelColor: {r: 1, g: 0.91, b: 0.78, a: 1}
+  titleColor: {r: 0.38, g: 0.23, b: 0.15, a: 1}
+  messageColor: {r: 0.38, g: 0.23, b: 0.15, a: 1}
+  panelSize: {x: 440, y: 300}
+  largePanelSize: {x: 440, y: 470}
+  headerHeight: 80
+  panelOffset: {x: -24, y: 24}
+  titleFontSize: 27
+  messageFontSize: 21
+--- !u!114 &9100000000000000303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5346089359883895858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 241d9c7b11cb4fcc80de3f31074a6b65, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Tutorial.TutorialMailboxObserver
+  tutorialController: {fileID: 7694108731750367198}
+  mailbox: {fileID: 0}
+  mailPanel: {fileID: 0}
+  letter: {fileID: 11400000, guid: 4a73ce3bd65727f41bfe39d36811ed1c, type: 2}
+--- !u!114 &9100000000000000304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5346089359883895858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 613ad858eae44935a517307b2f22a58b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Tutorial.TutorialCraftingObserver
+  craftUI: {fileID: 0}
+  product: {fileID: 11400000, guid: f5e36668e7af463cb61cc9c5a894ec7f, type: 2}
+--- !u!114 &9100000000000000305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5346089359883895858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c44222ce0ea84d6aaa4371384f80371d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TutorialCompletionUI
+  theme: {fileID: 11400000, guid: b41c0e318f924eb6887f650d1d2ef41a, type: 2}
+  message: "Спасибо, что ознакомились с демоверсией нашей игры!"
+  continueText: "Играть в свободном режиме"
+  quitText: "Выйти из игры"
+  font: {fileID: 11400000, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
+  panelBackground: {fileID: 0}
+  buttonBackground: {fileID: 0}
+  panelSize: {x: 660, y: 370}
+  panelColor: {r: 0.98, g: 0.89, b: 0.77, a: 1}
+  textColor: {r: 0.3, g: 0.18, b: 0.1, a: 1}
+  messageFontSize: 30
+  buttonFontSize: 23
+  mailPanel: {fileID: 0}
+  craftUI: {fileID: 0}
+  gameplayControls: []
 --- !u!1 &9152566812375334833
 GameObject:
   m_ObjectHideFlags: 0
@@ -94,7 +194,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Tutorial.TutorialInventoryObserver
   tutorialController: {fileID: 7694108731750367198}
   inventory: {fileID: 0}
-  woolItem: {fileID: 0}
+  woolItem: {fileID: 11400000, guid: 5a13c7e9b2464d0f8a1c3e6b9d527401, type: 2}
   inventoryItemsToWatch: []
 --- !u!114 &7256413982746135201
 MonoBehaviour:

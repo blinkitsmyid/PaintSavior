@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 8108485810094047572}
   - component: {fileID: 7405327345573649900}
   - component: {fileID: 6000523324264374290}
+  - component: {fileID: 8706354142211263941}
+  - component: {fileID: 8706354142211263942}
   m_Layer: 6
   m_Name: BushPrefab
   m_TagString: Untagged
@@ -160,6 +162,40 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.016235348, y: 0.0097412, z: 0.0143799}
   m_Center: {x: 0.000516322, y: 0.004586301, z: 0.0014291434}
+--- !u!135 &8706354142211263941
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105783312105119016}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.018
+  m_Center: {x: 0.000516322, y: 0.004586301, z: 0.0014291434}
+--- !u!114 &8706354142211263942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105783312105119016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d88fcd4a38ad4f87b3fe6e96698a1e8b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Tutorial.TutorialBushZone
+  tutorialController: {fileID: 0}
 --- !u!64 &296915086090870055
 MeshCollider:
   m_ObjectHideFlags: 0

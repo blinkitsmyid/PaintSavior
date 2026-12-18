@@ -44,40 +44,44 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10444cc809d1498b9492e447b2c8a9f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.MailPanelUI
+  theme: {fileID: 11400000, guid: b41c0e318f924eb6887f650d1d2ef41a, type: 2}
+  listPanelSize: {x: 320, y: 590}
+  uiScale: 1
+  sketchTopOffset: 120
   inventory: {fileID: 5570571207557383603}
   gameplayControls:
   - {fileID: 6205643020252646356}
-  font: {fileID: 0}
+  font: {fileID: 11400000, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
   panelBackground: {fileID: 0}
   buttonBackground: {fileID: 0}
   portraitBackground: {fileID: 0}
-  panelSize: {x: 960, y: 600}
-  panelPosition: {x: 0, y: 0}
-  listSize: {x: 300, y: 490}
-  listPosition: {x: -310, y: 0}
-  letterButtonSize: {x: 270, y: 65}
+  panelSize: {x: 650, y: 530}
+  panelPosition: {x: 190, y: 0}
+  listSize: {x: 282, y: 450}
+  listPosition: {x: -510, y: 0}
+  letterButtonSize: {x: 282, y: 78}
   listSpacing: 8
-  portraitPosition: {x: 0, y: 215}
-  portraitFrameSize: {x: 90, y: 90}
-  portraitSize: {x: 70, y: 70}
+  portraitPosition: {x: 229, y: 180}
+  portraitFrameSize: {x: 142, y: 142}
+  portraitSize: {x: 142, y: 142}
   portraitOffset: {x: 0, y: 0}
-  senderPosition: {x: 235, y: 215}
-  senderSize: {x: 350, y: 60}
-  messagePosition: {x: 175, y: 20}
-  messageSize: {x: 500, y: 300}
-  senderFontSize: 30
-  messageFontSize: 24
-  claimPosition: {x: 170, y: -225}
-  claimSize: {x: 270, y: 65}
-  sketchPosition: {x: -115, y: 0}
-  sketchSize: {x: 40, y: 40}
-  closePosition: {x: 380, y: 260}
-  closeSize: {x: 150, y: 40}
+  senderPosition: {x: -30, y: 227}
+  senderSize: {x: 340, y: 50}
+  messagePosition: {x: 0, y: -42}
+  messageSize: {x: 555, y: 290}
+  senderFontSize: 28
+  messageFontSize: 22
+  sketchPreviewSize: {x: 190, y: 150}
+  sketchTextGap: 12
+  claimPosition: {x: -140, y: -220}
+  claimSize: {x: 230, y: 46}
+  closePosition: {x: -275, y: 226}
+  closeSize: {x: 24, y: 24}
   buttonFontSize: 20
-  replyPosition: {x: 350, y: -225}
-  replySize: {x: 180, y: 65}
-  attachmentPosition: {x: 175, y: -160}
-  attachmentSize: {x: 500, y: 45}
+  replyPosition: {x: 135, y: -220}
+  replySize: {x: 200, y: 46}
+  attachmentPosition: {x: 0, y: -178}
+  attachmentSize: {x: 500, y: 32}
 --- !u!1 &220547797587980095
 GameObject:
   m_ObjectHideFlags: 0
@@ -463,6 +467,7 @@ Transform:
   - {fileID: 5845128478663424735}
   - {fileID: 8508985470841284188}
   - {fileID: 7294151566133871591}
+  - {fileID: 2310501016833668293}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &8021365907792724297
@@ -5298,6 +5303,68 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1001 &2310501016833668908
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8401945047697166171}
+    m_Modifications:
+    - target: {fileID: 1000, guid: a6abf4d8723d4b8fa3b91bd360b59d2d, type: 3}
+      propertyPath: m_Name
+      value: TaskTabUI
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: a6abf4d8723d4b8fa3b91bd360b59d2d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.40845
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: a6abf4d8723d4b8fa3b91bd360b59d2d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 16.743921
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: a6abf4d8723d4b8fa3b91bd360b59d2d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -14.81199
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: a6abf4d8723d4b8fa3b91bd360b59d2d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: a6abf4d8723d4b8fa3b91bd360b59d2d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: a6abf4d8723d4b8fa3b91bd360b59d2d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: a6abf4d8723d4b8fa3b91bd360b59d2d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: a6abf4d8723d4b8fa3b91bd360b59d2d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: a6abf4d8723d4b8fa3b91bd360b59d2d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: a6abf4d8723d4b8fa3b91bd360b59d2d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a6abf4d8723d4b8fa3b91bd360b59d2d, type: 3}
+--- !u!4 &2310501016833668293 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1001, guid: a6abf4d8723d4b8fa3b91bd360b59d2d, type: 3}
+  m_PrefabInstance: {fileID: 2310501016833668908}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7294151566133870606
 PrefabInstance:
   m_ObjectHideFlags: 0

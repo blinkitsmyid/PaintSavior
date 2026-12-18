@@ -44,6 +44,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a483f2fa1c8bf8542938c4d7e181878d, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TaskTabUI
+  theme: {fileID: 11400000, guid: b41c0e318f924eb6887f650d1d2ef41a, type: 2}
+  showChapterTitle: 0
+  headerHeight: 76
+  rowHeight: 60
+  minimumVisibleRows: 5
   tutorialController: {fileID: 0}
   taskContainer: {fileID: 0}
   rowTemplate: {fileID: 0}
@@ -53,7 +58,7 @@ MonoBehaviour:
   headerBackground: {fileID: 0}
   panelColor: {r: 1, g: 0.91, b: 0.78, a: 1}
   headerColor: {r: 0.55, g: 0.32, b: 0.18, a: 1}
-  panelSize: {x: 380, y: 340}
+  panelSize: {x: 360, y: 450}
   panelOffset: {x: 20, y: -20}
   chapterText: {fileID: 0}
   font: {fileID: 11400000, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
@@ -64,4 +69,4 @@ MonoBehaviour:
   taskBackground: {fileID: 0}
   taskBackgroundColor: {r: 0, g: 0, b: 0, a: 0}
   completedAlpha: 0.45
-  pendingAlpha: 0.7
+  pendingAlpha: 1

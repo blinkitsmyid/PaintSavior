@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffdc3969886dd664a9fde979a22c8554, type: 3}
+  m_Name: GameUITheme
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.GameUITheme
+  titleSource: {fileID: 12800000, guid: 3d249ba768fac5247b4f2c967b4d79ab, type: 3}
+  bodySource: {fileID: 12800000, guid: d95773443586f514f92704a46deec8f2, type: 3}
+  textColor: {r: 0.545098, g: 0.109804, b: 0.078431, a: 1}
+  tasks: {fileID: 21300000, guid: f7658b23788a6d84a877355235054a2e, type: 3}
+  hintLarge: {fileID: 21300000, guid: 53536a0559755a64abe13bfacc6c1f22, type: 3}
+  hintSmall: {fileID: 21300000, guid: 29658159c03fd8143b4d18c80d6ff61c, type: 3}
+  crafting: {fileID: 21300000, guid: f69a05306c34ddf41855d358b5e2c0cc, type: 3}
+  confirmation: {fileID: 21300000, guid: f21520143062a7b429e6bebe39a017df, type: 3}
+  mailList: {fileID: 21300000, guid: be1144a69d08cfd40838be6c6c7695e0, type: 3}
+  letter: {fileID: 21300000, guid: 6fd92ee3fa207514a8dbd6f7c5d214bb, type: 3}
+  button: {fileID: 21300000, guid: a0bad8d05b02adf4785cf5ace7269717, type: 3}
+  checkboxEmpty: {fileID: 21300000, guid: 988284eea69dd9a47bf3a1ccff932913, type: 3}
+  checkboxDone: {fileID: 21300000, guid: 18a6a8d4454f6484990831ff73f18c66, type: 3}
+  separator: {fileID: 21300000, guid: 1aaef61abcb00254a9a06db0289354bc, type: 3}
+  close: {fileID: 21300000, guid: 8ee9af557fd11f541aea4bc492f5cc05, type: 3}
+  mailItem: {fileID: 21300000, guid: b6fa085d6ed798843a8c3fee0bd7e1c7, type: 3}
+  craftSlot: {fileID: 21300000, guid: 422e8996ba062984c947ebc85b104db4, type: 3}
+  sketchFrame: {fileID: 21300000, guid: d1c61796ad6be44429e222d62ef3664c, type: 3}
+  sketch: {fileID: 21300000, guid: a5429c800b296284abd040d235ac39fa, type: 3}
+  woolColors:
+  - {fileID: 21300000, guid: 4c26b6c457d8ae148b4c622591b3bdf7, type: 3}
+  - {fileID: 21300000, guid: 46a283c2d8b780b40add14997c8d4f90, type: 3}
+  - {fileID: 21300000, guid: 9265d1b7707e324449c22a92c965c1cf, type: 3}
+  - {fileID: 21300000, guid: 4c55ea11c72d4a14b95a344196b06876, type: 3}
+  - {fileID: 21300000, guid: e5c17473115e9f34299c7cb72a2ba0fb, type: 3}
+  - {fileID: 21300000, guid: c872d3f041d396640b8923f51e91de72, type: 3}
+  - {fileID: 21300000, guid: c3f1f7c75748a734ebd3b18a82335468, type: 3}
