@@ -51,6 +51,8 @@ namespace Game.UI
         public Sprite[] woolColors;
         [Tooltip("Тот же порядок, что у Wool Palette Colors.")]
         public Sprite[] sockSketches;
+        [Tooltip("Готовые носки в том же порядке, что у Wool Palette Colors.")]
+        public Sprite[] sockProducts;
 
         [System.NonSerialized] private TMP_FontAsset _title;
         [System.NonSerialized] private TMP_FontAsset _body;

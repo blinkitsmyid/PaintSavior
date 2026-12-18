@@ -45,43 +45,46 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.MailPanelUI
   theme: {fileID: 11400000, guid: b41c0e318f924eb6887f650d1d2ef41a, type: 2}
-  listPanelSize: {x: 320, y: 590}
+  socksProduct: {fileID: 11400000, guid: f5e36668e7af463cb61cc9c5a894ec7f, type: 2}
+  listPanelSize: {x: 400, y: 590}
   uiScale: 1
-  sketchTopOffset: 120
+  sketchTopOffset: 0
   inventory: {fileID: 5570571207557383603}
   gameplayControls:
   - {fileID: 6205643020252646356}
   font: {fileID: 11400000, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
   panelBackground: {fileID: 0}
   buttonBackground: {fileID: 0}
-  portraitBackground: {fileID: 0}
-  panelSize: {x: 650, y: 530}
-  panelPosition: {x: 190, y: 0}
-  listSize: {x: 282, y: 450}
-  listPosition: {x: -510, y: 0}
-  letterButtonSize: {x: 282, y: 78}
+  portraitBackground: {fileID: 21300000, guid: bb29ae4cd84630c4d842eb78fddec75b, type: 3}
+  panelSize: {x: 1000, y: 730}
+  panelPosition: {x: 0, y: 0}
+  listSize: {x: 350, y: 490}
+  listPosition: {x: -750, y: 230}
+  letterButtonSize: {x: 340, y: 78}
   listSpacing: 8
-  portraitPosition: {x: 229, y: 180}
-  portraitFrameSize: {x: 142, y: 142}
-  portraitSize: {x: 142, y: 142}
+  portraitPosition: {x: 420, y: 305}
+  portraitFrameSize: {x: 150, y: 150}
+  portraitSize: {x: 122, y: 122}
   portraitOffset: {x: 0, y: 0}
-  senderPosition: {x: -30, y: 227}
-  senderSize: {x: 340, y: 50}
-  messagePosition: {x: 0, y: -42}
-  messageSize: {x: 555, y: 290}
-  senderFontSize: 28
+  senderPosition: {x: 0, y: 305}
+  senderSize: {x: 420, y: 60}
+  messagePosition: {x: 0, y: -15}
+  messageSize: {x: 880, y: 470}
+  senderFontSize: 30
   messageFontSize: 22
-  sketchPreviewSize: {x: 190, y: 150}
+  sketchPreviewSize: {x: 225, y: 180}
   sketchTextGap: 12
-  claimPosition: {x: -140, y: -220}
-  claimSize: {x: 230, y: 46}
-  closePosition: {x: -275, y: 226}
-  closeSize: {x: 24, y: 24}
+  claimPosition: {x: -165, y: -313}
+  claimSize: {x: 230, y: 50}
+  closePosition: {x: -435, y: 305}
+  closeSize: {x: 32, y: 32}
   buttonFontSize: 20
-  replyPosition: {x: 135, y: -220}
-  replySize: {x: 200, y: 46}
-  attachmentPosition: {x: 0, y: -178}
-  attachmentSize: {x: 500, y: 32}
+  replyPosition: {x: 165, y: -313}
+  replySize: {x: 200, y: 50}
+  attachmentPosition: {x: 0, y: -255}
+  attachmentSize: {x: 650, y: 44}
+  productIconPosition: {x: -275, y: 0}
+  productIconSize: {x: 56, y: 56}
 --- !u!1 &220547797587980095
 GameObject:
   m_ObjectHideFlags: 0

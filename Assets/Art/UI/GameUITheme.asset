@@ -65,3 +65,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 884526d257df06443a9f3c7a5d35ff40, type: 3}
   - {fileID: 21300000, guid: 7f20b1e30fe48734c93c7a5c552b8941, type: 3}
   - {fileID: 21300000, guid: 0c8ebeae2365c4a4f9aee43afc791b7d, type: 3}
+  sockProducts:
+  - {fileID: 21300000, guid: a4e298466db5b974db60b3a3b90287f5, type: 3}
+  - {fileID: 21300000, guid: f90e72321aeb6c34aa38c88a32dfc609, type: 3}
+  - {fileID: 21300000, guid: 67e3d163a1eb46f47909ab3c6fc1cf09, type: 3}
+  - {fileID: 21300000, guid: d27fdb19aa972d8448bf5a1ec1567046, type: 3}
+  - {fileID: 21300000, guid: 41725d2814273914ca24951346c8c1db, type: 3}
+  - {fileID: 21300000, guid: 5c1208973c437e14eb8a2406abbf98ab, type: 3}
+  - {fileID: 21300000, guid: e8364e199fe36b54e904373b31d571d6, type: 3}

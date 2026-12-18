@@ -83,6 +83,7 @@ namespace Game.UI
             _list = content;
             RectTransform portraitFrame = Box(root, "Portrait background", portraitFrameSize,
                 portraitPosition, Color.clear);
+            _portraitFrame = portraitFrame.gameObject;
             ApplyBackground(portraitFrame.GetComponent<Image>(), portraitBackground);
             _portrait = Box(portraitFrame, "Portrait", portraitSize, portraitOffset, Color.white)
                 .GetComponent<Image>();
@@ -143,8 +144,8 @@ namespace Game.UI
             _replyInput.onValueChanged.AddListener(OnReplyTextChanged);
             _attachment = Label(root, attachmentSize, attachmentPosition, messageFontSize);
             _attachment.alignment = TextAlignmentOptions.Center;
-            _productIcon = Box(_attachment.rectTransform, "Order product", new Vector2(38, 38),
-                new Vector2(-225, 0), Color.white).GetComponent<Image>();
+            _productIcon = Box(_attachment.rectTransform, "Order product", productIconSize,
+                productIconPosition, Color.white).GetComponent<Image>();
             _productIcon.preserveAspect = true;
             _productIcon.raycastTarget = false;
             _claim = MakeButton(root, "Забрать эскиз", claimSize);

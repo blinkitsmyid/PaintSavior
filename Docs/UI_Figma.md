@@ -20,8 +20,8 @@
 | Подтверждение расхода шерсти | Там же, раздел Confirmation | `Confirmation Size`, `Confirmation Position`; общий `UI Scale` применяется и к подтверждению |
 | Почта и письмо | `UI Layout Preview/Mail list`, `Letter`; внутренний вид — `Player/MailUI` | Два фона — через их `RectTransform`; прокручиваемая область и строки — `List Size`, `Letter Button Size`, `List Spacing` |
 | Текст и эскиз письма | Там же, Letter Layout | `Message Position`, `Message Size`, `Message Font Size`, `Sketch Preview Size`, `Sketch Text Gap`, `Sketch Top Offset` |
-| Портрет и заголовок письма | Там же | `Portrait Position`, `Portrait Size`, `Sender Position`, `Sender Size`, `Sender Font Size` |
-| Кнопки письма | Там же, Buttons Layout | `Claim Position/Size`, `Reply Position/Size`, `Close Position/Size` |
+| Портрет и заголовок письма | Там же | `Portrait Background`, `Portrait Position`, `Portrait Frame Size`, `Portrait Size`, `Sender Position`, `Sender Size`, `Sender Font Size` |
+| Кнопки и изображение заказа | Там же, Buttons Layout | `Claim Position/Size`, `Reply Position/Size`, `Close Position/Size`, `Product Icon Position/Size` |
 | Портрет отправителя и содержание письма | `Assets/Prefabs/MailLetter.asset` | `Sender Portrait`, `Sender Name`, `Message`, `Reply Message` |
 | Эскиз из письма | `Assets/Game/Items/SocksSketchItem.asset` | `Icon`. Для окна вязания изображение также назначено в `GameUITheme → Sketch`. |
 | Финальное окно | `TutorialRoot`, компонент `TutorialCompletionUI` | Текст, размеры панели и шрифтов. Использует общую тему. |
@@ -32,7 +32,9 @@
 
 - Спрайты клавиш из `Assets/Art/UI/buttons` назначены в `GameUITheme.asset` → `Tutorial Control Icons`. Для подсказки открой `TutorialDefinition.asset` → нужное задание → `Hints` → `Controls Text`. Записывай по одному действию в строке, например `Q — взять рогатку` или `E — собрать ягоды`. Ключ до длинного тире выбирает значок; если значка нет, строка показывается обычным текстом. Поддерживаются `WASD`, `Space`, `Мышь`, `Shift`, `E`, `Q`, `I`, `ЛКМ`, `Колёсико`, `ПКМ`.
 - Цветные иконки уведомлений задаются в `GameUITheme.asset` → `Wool Colors`. Компонент `Player → PickupNotificationPanelUI` ссылается на тему и предмет шерсти. Для шерсти он показывает готовый спрайт соответствующего цвета; остальные предметы сохраняют свои иконки.
-- `Wool Palette Colors`, `Wool Colors` и `Sock Sketches` имеют одинаковый порядок: красный, жёлтый, синий, зелёный, голубой, розовый, фиолетовый. Эскизы из `Assets/Art/UI/socks/sketch_*.png` назначены в `Sock Sketches`. При выборе цвета в вязании меняется изображение эскиза. `Sketch` остаётся запасным изображением, если цветной спрайт не назначен. До получения предмета эскиза из письма область эскиза в вязании пустая, а кнопка вязания недоступна.
+- `Wool Palette Colors`, `Wool Colors`, `Sock Sketches` и `Sock Products` имеют одинаковый порядок: красный, жёлтый, синий, зелёный, голубой, розовый, фиолетовый. Эскизы из `Assets/Art/UI/socks/sketch_*.png` назначены в `Sock Sketches`. Готовые носки из `Assets/Art/UI/socks/socks_*.png` назначены в `Sock Products`: в ответе на письмо показывается цвет носков, которые будут отправлены. При выборе цвета в вязании меняется изображение эскиза. `Sketch` остаётся запасным изображением, если цветной спрайт не назначен. До получения предмета эскиза из письма область эскиза в вязании пустая, а кнопка вязания недоступна.
+
+После получения эскиза кнопка «Забрать эскиз» исчезает, а «Ответить» располагается по центру нижней части письма. Фон портрета назначен в `Player/MailUI → Portrait Background`; его размер и положение задаются полями `Portrait Frame Size` и `Portrait Position`.
 
 ## Как подобрать размер и положение
 

@@ -19,6 +19,8 @@ namespace Game.UI
 
         [Header("Appearance")]
         [SerializeField] private GameUITheme theme;
+        [Tooltip("Готовые носки, для которых в ответе показывается спрайт выбранного цвета.")]
+        [SerializeField] private ItemDefinition socksProduct;
         [Tooltip("Фон всей панели почты. Для рамок можно использовать Sprite с настроенными границами.")]
         [SerializeField] private Sprite panelBackground;
         [Tooltip("Фон кнопок писем, получения эскиза и закрытия панели.")]
@@ -61,6 +63,8 @@ namespace Game.UI
         [SerializeField] private Vector2 replySize = new Vector2(180, 65);
         [SerializeField] private Vector2 attachmentPosition = new Vector2(175, -160);
         [SerializeField] private Vector2 attachmentSize = new Vector2(500, 45);
+        [SerializeField] private Vector2 productIconPosition = new Vector2(-270, 0);
+        [SerializeField] private Vector2 productIconSize = new Vector2(56, 56);
 
         private GameObject _panel;
         private Transform _list;
@@ -69,8 +73,11 @@ namespace Game.UI
         private TMP_Text _messageBelow;
         private TMP_Text _messageAbove;
         private RectTransform _sketchFrame;
+        private GameObject _portraitFrame;
         private readonly HashSet<Mailbox.Entry> _readLetters = new HashSet<Mailbox.Entry>();
         private readonly Dictionary<Mailbox.Entry, GameObject> _unreadMarkers = new Dictionary<Mailbox.Entry, GameObject>();
+        private readonly Dictionary<Mailbox.Entry, Color32> _sentProductColors =
+            new Dictionary<Mailbox.Entry, Color32>();
         private RectTransform _messageContent;
         private ScrollRect _messageScroll;
         private Image _portrait;
@@ -198,7 +205,7 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Создаёт карточки писем в прокручиваемом списке.
+        /// Пересоздаёт карточки писем и обновляет выбранное письмо после изменения почты.
         /// </summary>
         private void RefreshList()
         {
@@ -210,6 +217,7 @@ namespace Game.UI
             _sender.text = "";
             SetMessage("", null);
             _portrait.enabled = false;
+            _portraitFrame.SetActive(false);
             _claim.interactable = false;
             foreach (Mailbox.Entry entry in _mailbox.Letters)
             {
@@ -238,7 +246,7 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Показывает полное письмо и изображение доступного эскиза.
+        /// Показывает письмо, портрет и эскиз; скрывает кнопку уже полученного эскиза.
         /// </summary>
         private void Select(Mailbox.Entry entry)
         {
@@ -254,7 +262,7 @@ namespace Game.UI
             _portrait.sprite = letter.SenderPortrait;
             _portrait.enabled = letter.SenderPortrait != null;
             _claim.interactable = letter.SketchItem != null && !entry.SketchClaimed;
-            SetButtonText(_claim, entry.SketchClaimed ? "Эскиз получен" : "Забрать эскиз");
+            SetButtonText(_claim, "Забрать эскиз");
             _reply.interactable = true;
             SetButtonText(_reply, entry.ReplySent ? "Ответ" : "Ответить");
             UpdateReplyVisibility();
@@ -279,7 +287,7 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Переключает просмотр письма, подготовку ответа и просмотр отправленного ответа.
+        /// Переключает письмо и ответ; при отправке запоминает цвет переданных носков.
         /// </summary>
         private void Reply()
         {
@@ -288,8 +296,14 @@ namespace Game.UI
             {
                 Mailbox.Entry entry = _selected;
                 string message = _replyInput.text;
+                bool hasProductColor = Mailbox.CanFulfill(
+                    entry.Letter, inventory, out Color32 productColor);
                 if (_mailbox.TrySendReply(entry, inventory, message))
                 {
+                    if (hasProductColor)
+                    {
+                        _sentProductColors[entry] = productColor;
+                    }
                     Select(entry);
                     ShowSent();
                 }
@@ -329,7 +343,7 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Меняет видимые элементы почты и показывает данные предмета заказа.
+        /// Меняет видимые элементы письма, портрета и ответа, включая изображение заказа.
         /// </summary>
         private void SetView(View view)
         {
@@ -343,21 +357,59 @@ namespace Game.UI
                 inputRect.anchoredPosition = messagePosition + new Vector2(0f, 25f);
                 _replyInput.textComponent.rectTransform.sizeDelta = inputRect.sizeDelta;
             }
-            _claim.gameObject.SetActive(_selected != null && view != View.Sent);
+            bool showClaim = _selected != null &&
+                (view == View.Compose || view == View.Letter &&
+                    _selected.Letter != null && _selected.Letter.SketchItem != null &&
+                    !_selected.SketchClaimed);
+            _claim.gameObject.SetActive(showClaim);
             _reply.gameObject.SetActive(_selected != null);
+            _reply.GetComponent<RectTransform>().anchoredPosition =
+                view == View.Letter && !showClaim
+                    ? new Vector2(0f, replyPosition.y)
+                    : replyPosition;
+            _portraitFrame.SetActive(view == View.Letter && _selected != null &&
+                _selected.Letter != null && _selected.Letter.SenderPortrait != null);
             bool showProduct = _selected != null && view != View.Letter;
             ItemDefinition product = showProduct ? _selected.Letter.CompletedProduct : null;
+            Sprite productSprite = GetProductSprite(product, view);
             _attachment.gameObject.SetActive(showProduct);
-            _productIcon.gameObject.SetActive(showProduct && product != null && product.Icon != null);
+            _productIcon.gameObject.SetActive(showProduct && productSprite != null);
             if (showProduct)
             {
                 _attachment.text = product != null
                     ? $"Заказ: {product.DisplayName} ×{_selected.Letter.RequiredAmount}"
                     : "Предмет заказа не назначен";
-                _productIcon.sprite = product != null ? product.Icon : null;
+                _productIcon.sprite = productSprite;
             }
             _sketchIcon.gameObject.SetActive(view == View.Letter && _sketchIcon.sprite != null);
             _sketchFrame.gameObject.SetActive(view == View.Letter && _sketchIcon.sprite != null);
+        }
+
+        /// <summary>
+        /// Подбирает спрайт готовых носков по цвету заказа и сохраняет обычную иконку для других товаров.
+        /// </summary>
+        private Sprite GetProductSprite(ItemDefinition product, View view)
+        {
+            if (product == null || product != socksProduct || theme == null ||
+                theme.sockProducts == null || _selected == null)
+            {
+                return product != null ? product.Icon : null;
+            }
+
+            Color32 color;
+            bool hasColor = view == View.Compose
+                ? Mailbox.CanFulfill(_selected.Letter, inventory, out color)
+                : _sentProductColors.TryGetValue(_selected, out color);
+            if (!hasColor)
+            {
+                return product.Icon;
+            }
+
+            int colorIndex = theme.FindWoolColorIndex(color);
+            return colorIndex >= 0 && colorIndex < theme.sockProducts.Length &&
+                theme.sockProducts[colorIndex] != null
+                    ? theme.sockProducts[colorIndex]
+                    : product.Icon;
         }
 
         /// <summary>
@@ -457,12 +509,18 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Обновляет доступность ответа при изменении количества предметов игрока.
+        /// Обновляет доступность ответа и изображение носков при изменении инвентаря.
         /// </summary>
         private void OnInventoryChanged(ItemDefinition item, Color32 color, int amount, int maxStack)
         {
             UpdateReplyVisibility();
             UpdateSendAvailability();
+            if (_view == View.Compose && _selected != null)
+            {
+                Sprite productSprite = GetProductSprite(_selected.Letter.CompletedProduct, _view);
+                _productIcon.sprite = productSprite;
+                _productIcon.gameObject.SetActive(productSprite != null);
+            }
         }
 
         /// <summary>
