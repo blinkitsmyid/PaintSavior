@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Game.Tutorial;
@@ -30,6 +31,8 @@ namespace Game.UI
         [SerializeField, Min(30f)] private float headerHeight = 80f;
         [SerializeField, Min(0f)] private float contentPadding = 26f;
         [SerializeField, Min(20f)] private float controlRowHeight = 46f;
+        [SerializeField] private Vector2 controlIconSize = new Vector2(86f, 42f);
+        [SerializeField, Min(0f)] private float controlTextGap = 12f;
         [SerializeField, Min(1f)] private float titleFontSize = 27f;
         [SerializeField, Min(1f)] private float messageFontSize = 21f;
 
@@ -40,9 +43,13 @@ namespace Game.UI
         private Image _illustration;
         private TMP_Text _title;
         private TMP_Text _message;
-        private TMP_Text _controls;
+        private RectTransform _controlsRoot;
+        private readonly List<RectTransform> _controlRows = new List<RectTransform>();
+        private readonly List<Image> _controlIcons = new List<Image>();
+        private readonly List<TMP_Text> _controlLabels = new List<TMP_Text>();
         private Coroutine _displayRoutine;
         private TutorialHintDefinition _currentHint;
+        private TutorialTaskDefinition _shownTask;
 
         /// <summary>
         /// Находит контроллер и создаёт визуальные элементы панели один раз.
@@ -83,19 +90,10 @@ namespace Game.UI
             }
 
             tutorialController.HintRequested += OnHintRequested;
+            tutorialController.CurrentTaskChanged += OnCurrentTaskChanged;
             TutorialTaskDefinition task = tutorialController.CurrentTask;
-            if (task == null)
-            {
-                return;
-            }
-
-            foreach (TutorialHintDefinition hint in task.Hints)
-            {
-                if (hint != null && hint.Trigger == TutorialHintTrigger.TaskStarted)
-                {
-                    OnHintRequested(hint);
-                }
-            }
+            _shownTask = task;
+            QueueTaskHints(task, TutorialHintTrigger.TaskStarted);
         }
 
         /// <summary>
@@ -106,6 +104,7 @@ namespace Game.UI
             if (tutorialController != null)
             {
                 tutorialController.HintRequested -= OnHintRequested;
+                tutorialController.CurrentTaskChanged -= OnCurrentTaskChanged;
             }
 
             if (_displayRoutine != null)
@@ -115,10 +114,67 @@ namespace Game.UI
             }
 
             _pendingHints.Clear();
+            _shownTask = null;
+            _currentHint = null;
             if (_panel != null)
             {
                 _panel.SetActive(false);
             }
+        }
+
+        /// <summary>
+        /// Сбрасывает устаревшие сообщения и показывает подсказки нового задания без ожидания старой очереди.
+        /// </summary>
+        private void OnCurrentTaskChanged(
+            TutorialChapterDefinition chapter,
+            TutorialTaskDefinition task)
+        {
+            if (ReferenceEquals(_shownTask, task))
+            {
+                return;
+            }
+
+            TutorialTaskDefinition previousTask = _shownTask;
+            _shownTask = task;
+            if (_displayRoutine != null)
+            {
+                StopCoroutine(_displayRoutine);
+                _displayRoutine = null;
+            }
+
+            _pendingHints.Clear();
+            _currentHint = null;
+            _panel.SetActive(false);
+
+            if (!QueueTaskHints(task, TutorialHintTrigger.TaskStarted))
+            {
+                QueueTaskHints(previousTask, TutorialHintTrigger.TaskCompleted);
+            }
+        }
+
+        /// <summary>
+        /// Добавляет все сообщения одного события задания, сохраняя их порядок внутри текущего шага.
+        /// </summary>
+        private bool QueueTaskHints(TutorialTaskDefinition task, TutorialHintTrigger trigger)
+        {
+            if (task == null)
+            {
+                return false;
+            }
+
+            bool found = false;
+            foreach (TutorialHintDefinition hint in task.Hints)
+            {
+                if (hint == null || hint.Trigger != trigger)
+                {
+                    continue;
+                }
+
+                OnHintRequested(hint);
+                found = true;
+            }
+
+            return found;
         }
 
         /// <summary>
@@ -196,18 +252,16 @@ namespace Game.UI
             {
                 _title.font = theme.TitleFont;
                 _message.font = theme.BodyFont;
-                _controls.font = theme.BodyFont;
             }
             _title.rectTransform.offsetMin = new Vector2(contentPadding, -headerHeight);
             _title.rectTransform.offsetMax = new Vector2(-contentPadding, -4f);
             bool hasControls = !string.IsNullOrWhiteSpace(hint.ControlsText);
-            float controlHeight = hasControls ? hint.ControlsText.Split('\n').Length * controlRowHeight : 0f;
-            _controls.gameObject.SetActive(hasControls);
-            _controls.text = hint.ControlsText;
-            _controls.color = theme != null ? theme.textColor : messageColor;
-            _controls.fontSize = messageFontSize;
-            _controls.rectTransform.offsetMin = new Vector2(contentPadding, contentPadding);
-            _controls.rectTransform.offsetMax = new Vector2(-contentPadding, contentPadding + controlHeight);
+            string[] controlLines = hasControls ? hint.ControlsText.Split('\n') : Array.Empty<string>();
+            float controlHeight = controlLines.Length * controlRowHeight;
+            _controlsRoot.gameObject.SetActive(hasControls);
+            _controlsRoot.offsetMin = new Vector2(contentPadding, contentPadding);
+            _controlsRoot.offsetMax = new Vector2(-contentPadding, contentPadding + controlHeight);
+            UpdateControlRows(controlLines);
             SetMargins(_message.rectTransform, contentPadding,
                 contentPadding + controlHeight, -contentPadding, -headerHeight - 12f);
 
@@ -217,6 +271,94 @@ namespace Game.UI
                 hint.Illustration != null ? 140f : contentPadding,
                 contentPadding + controlHeight);
             _panel.SetActive(true);
+        }
+
+        /// <summary>
+        /// Показывает значки клавиш и подписи из строк управления, сохраняя текст при отсутствии спрайта.
+        /// </summary>
+        private void UpdateControlRows(string[] lines)
+        {
+            while (_controlRows.Count < lines.Length)
+            {
+                CreateControlRow();
+            }
+
+            for (int index = 0; index < _controlRows.Count; index++)
+            {
+                bool visible = index < lines.Length && !string.IsNullOrWhiteSpace(lines[index]);
+                _controlRows[index].gameObject.SetActive(visible);
+                if (!visible)
+                {
+                    continue;
+                }
+
+                string line = lines[index].Trim();
+                int separator = line.IndexOf('—');
+                string key = separator >= 0 ? line.Substring(0, separator).Trim() : line;
+                Sprite icon = theme != null ? theme.GetControlIcon(key) : null;
+                Image image = _controlIcons[index];
+                image.sprite = icon;
+                image.gameObject.SetActive(icon != null);
+                image.rectTransform.sizeDelta = new Vector2(
+                    Mathf.Max(1f, controlIconSize.x),
+                    Mathf.Clamp(controlIconSize.y, 1f, controlRowHeight));
+
+                TMP_Text label = _controlLabels[index];
+                label.text = icon != null && separator >= 0
+                    ? line.Substring(separator + 1).Trim()
+                    : line;
+                label.color = theme != null ? theme.textColor : messageColor;
+                label.fontSize = messageFontSize;
+                if (theme != null)
+                {
+                    label.font = theme.BodyFont;
+                }
+                else if (font != null)
+                {
+                    label.font = font;
+                }
+
+                label.rectTransform.offsetMin = new Vector2(
+                    icon != null ? Mathf.Max(1f, controlIconSize.x) + controlTextGap : 0f,
+                    0f);
+                _controlRows[index].sizeDelta = new Vector2(0f, controlRowHeight);
+                _controlRows[index].anchoredPosition =
+                    new Vector2(0f, (lines.Length - index - 1) * controlRowHeight);
+            }
+        }
+
+        /// <summary>
+        /// Создаёт строку управления с изображением клавиши и отдельной подписью.
+        /// </summary>
+        private void CreateControlRow()
+        {
+            GameObject rowObject = new GameObject("Control row", typeof(RectTransform));
+            RectTransform row = rowObject.GetComponent<RectTransform>();
+            row.SetParent(_controlsRoot, false);
+            row.anchorMin = Vector2.zero;
+            row.anchorMax = new Vector2(1f, 0f);
+            row.pivot = new Vector2(0.5f, 0f);
+
+            GameObject iconObject = new GameObject(
+                "Key icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            Image icon = iconObject.GetComponent<Image>();
+            icon.transform.SetParent(row, false);
+            icon.raycastTarget = false;
+            icon.preserveAspect = true;
+            RectTransform iconRect = icon.rectTransform;
+            iconRect.anchorMin = iconRect.anchorMax = new Vector2(0f, 0.5f);
+            iconRect.pivot = new Vector2(0f, 0.5f);
+            iconRect.sizeDelta = controlIconSize;
+
+            TMP_Text label = CreateText("Action", row);
+            label.alignment = TextAlignmentOptions.MidlineLeft;
+            label.rectTransform.anchorMin = Vector2.zero;
+            label.rectTransform.anchorMax = Vector2.one;
+            label.rectTransform.offsetMax = Vector2.zero;
+
+            _controlRows.Add(row);
+            _controlIcons.Add(icon);
+            _controlLabels.Add(label);
         }
 
         /// <summary>
@@ -269,10 +411,11 @@ namespace Game.UI
             SetMargins(_message.rectTransform, 22f, 16f, -22f, -60f);
             _message.alignment = TextAlignmentOptions.Center;
             _message.textWrappingMode = TextWrappingModes.Normal;
-            _controls = CreateText("Controls", _panel.transform);
-            _controls.rectTransform.anchorMin = Vector2.zero;
-            _controls.rectTransform.anchorMax = new Vector2(1f, 0f);
-            _controls.alignment = TextAlignmentOptions.Center;
+            GameObject controlsObject = new GameObject("Controls", typeof(RectTransform));
+            controlsObject.transform.SetParent(_panel.transform, false);
+            _controlsRoot = controlsObject.GetComponent<RectTransform>();
+            _controlsRoot.anchorMin = Vector2.zero;
+            _controlsRoot.anchorMax = new Vector2(1f, 0f);
 
             GameObject illustrationObject = new GameObject(
                 "Illustration", typeof(RectTransform), typeof(CanvasRenderer),

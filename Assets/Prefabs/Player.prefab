@@ -5113,6 +5113,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.PickupNotificationPanelUI
   inventory: {fileID: 0}
   fontAsset: {fileID: 11400000, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
+  theme: {fileID: 11400000, guid: b41c0e318f924eb6887f650d1d2ef41a, type: 2}
+  woolItem: {fileID: 11400000, guid: 5a13c7e9b2464d0f8a1c3e6b9d527401, type: 2}
   slotCount: 4
   horizontalAnchor: 0.05
   verticalAnchor: 0.2

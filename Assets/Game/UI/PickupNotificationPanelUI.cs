@@ -39,6 +39,12 @@ namespace Game.UI
         [Tooltip("Шрифт карточек. Если не задан, используется стандартный шрифт TextMeshPro.")]
         [SerializeField] private TMP_FontAsset fontAsset;
 
+        [Header("Colored wool icons")]
+        [Tooltip("Общее оформление с палитрой и отдельным спрайтом для каждого цвета шерсти.")]
+        [SerializeField] private GameUITheme theme;
+        [Tooltip("Только для этого предмета показываются цветные иконки шерсти.")]
+        [SerializeField] private ItemDefinition woolItem;
+
         [Header("Layout")]
         [Tooltip("Число уведомлений, одновременно отображаемых в списке; максимум 12.")]
         [SerializeField, Range(1, 12)] private int slotCount = 4;
@@ -415,14 +421,32 @@ namespace Game.UI
                     ? entry.Definition.name
                     : entry.Definition.DisplayName;
                 slot.AmountLabel.text = $"x{entry.Amount}";
-                slot.Icon.sprite = entry.Definition.Icon;
-                slot.Icon.color = GetIconColor(entry);
+                Sprite woolIcon = GetWoolIcon(entry);
+                slot.Icon.sprite = woolIcon != null ? woolIcon : entry.Definition.Icon;
+                slot.Icon.color = woolIcon != null ? Color.white : GetIconColor(entry);
                 slot.RectTransform.localScale = index == 0
                     ? Vector3.one * newestSlotScale
                     : Vector3.one;
                 slot.Background.color = backgroundColor;
                 UpdateSlotOpacity(index, entry.ElapsedTime);
             }
+        }
+
+        /// <summary>
+        /// Выбирает готовую иконку шерсти по ближайшему цвету палитры; прочие предметы не заменяет.
+        /// </summary>
+        private Sprite GetWoolIcon(PickupEntry entry)
+        {
+            if (theme == null || woolItem == null || entry.Definition != woolItem ||
+                theme.woolColors == null)
+            {
+                return null;
+            }
+
+            int colorIndex = theme.FindWoolColorIndex(entry.ColorVariant);
+            return colorIndex >= 0 && colorIndex < theme.woolColors.Length
+                ? theme.woolColors[colorIndex]
+                : null;
         }
 
         /// <summary>

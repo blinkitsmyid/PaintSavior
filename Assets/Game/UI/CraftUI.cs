@@ -18,7 +18,7 @@ namespace Game.UI
         [Header("Recipe")]
         [SerializeField] private ItemDefinition woolItem;
         [SerializeField] private ItemDefinition socksItem;
-        [Tooltip("Если назначен, эскиз должен находиться в инвентаре. Он остаётся у игрока.")]
+        [Tooltip("Эскиз должен находиться в инвентаре для просмотра рецепта и вязания. Он остаётся у игрока.")]
         [SerializeField] private ItemDefinition sketchItem;
         [SerializeField, Min(1)] private int woolCost = 1;
         [SerializeField] private Sprite sketchImage;
@@ -104,6 +104,10 @@ namespace Game.UI
                 panelBackground = theme.crafting;
                 buttonBackground = theme.button;
                 sketchImage = theme.sketch;
+                if (theme.woolPaletteColors != null && theme.woolPaletteColors.Length > 0)
+                {
+                    colors = theme.woolPaletteColors;
+                }
             }
             if (gameplayControls == null || gameplayControls.Length == 0)
             {
@@ -229,20 +233,26 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Выбирает цвет шерсти и окрашивает изображение эскиза.
+        /// Выбирает цвет шерсти и показывает соответствующий цветной эскиз носков.
         /// </summary>
         private void SelectColor(int index)
         {
             if (colors == null || index < 0 || index >= colors.Length) return;
             _selected = index;
-            _preview.color = theme != null ? Color.white : colors[index];
+            bool hasColorSketch = theme != null && theme.sockSketches != null &&
+                index < theme.sockSketches.Length && theme.sockSketches[index] != null;
+            Sprite fallbackSketch = sketchImage != null
+                ? sketchImage
+                : sketchItem != null ? sketchItem.Icon : null;
+            _preview.sprite = hasColorSketch ? theme.sockSketches[index] : fallbackSketch;
+            _preview.color = hasColorSketch || theme != null ? Color.white : colors[index];
             for (int i = 0; i < _borders.Length; i++)
                 _borders[i].color = i == index ? new Color(0.48f, 0.25f, 0.12f) : Color.clear;
             RefreshAvailability();
         }
 
         /// <summary>
-        /// Проверяет рецепт и показывает, сколько шерсти есть для выбранного цвета.
+        /// Проверяет рецепт, скрывает эскиз до получения письма и показывает остаток выбранной шерсти.
         /// </summary>
         private void RefreshAvailability()
         {
@@ -251,7 +261,8 @@ namespace Game.UI
             int amount = woolItem != null ? _inventory.GetAmount(woolItem, color) : 0;
             bool configured = woolItem != null && woolItem.UsesColorVariant &&
                 socksItem != null && socksItem.UsesColorVariant && socksItem != woolItem;
-            bool hasSketch = sketchItem == null || _inventory.HasItem(sketchItem);
+            bool hasSketch = sketchItem != null && _inventory.HasItem(sketchItem);
+            _preview.gameObject.SetActive(hasSketch);
             bool room = socksItem != null && _inventory.GetAmount(socksItem, color) < socksItem.MaxStack;
             _craft.interactable = configured && hasSketch;
             _status.text = !configured ? "Назначьте шерсть и цветные носки" :
@@ -379,6 +390,7 @@ namespace Game.UI
             _preview.sprite = sketchImage != null ? sketchImage : sketchItem != null ? sketchItem.Icon : null;
             _preview.preserveAspect = true;
             if (_preview.sprite == null) Label(preview, "Эскиз носков", new Vector2(200, 60), Vector2.zero, 22);
+            _preview.gameObject.SetActive(false);
             _status = Label(root, "", new Vector2(panelSize.x - 100f, 38), new Vector2(0, -184), 20);
             _craft = MakeButton(root, "Связать", new Vector2(205, 48), craftButtonPosition);
             _craft.onClick.AddListener(Craft);

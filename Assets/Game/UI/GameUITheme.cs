@@ -33,8 +33,24 @@ namespace Game.UI
         public Sprite craftSlot;
         public Sprite sketchFrame;
         public Sprite sketch;
+        [Header("Tutorial control icons")]
+        public Sprite controlWasd;
+        public Sprite controlSpace;
+        public Sprite controlMouse;
+        public Sprite controlShift;
+        public Sprite controlE;
+        public Sprite controlQ;
+        public Sprite controlI;
+        public Sprite controlLeftMouse;
+        public Sprite controlMiddleMouse;
+        public Sprite controlRightMouse;
+        [Header("Colored wool and socks")]
         [Tooltip("Порядок: красный, жёлтый, синий, зелёный, голубой, розовый, фиолетовый.")]
+        public Color[] woolPaletteColors;
+        [Tooltip("Тот же порядок, что у Wool Palette Colors.")]
         public Sprite[] woolColors;
+        [Tooltip("Тот же порядок, что у Wool Palette Colors.")]
+        public Sprite[] sockSketches;
 
         [System.NonSerialized] private TMP_FontAsset _title;
         [System.NonSerialized] private TMP_FontAsset _body;
@@ -93,6 +109,63 @@ namespace Game.UI
             }
 #endif
             Destroy(temporary);
+        }
+
+        /// <summary>
+        /// Возвращает изображение клавиши для строки управления в подсказке.
+        /// </summary>
+        public Sprite GetControlIcon(string key)
+        {
+            if (string.IsNullOrWhiteSpace(key))
+            {
+                return null;
+            }
+
+            switch (key.Trim().ToLowerInvariant())
+            {
+                case "wasd": return controlWasd;
+                case "space": return controlSpace;
+                case "мышь": return controlMouse;
+                case "shift": return controlShift;
+                case "e": return controlE;
+                case "q": return controlQ;
+                case "i": return controlI;
+                case "лкм": return controlLeftMouse;
+                case "колёсико": return controlMiddleMouse;
+                case "пкм": return controlRightMouse;
+                default: return null;
+            }
+        }
+
+        /// <summary>
+        /// Находит близкий цвет палитры для игрового варианта шерсти.
+        /// </summary>
+        public int FindWoolColorIndex(Color32 color)
+        {
+            if (woolPaletteColors == null || woolPaletteColors.Length == 0)
+            {
+                return -1;
+            }
+
+            int bestIndex = -1;
+            int bestDistance = int.MaxValue;
+            for (int index = 0; index < woolPaletteColors.Length; index++)
+            {
+                Color32 paletteColor = woolPaletteColors[index];
+                int red = color.r - paletteColor.r;
+                int green = color.g - paletteColor.g;
+                int blue = color.b - paletteColor.b;
+                int distance = red * red + green * green + blue * blue;
+                if (distance >= bestDistance)
+                {
+                    continue;
+                }
+
+                bestDistance = distance;
+                bestIndex = index;
+            }
+
+            return bestDistance <= 900 ? bestIndex : -1;
         }
 
         /// <summary>

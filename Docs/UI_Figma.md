@@ -14,7 +14,7 @@
 | Список дел | Hierarchy → `UI Layout Preview/Tasks — move and resize` | `RectTransform → Width, Height, Pos X, Pos Y`. Содержимое списка: компонент `TaskTabUI` → `Header Height`, `Row Height`, `Minimum Visible Rows`, размеры шрифтов |
 | Прозрачность задач | Там же | `Completed Alpha` для выполненного текста, `Pending Alpha` для будущего. Галочка остаётся яркой. Зачёркивание включается автоматически. |
 | Заголовок списка | Там же | `Show Chapter Title`: выключен — «Список дел», включён — название текущей главы. Задачи в обоих случаях берутся из текущей главы. |
-| Подсказки | `UI Layout Preview/Hint short` или `Hint long`; внутренний вид — `TutorialRoot → TutorialHintPanelUI` | Размер и позиция фонов через `RectTransform`; отступы содержимого через `Header Height`, `Content Padding`, `Control Row Height` |
+| Подсказки | `UI Layout Preview/Hint short` или `Hint long`; внутренний вид — `TutorialRoot → TutorialHintPanelUI` | Размер и позиция фонов через `RectTransform`; отступы содержимого через `Header Height`, `Content Padding`, `Control Row Height`; размер значка через `Control Icon Size`, расстояние до подписи через `Control Text Gap` |
 | Текст и время подсказки | Project → `Assets/Prefabs/TutorialDefinition.asset` → нужная глава → задание → Hints | `Title`, `Message`, `Visible Duration`; `Large Panel` выбирает высокий фон; `Controls Text` содержит строки управления |
 | Вязание | `UI Layout Preview/Crafting — move and resize`; внутренний вид — `Player/CraftUI` | Фон — `RectTransform`; эскиз, палитра и кнопки — `Section Size`, `Sketch Position`, `Palette Position`, `Sketch Size`, `Swatch Size`, `Palette Spacing`, `Craft Button Position` |
 | Подтверждение расхода шерсти | Там же, раздел Confirmation | `Confirmation Size`, `Confirmation Position`; общий `UI Scale` применяется и к подтверждению |
@@ -27,6 +27,12 @@
 | Финальное окно | `TutorialRoot`, компонент `TutorialCompletionUI` | Текст, размеры панели и шрифтов. Использует общую тему. |
 
 В Unity некоторые названия полей отображаются с пробелами: например, `uiScale` → `Ui Scale`.
+
+## Значки управления и цветные эскизы
+
+- Спрайты клавиш из `Assets/Art/UI/buttons` назначены в `GameUITheme.asset` → `Tutorial Control Icons`. Для подсказки открой `TutorialDefinition.asset` → нужное задание → `Hints` → `Controls Text`. Записывай по одному действию в строке, например `Q — взять рогатку` или `E — собрать ягоды`. Ключ до длинного тире выбирает значок; если значка нет, строка показывается обычным текстом. Поддерживаются `WASD`, `Space`, `Мышь`, `Shift`, `E`, `Q`, `I`, `ЛКМ`, `Колёсико`, `ПКМ`.
+- Цветные иконки уведомлений задаются в `GameUITheme.asset` → `Wool Colors`. Компонент `Player → PickupNotificationPanelUI` ссылается на тему и предмет шерсти. Для шерсти он показывает готовый спрайт соответствующего цвета; остальные предметы сохраняют свои иконки.
+- `Wool Palette Colors`, `Wool Colors` и `Sock Sketches` имеют одинаковый порядок: красный, жёлтый, синий, зелёный, голубой, розовый, фиолетовый. Эскизы из `Assets/Art/UI/socks/sketch_*.png` назначены в `Sock Sketches`. При выборе цвета в вязании меняется изображение эскиза. `Sketch` остаётся запасным изображением, если цветной спрайт не назначен. До получения предмета эскиза из письма область эскиза в вязании пустая, а кнопка вязания недоступна.
 
 ## Как подобрать размер и положение
 
