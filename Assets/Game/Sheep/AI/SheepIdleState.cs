@@ -40,10 +40,9 @@ namespace Game.Sheep.AI
                 return;
             }
 
-            // If the NavMesh or the wander area is not ready yet, stay calm
-            // and try again after the next idle interval instead of retrying
-            // every frame.
-            _remainingTime = _durationProvider();
+            // Keep trying once the idle animation has finished. As soon as
+            // wandering becomes available, the sheep can leave Idle without
+            // waiting through another animation-length interval.
         }
 
         public void Exit()
