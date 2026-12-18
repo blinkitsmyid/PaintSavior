@@ -3267,10 +3267,6 @@ PrefabInstance:
       propertyPath: promptAnchor
       value: 
       objectReference: {fileID: 723813949}
-    - target: {fileID: 5268736176141573489, guid: b8801d0f55ff1774f833fa6067ee0c3c, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 111.344284
-      objectReference: {fileID: 0}
     - target: {fileID: 5391316022298913704, guid: b8801d0f55ff1774f833fa6067ee0c3c, type: 3}
       propertyPath: m_LocalPosition.y
       value: 11.36
@@ -10731,7 +10727,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8886190171710767162, guid: 718f4ea2478241447946bbcaf7fef1ab, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 21.94
       value: -13.721989
       objectReference: {fileID: 0}
     - target: {fileID: 8886190171710767162, guid: 718f4ea2478241447946bbcaf7fef1ab, type: 3}
