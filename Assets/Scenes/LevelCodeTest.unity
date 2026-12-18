@@ -3267,6 +3267,10 @@ PrefabInstance:
       propertyPath: promptAnchor
       value: 
       objectReference: {fileID: 723813949}
+    - target: {fileID: 5268736176141573489, guid: b8801d0f55ff1774f833fa6067ee0c3c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 111.344284
+      objectReference: {fileID: 0}
     - target: {fileID: 5391316022298913704, guid: b8801d0f55ff1774f833fa6067ee0c3c, type: 3}
       propertyPath: m_LocalPosition.y
       value: 11.36
@@ -10728,6 +10732,7 @@ PrefabInstance:
     - target: {fileID: 8886190171710767162, guid: 718f4ea2478241447946bbcaf7fef1ab, type: 3}
       propertyPath: m_LocalPosition.z
       value: 21.94
+      value: -13.721989
       objectReference: {fileID: 0}
     - target: {fileID: 8886190171710767162, guid: 718f4ea2478241447946bbcaf7fef1ab, type: 3}
       propertyPath: m_LocalRotation.w
@@ -11105,3 +11110,26 @@ SceneRoots:
   - {fileID: 9100000000000000110}
   - {fileID: 1114398729}
   - {fileID: 723813946}
+  - {fileID: 2017068721}
+  - {fileID: 1948116838}
+  - {fileID: 1056853636}
+  - {fileID: 791850285}
+  - {fileID: 1443196429}
+  - {fileID: 1754552250}
+  - {fileID: 1092377654}
+  - {fileID: 1262070556}
+  - {fileID: 482511291}
+  - {fileID: 531181279}
+  - {fileID: 329462172}
+  - {fileID: 987772158}
+  - {fileID: 426446925}
+  - {fileID: 43168504}
+  - {fileID: 329478714}
+  - {fileID: 486117676}
+  - {fileID: 1121652211}
+  - {fileID: 1288802731}
+  - {fileID: 915014752}
+  - {fileID: 1845253436}
+  - {fileID: 1223889260}
+  - {fileID: 1572139688}
+  - {fileID: 1948643586}

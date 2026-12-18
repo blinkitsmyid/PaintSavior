@@ -321,18 +321,10 @@ MonoBehaviour:
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
-  - m_Index: 55
-    m_Metrics:
-      m_Width: 81.265625
-      m_Height: 62.640625
-      m_HorizontalBearingX: 2.96875
-      m_HorizontalBearingY: 62.09375
-      m_HorizontalAdvance: 87.390625
-    m_GlyphRect:
-      m_X: 414
-      m_Y: 10
-      m_Width: 83
-      m_Height: 64
+  m_CharacterTable:
+  - m_ElementType: 1
+    m_Unicode: 8230
+    m_GlyphIndex: 217
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
