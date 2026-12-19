@@ -12,7 +12,7 @@ namespace Game.Sheep.AI
         private readonly AnimalLocomotion _locomotion;
         private readonly SheepPaintController _paintController;
         private readonly Func<float> _blobDurationProvider;
-        private readonly Action _finishState;
+        private readonly Action<bool> _finishState;
 
         private SheepWaterPoint _waterPoint;
         private PaintBlobData _currentBlob;
@@ -26,7 +26,7 @@ namespace Game.Sheep.AI
             AnimalLocomotion locomotion,
             SheepPaintController paintController,
             Func<float> blobDurationProvider,
-            Action finishState)
+            Action<bool> finishState)
         {
             _locomotion = locomotion;
             _paintController = paintController;
@@ -65,9 +65,9 @@ namespace Game.Sheep.AI
             float deltaTime)
         {
             if (_paintController == null || _waterPoint == null ||
-                _locomotion == null)
+                _locomotion == null || !_waterPoint.ContainsPosition(_locomotion.Position))
             {
-                _finishState();
+                _finishState(false);
                 return;
             }
 
@@ -77,14 +77,9 @@ namespace Game.Sheep.AI
                 return;
             }
 
-            if (!_waterPoint.ContainsPosition(_locomotion.Position))
-            {
-                return;
-            }
-
             if (!_paintController.TryGetOldestBlob(out PaintBlobData blob))
             {
-                _finishState();
+                _finishState(true);
                 return;
             }
 
@@ -99,10 +94,16 @@ namespace Game.Sheep.AI
         }
 
         /// <summary>
-        /// Останавливает движение, сохраняя активное удаление пятна для продолжения позже.
+        /// Освобождает место в воде и сохраняет прогресс удаления текущего пятна при прерывании.
         /// </summary>
         public void Exit()
         {
+            if (_waterPoint != null)
+            {
+                _waterPoint.Release(_locomotion);
+                _waterPoint = null;
+            }
+
             _locomotion?.Stop();
         }
 

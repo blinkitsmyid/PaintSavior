@@ -10,6 +10,7 @@ namespace Game.UI
     /// </summary>
     public sealed partial class MailPanelUI
     {
+        private Button _close;
         /// <summary>
         /// Применяет размеры в Play Mode и восстанавливает письмо или незавершённый текст ответа.
         /// </summary>
@@ -35,7 +36,7 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Создаёт экран почты с прокруткой, областью письма и кнопками.
+        /// Создаёт затемнение экрана, письмо со списком и кнопки поверх игрового мира.
         /// </summary>
         private void BuildPanel()
         {
@@ -48,6 +49,12 @@ namespace Game.UI
             _panel.GetComponent<CanvasScaler>().uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             _panel.GetComponent<CanvasScaler>().referenceResolution = new Vector2(1920, 1080);
             _panel.GetComponent<CanvasScaler>().matchWidthOrHeight = 0.5f;
+            RectTransform backdrop = Box(_panel.transform, "Mail backdrop", Vector2.zero,
+                Vector2.zero, backdropColor);
+            backdrop.anchorMin = Vector2.zero;
+            backdrop.anchorMax = Vector2.one;
+            backdrop.offsetMin = Vector2.zero;
+            backdrop.offsetMax = Vector2.zero;
             RectTransform root = Box(_panel.transform, "Letter panel", panelSize,
                 panelPosition, new Color(0.94f, 0.84f, 0.72f));
             ApplyBackground(root.GetComponent<Image>(), panelBackground);
@@ -124,20 +131,25 @@ namespace Game.UI
             _message = Label(_messageContent, Vector2.zero, Vector2.zero, messageFontSize);
             _messageBelow = Label(_messageContent, Vector2.zero, Vector2.zero, messageFontSize);
             _messageAbove = Label(_messageContent, Vector2.zero, Vector2.zero, messageFontSize);
-            foreach (TMP_Text messagePart in new[] { _message, _messageBelow, _messageAbove })
+            _messageBesidePortrait = Label(_messageContent, Vector2.zero, Vector2.zero, messageFontSize);
+            foreach (TMP_Text messagePart in new[] { _message, _messageBelow, _messageAbove, _messageBesidePortrait })
             {
                 messagePart.rectTransform.anchorMin = messagePart.rectTransform.anchorMax = new Vector2(0f, 1f);
                 messagePart.rectTransform.pivot = new Vector2(0f, 1f);
-                messagePart.alignment = TextAlignmentOptions.TopLeft;
+                messagePart.alignment = messageAlignment;
+                messagePart.lineSpacing = messageLineSpacing;
+                messagePart.paragraphSpacing = messageParagraphSpacing;
                 messagePart.textWrappingMode = TextWrappingModes.Normal;
             }
             RectTransform inputRect = Box(root, "Reply input", messageSize,
-                messagePosition, new Color(0.94f, 0.88f, 0.79f));
+                messagePosition, Color.clear);
             inputRect.gameObject.AddComponent<RectMask2D>();
             _replyInput = inputRect.gameObject.AddComponent<TMP_InputField>();
             _replyInput.textViewport = inputRect;
             TMP_Text inputText = Label(inputRect, messageSize, Vector2.zero, messageFontSize);
             inputText.alignment = TextAlignmentOptions.TopLeft;
+            inputText.lineSpacing = messageLineSpacing;
+            inputText.paragraphSpacing = messageParagraphSpacing;
             inputText.textWrappingMode = TextWrappingModes.Normal;
             _replyInput.textComponent = inputText;
             _replyInput.lineType = TMP_InputField.LineType.MultiLineNewline;
@@ -159,6 +171,7 @@ namespace Game.UI
             replyRect.anchoredPosition = replyPosition;
             _reply.onClick.AddListener(Reply);
             Button close = MakeButton(root, "Закрыть", closeSize);
+            _close = close;
             RectTransform closeRect = close.GetComponent<RectTransform>();
             closeRect.anchorMin = closeRect.anchorMax = new Vector2(0.5f, 0.5f);
             closeRect.anchoredPosition = closePosition;

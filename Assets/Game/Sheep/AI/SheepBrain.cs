@@ -29,6 +29,8 @@ namespace Game.Sheep.AI
         [SerializeField] private Transform playerTarget;
 
         [Header("Idle")]
+        [Tooltip("Максимальное время до первого выбора занятия в секундах. Каждая овца получает свою задержку от нуля до этого значения.")]
+        [SerializeField, Min(0f)] private float initialIdleMaxDelay = 4f;
         [SerializeField, Min(0f)] private float minimumIdleDuration = 4.125f;
         [SerializeField, Min(0f)] private float maximumIdleDuration = 4.125f;
 
@@ -48,6 +50,7 @@ namespace Game.Sheep.AI
         [SerializeField, Min(0.1f)] private float friendlyDistance = 3f;
         [SerializeField, Min(0.1f)] private float petDistance = 2.5f;
         [SerializeField, Range(0f, 180f)] private float feedingFrontHalfAngle = 45f;
+        [SerializeField, Min(0f)] private float calmAfterFeedingDuration = 10f;
         [SerializeField, Min(0.1f)] private float scaredDuration = 5f;
         [SerializeField, Min(0.1f)] private float minimumFleeDistance = 3f;
         [SerializeField, Min(1f)] private float scaredRunSpeedMultiplier = 1.75f;
@@ -84,6 +87,7 @@ namespace Game.Sheep.AI
 
         private SheepStateMachine _stateMachine;
         private SheepIdleState _idleState;
+        private bool _isInitialIdle;
         private SheepWanderingState _wanderingState;
         private SheepNeedState _eatingState;
         private SheepNeedState _drinkingState;
@@ -105,6 +109,7 @@ namespace Game.Sheep.AI
         private AnimalBehaviorCoordinator _behaviorCoordinator;
         private Vector3 _lastThreatPosition;
         private bool _requiresFeedingAfterScare;
+        private float _calmAfterFeedingUntilTime;
         private float _readyToShearAudioTimer;
 
         public bool IsFriendly { get; private set; }
@@ -127,6 +132,14 @@ namespace Game.Sheep.AI
 
         public SheepStateId CurrentStateId =>
             _stateMachine?.CurrentStateId ?? SheepStateId.None;
+
+        public bool IsPerformingNeedAction => CurrentStateId switch
+        {
+            SheepStateId.Eating => _eatingState?.IsPerformingAction == true,
+            SheepStateId.Drinking => _drinkingState?.IsPerformingAction == true,
+            SheepStateId.Resting => _restingState?.IsPerformingAction == true,
+            _ => false
+        };
 
         /// <summary>
         /// Проверяет, достигнут ли порог покрытия, необходимый для стрижки.
@@ -252,7 +265,7 @@ namespace Game.Sheep.AI
             _stateMachine.StateChanged += OnStateChanged;
 
             _idleState = new SheepIdleState(
-                GetIdleAnimationDuration,
+                GetIdleDuration,
                 TryStartCalmBehaviour
             );
             _wanderingState = new SheepWanderingState(
@@ -363,6 +376,7 @@ namespace Game.Sheep.AI
                 woolGrowth.StageChanged += OnWoolStageChanged;
             }
 
+            _isInitialIdle = true;
             _stateMachine.Start(_idleState);
         }
 
@@ -623,10 +637,16 @@ namespace Game.Sheep.AI
         }
 
         /// <summary>
-        /// Завершает мытьё, отменяет намерение идти к воде и возвращает овцу к обычной жизни.
+        /// Возвращает овцу к обычным занятиям и засчитывает мытьё только после удаления всех пятен.
         /// </summary>
-        private void FinishWashing()
+        private void FinishWashing(bool completed)
         {
+            if (!completed)
+            {
+                ReturnToIdle();
+                return;
+            }
+
             _contaminationState.CancelWashIntent();
             ReturnToIdle();
             WashingCompleted?.Invoke();
@@ -644,11 +664,11 @@ namespace Game.Sheep.AI
         }
 
         /// <summary>
-        /// Выбирает между потребностью, блужданием и повторным ожиданием.
+        /// Проверяет необходимость мытья, затем по вероятности выбирает потребность или прогулку.
         /// </summary>
         private bool TryStartCalmBehaviour()
         {
-            if (TryStartWandering())
+            if (TryStartSeekingWater())
             {
                 return true;
             }
@@ -657,13 +677,12 @@ namespace Game.Sheep.AI
                 needsEnvironment != null &&
                 UnityEngine.Random.value <= GetNeedChoiceChance();
 
-            if (_contaminationState.WantsToWash &&
-                TryStartSeekingWater())
+            if (shouldTryNeed && TryStartAvailableNeed())
             {
                 return true;
             }
 
-            if (shouldTryNeed && TryStartAvailableNeed())
+            if (TryStartWandering())
             {
                 return true;
             }
@@ -727,10 +746,16 @@ namespace Game.Sheep.AI
         }
 
         /// <summary>
-        /// Возвращает длительность Idle-клипа активной модели овцы.
+        /// Разносит первые решения овец по времени, затем использует длительность Idle-клипа.
         /// </summary>
-        private float GetIdleAnimationDuration()
+        private float GetIdleDuration()
         {
+            if (_isInitialIdle)
+            {
+                _isInitialIdle = false;
+                return UnityEngine.Random.Range(0f, initialIdleMaxDelay);
+            }
+
             AnimalAnimationPresenter presenter =
                 GetComponent<AnimalAnimationPresenter>();
             Animator animator = presenter != null
@@ -1006,11 +1031,16 @@ namespace Game.Sheep.AI
         }
 
         /// <summary>
-        /// Переводит овцу в испуганное состояние после попадания краской.
+        /// Учитывает попадание краской и запускает испуг только после окончания спокойствия от кормления.
         /// </summary>
         private void OnPaintHitReceived(PaintHit hit, Color color)
         {
             _contaminationState.RegisterHit();
+            if (Time.time < _calmAfterFeedingUntilTime)
+            {
+                return;
+            }
+
             _requiresFeedingAfterScare = true;
             _lastThreatPosition = hit.SourcePosition;
             SetFriendly(false, "paint hit");
@@ -1066,7 +1096,8 @@ namespace Game.Sheep.AI
 
             if (request.BehaviorId == SheepSeekingWaterBehaviorSource.BehaviorId)
             {
-                return _stateMachine.TransitionTo(_seekingWaterState);
+                return _seekingWaterState.TryReserveDestination() &&
+                    _stateMachine.TransitionTo(_seekingWaterState);
             }
 
             if (request.BehaviorId == SheepNeedBehaviorSource.EatingBehaviorId)
@@ -1108,6 +1139,8 @@ namespace Game.Sheep.AI
 
                 _contaminationState.CancelWashIntent();
                 _requiresFeedingAfterScare = false;
+                _calmAfterFeedingUntilTime = Time.time +
+                    calmAfterFeedingDuration;
                 SetFriendly(true, "feeding");
                 ReturnToIdle();
 
@@ -1173,6 +1206,7 @@ namespace Game.Sheep.AI
         /// </summary>
         private void OnValidate()
         {
+            initialIdleMaxDelay = Mathf.Max(0f, initialIdleMaxDelay);
             minimumIdleDuration = Mathf.Max(0f, minimumIdleDuration);
             maximumIdleDuration = Mathf.Max(
                 minimumIdleDuration,
@@ -1198,6 +1232,10 @@ namespace Game.Sheep.AI
                 feedingFrontHalfAngle,
                 0f,
                 180f
+            );
+            calmAfterFeedingDuration = Mathf.Max(
+                0f,
+                calmAfterFeedingDuration
             );
             scaredDuration = Mathf.Max(0.1f, scaredDuration);
             minimumFleeDistance = Mathf.Max(0.1f, minimumFleeDistance);

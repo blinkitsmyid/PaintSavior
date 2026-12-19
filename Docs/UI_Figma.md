@@ -2,7 +2,21 @@
 
 Оформление подключено к префабам, используемым в `Assets/Scenes/LevelCodeTest.unity`: `TaskTabUI`, `TutorialRoot`, `CraftUI` и `Player/MailUI`. Сцена получает изменения через эти префабы. Другие сцены с теми же префабами тоже получат оформление.
 
-В `LevelCodeTest` создан объект `UI Layout Preview`. Его дочерние изображения показывают фоны панелей без запуска игры. Размер и положение каждого фона задаются непосредственно в его `RectTransform`, а игровые панели при запуске считывают эти координаты. Сам текст, кнопки и список заданий заполняются во время игры. Редакторский Canvas автоматически скрывается в Play Mode.
+В `LevelCodeTest` создан объект `UI Layout Preview`. Фоны и содержимое письма видны без запуска игры. Игровые панели при запуске считывают их размеры и координаты. Редакторский Canvas автоматически скрывается в Play Mode.
+
+### Редактируемое письмо
+
+После компиляции в открытой `LevelCodeTest` содержимое `UI Layout Preview / Letter — move and resize` создаётся один раз. Если макета ещё нет, выбери `Tools → Paint Savior → Create Editable Letter Layout`. Повторный вызов сохраняет существующий макет.
+
+Выбери `Visible Group = Mail` у `UI Layout Preview`, открой вкладку Scene и раскрой объект Letter. Перемещай и растягивай дочерние элементы инструментом Rect (T) или через RectTransform:
+
+- `Portrait frame` — портрет вместе с круглым фоном; `Portrait` — изображение внутри рамки.
+- `Sender` — заголовок письма.
+- `Message area` — вся область текста. Внутри неё `Body style — font and spacing` задаёт размер шрифта, выравнивание и интервалы для всех частей текста. Позиции отдельных текстовых фрагментов рассчитываются автоматически.
+- `Sketch` внутри `Message area / Message content` — эскиз вместе с рамкой.
+- `Claim sketch`, `Reply`, `Close` — кнопки.
+
+Текст предпросмотра берётся из `Preview Letter` компонента `MailLetterSceneLayout` на Letter. Отредактируй расположение, сохрани сцену (Ctrl+S), затем открой почту в Play Mode: игра использует этот макет. При наличии макета размеры и позиции элементов письма в `Player/MailUI` служат только исходными значениями для создания нового макета. Для геометрии письма меняй объекты сцены. Длинный текст прокручивается; обтекание пересчитывается при изменении макета.
 
 Чтобы посмотреть разные окна, выбери `UI Layout Preview` в Hierarchy и переключи `Visible Group` в Inspector: `Tasks And Hints`, `Long Hint`, `Crafting`, `Mail`. Группы показываются по очереди, чтобы окна не закрывали друг друга.
 
@@ -19,7 +33,7 @@
 | Вязание | `UI Layout Preview/Crafting — move and resize`; внутренний вид — `Player/CraftUI` | Фон — `RectTransform`; эскиз, палитра и кнопки — `Section Size`, `Sketch Position`, `Palette Position`, `Sketch Size`, `Swatch Size`, `Palette Spacing`, `Craft Button Position` |
 | Подтверждение расхода шерсти | Там же, раздел Confirmation | `Confirmation Size`, `Confirmation Position`; общий `UI Scale` применяется и к подтверждению |
 | Почта и письмо | `UI Layout Preview/Mail list`, `Letter`; внутренний вид — `Player/MailUI` | Два фона — через их `RectTransform`; прокручиваемая область и строки — `List Size`, `Letter Button Size`, `List Spacing` |
-| Текст и эскиз письма | Там же, Letter Layout | `Message Position`, `Message Size`, `Message Font Size`, `Sketch Preview Size`, `Sketch Text Gap`, `Sketch Top Offset` |
+| Текст и эскиз письма | Там же, Letter Layout | `Message Position`, `Message Size`, `Message Font Size`, `Message Alignment`, `Message Line Spacing`, `Message Paragraph Spacing`, `Sketch Preview Size`, `Sketch Text Gap`, `Sketch Top Offset` |
 | Портрет и заголовок письма | Там же | `Portrait Background`, `Portrait Position`, `Portrait Frame Size`, `Portrait Size`, `Sender Position`, `Sender Size`, `Sender Font Size` |
 | Кнопки и изображение заказа | Там же, Buttons Layout | `Claim Position/Size`, `Reply Position/Size`, `Close Position/Size`, `Product Icon Position/Size` |
 | Портрет отправителя и содержание письма | `Assets/Prefabs/MailLetter.asset` | `Sender Portrait`, `Sender Name`, `Message`, `Reply Message` |

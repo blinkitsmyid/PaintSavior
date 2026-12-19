@@ -39,11 +39,13 @@ namespace Game.UI
         [Tooltip("Шрифт карточек. Если не задан, используется стандартный шрифт TextMeshPro.")]
         [SerializeField] private TMP_FontAsset fontAsset;
 
-        [Header("Colored wool icons")]
-        [Tooltip("Общее оформление с палитрой и отдельным спрайтом для каждого цвета шерсти.")]
+        [Header("Colored item icons")]
+        [Tooltip("Общее оформление с палитрой и цветными спрайтами шерсти и носков.")]
         [SerializeField] private GameUITheme theme;
         [Tooltip("Только для этого предмета показываются цветные иконки шерсти.")]
         [SerializeField] private ItemDefinition woolItem;
+        [Tooltip("Только для этого предмета показываются цветные иконки готовых носков.")]
+        [SerializeField] private ItemDefinition socksItem;
 
         [Header("Layout")]
         [Tooltip("Число уведомлений, одновременно отображаемых в списке; максимум 12.")]
@@ -421,9 +423,9 @@ namespace Game.UI
                     ? entry.Definition.name
                     : entry.Definition.DisplayName;
                 slot.AmountLabel.text = $"x{entry.Amount}";
-                Sprite woolIcon = GetWoolIcon(entry);
-                slot.Icon.sprite = woolIcon != null ? woolIcon : entry.Definition.Icon;
-                slot.Icon.color = woolIcon != null ? Color.white : GetIconColor(entry);
+                Sprite coloredIcon = GetColoredItemIcon(entry);
+                slot.Icon.sprite = coloredIcon != null ? coloredIcon : entry.Definition.Icon;
+                slot.Icon.color = coloredIcon != null ? Color.white : GetIconColor(entry);
                 slot.RectTransform.localScale = index == 0
                     ? Vector3.one * newestSlotScale
                     : Vector3.one;
@@ -433,24 +435,30 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Выбирает готовую иконку шерсти по ближайшему цвету палитры; прочие предметы не заменяет.
+        /// Выбирает готовую иконку шерсти или носков по цвету; прочие предметы не заменяет.
         /// </summary>
-        private Sprite GetWoolIcon(PickupEntry entry)
+        private Sprite GetColoredItemIcon(PickupEntry entry)
         {
-            if (theme == null || woolItem == null || entry.Definition != woolItem ||
-                theme.woolColors == null)
+            if (theme == null)
+            {
+                return null;
+            }
+
+            Sprite[] icons = entry.Definition == woolItem ? theme.woolColors :
+                entry.Definition == socksItem ? theme.sockProducts : null;
+            if (icons == null)
             {
                 return null;
             }
 
             int colorIndex = theme.FindWoolColorIndex(entry.ColorVariant);
-            return colorIndex >= 0 && colorIndex < theme.woolColors.Length
-                ? theme.woolColors[colorIndex]
+            return colorIndex >= 0 && colorIndex < icons.Length
+                ? icons[colorIndex]
                 : null;
         }
 
         /// <summary>
-        /// Возвращает цвет иконки, окрашивая цветовые варианты шерсти и показывая заглушку для пустой иконки.
+        /// Окрашивает варианты без готового спрайта и показывает заглушку для пустой иконки.
         /// </summary>
         private Color GetIconColor(PickupEntry entry)
         {

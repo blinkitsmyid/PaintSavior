@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffdc3969886dd664a9fde979a22c8554, type: 3}
   m_Name: GameUITheme
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.GameUITheme
-  titleSource: {fileID: 12800000, guid: 3d249ba768fac5247b4f2c967b4d79ab, type: 3}
-  bodySource: {fileID: 12800000, guid: d95773443586f514f92704a46deec8f2, type: 3}
+  titleSource: {fileID: 11400000, guid: e043074fa30e3a142a599e847773822d, type: 2}
+  bodySource: {fileID: 11400000, guid: 3eacf1e5748793546b93d926e33883ec, type: 2}
   textColor: {r: 0.545098, g: 0.109804, b: 0.078431, a: 1}
   tasks: {fileID: 21300000, guid: f7658b23788a6d84a877355235054a2e, type: 3}
   hintLarge: {fileID: 21300000, guid: 53536a0559755a64abe13bfacc6c1f22, type: 3}
@@ -26,7 +26,7 @@ MonoBehaviour:
   checkboxEmpty: {fileID: 21300000, guid: 988284eea69dd9a47bf3a1ccff932913, type: 3}
   checkboxDone: {fileID: 21300000, guid: 18a6a8d4454f6484990831ff73f18c66, type: 3}
   separator: {fileID: 21300000, guid: 1aaef61abcb00254a9a06db0289354bc, type: 3}
-  close: {fileID: 21300000, guid: 8ee9af557fd11f541aea4bc492f5cc05, type: 3}
+  close: {fileID: 21300000, guid: e843bb8cd9488d2469848dbebc715b0b, type: 3}
   mailItem: {fileID: 21300000, guid: b6fa085d6ed798843a8c3fee0bd7e1c7, type: 3}
   craftSlot: {fileID: 21300000, guid: 422e8996ba062984c947ebc85b104db4, type: 3}
   sketchFrame: {fileID: 21300000, guid: d1c61796ad6be44429e222d62ef3664c, type: 3}

@@ -27,6 +27,8 @@ namespace Game.Sheep.AI
 
         public SheepStateId Id => _id;
 
+        public bool IsPerformingAction => _isPerformingAction;
+
         /// <summary>
         /// Связывает состояние потребности с передвижением, доступными точками и завершением действия.
         /// </summary>
@@ -156,6 +158,7 @@ namespace Game.Sheep.AI
             }
 
             _woolGrowth.TryCompleteNeed(_needType);
+            _isPerformingAction = false;
             _isLeaving = true;
             _departureTime = _activePoint.DepartureTimeout;
             _hasDepartureOrder = _locomotion.TryMoveAwayFrom(

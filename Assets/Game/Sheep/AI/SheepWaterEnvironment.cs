@@ -1,4 +1,6 @@
+using Game.Animals.Core;
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace Game.Sheep.AI
 {
@@ -10,6 +12,9 @@ namespace Game.Sheep.AI
     {
         [Header("Water Points")]
         [SerializeField] private SheepWaterPoint[] waterPoints;
+        [SerializeField, Min(0.1f)] private float navMeshSampleRadius = 1.5f;
+
+        private NavMeshPath _approachPath;
 
         /// <summary>
         /// Возвращает количество зарегистрированных водоёмов.
@@ -18,7 +23,15 @@ namespace Game.Sheep.AI
             waterPoints != null ? waterPoints.Length : 0;
 
         /// <summary>
-        /// Проверяет, существует ли хотя бы один доступный водоём.
+        /// Создаёт путь для проверки подходов после инициализации Unity.
+        /// </summary>
+        private void Awake()
+        {
+            _approachPath = new NavMeshPath();
+        }
+
+        /// <summary>
+        /// Проверяет, осталось ли свободное место хотя бы у одного водоёма.
         /// </summary>
         public bool HasAvailablePoint()
         {
@@ -27,12 +40,19 @@ namespace Game.Sheep.AI
                 return false;
             }
 
-            for (int index = 0; index < waterPoints.Length; index++)
+            foreach (SheepWaterPoint point in waterPoints)
             {
-                if (waterPoints[index] != null &&
-                    waterPoints[index].IsAvailable)
+                if (point == null || !point.IsAvailable)
                 {
-                    return true;
+                    continue;
+                }
+
+                for (int index = 0; index < point.ApproachCount; index++)
+                {
+                    if (point.TryGetFreeApproach(index, out _, out _))
+                    {
+                        return true;
+                    }
                 }
             }
 
@@ -40,43 +60,57 @@ namespace Game.Sheep.AI
         }
 
         /// <summary>
-        /// Находит ближайший доступный водоём без создания временных коллекций.
+        /// Закрепляет за овцой ближайшее свободное место с полным путём внутри зоны мытья.
         /// </summary>
-        public bool TryGetClosestPoint(
-            Vector3 origin,
-            out SheepWaterPoint closestPoint)
+        internal bool TryReserveClosestPoint(
+            AnimalLocomotion owner,
+            out SheepWaterPoint closestPoint,
+            out Vector3 destination)
         {
             closestPoint = null;
+            destination = default;
 
-            if (waterPoints == null)
+            if (waterPoints == null || owner == null || !owner.IsReady)
             {
                 return false;
             }
 
             float closestDistance = float.PositiveInfinity;
+            AnimalInteractionSlot bestSlot = null;
+            Vector3 origin = owner.Position;
 
-            for (int index = 0; index < waterPoints.Length; index++)
+            foreach (SheepWaterPoint candidate in waterPoints)
             {
-                SheepWaterPoint candidate = waterPoints[index];
-
                 if (candidate == null || !candidate.IsAvailable)
                 {
                     continue;
                 }
 
-                float distance =
-                    (candidate.ApproachPosition - origin).sqrMagnitude;
-
-                if (distance >= closestDistance)
+                for (int index = 0; index < candidate.ApproachCount; index++)
                 {
-                    continue;
-                }
+                    if (!candidate.TryGetFreeApproach(index, out Vector3 marker, out var slot) ||
+                        !NavMesh.SamplePosition(marker, out NavMeshHit hit, navMeshSampleRadius, owner.AreaMask) ||
+                        !candidate.ContainsPosition(hit.position))
+                    {
+                        continue;
+                    }
 
-                closestDistance = distance;
-                closestPoint = candidate;
+                    float distance = (hit.position - origin).sqrMagnitude;
+                    if (distance >= closestDistance ||
+                        !NavMesh.CalculatePath(origin, hit.position, owner.AreaMask, _approachPath) ||
+                        _approachPath.status != NavMeshPathStatus.PathComplete)
+                    {
+                        continue;
+                    }
+
+                    closestDistance = distance;
+                    closestPoint = candidate;
+                    destination = hit.position;
+                    bestSlot = slot;
+                }
             }
 
-            return closestPoint != null;
+            return bestSlot != null && bestSlot.TryReserve(owner);
         }
     }
 }

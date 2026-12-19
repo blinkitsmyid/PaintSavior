@@ -45,10 +45,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.MailPanelUI
   theme: {fileID: 11400000, guid: b41c0e318f924eb6887f650d1d2ef41a, type: 2}
+  backdropColor: {r: 0, g: 0, b: 0, a: 0.55}
   socksProduct: {fileID: 11400000, guid: f5e36668e7af463cb61cc9c5a894ec7f, type: 2}
   listPanelSize: {x: 400, y: 590}
   uiScale: 1
-  sketchTopOffset: 0
+  sketchTopOffset: 235
   inventory: {fileID: 5570571207557383603}
   gameplayControls:
   - {fileID: 6205643020252646356}
@@ -62,18 +63,21 @@ MonoBehaviour:
   listPosition: {x: -750, y: 230}
   letterButtonSize: {x: 340, y: 78}
   listSpacing: 8
-  portraitPosition: {x: 420, y: 305}
-  portraitFrameSize: {x: 150, y: 150}
-  portraitSize: {x: 122, y: 122}
+  portraitPosition: {x: 355, y: 225}
+  portraitFrameSize: {x: 270, y: 270}
+  portraitSize: {x: 218, y: 218}
   portraitOffset: {x: 0, y: 0}
-  senderPosition: {x: 0, y: 305}
-  senderSize: {x: 420, y: 60}
-  messagePosition: {x: 0, y: -15}
-  messageSize: {x: 880, y: 470}
-  senderFontSize: 30
-  messageFontSize: 22
-  sketchPreviewSize: {x: 225, y: 180}
-  sketchTextGap: 12
+  senderPosition: {x: 95, y: 305}
+  senderSize: {x: 240, y: 60}
+  messagePosition: {x: 0, y: -25}
+  messageSize: {x: 870, y: 470}
+  senderFontSize: 42
+  messageFontSize: 34
+  messageAlignment: 264
+  messageLineSpacing: 0
+  messageParagraphSpacing: 0
+  sketchPreviewSize: {x: 330, y: 220}
+  sketchTextGap: 20
   claimPosition: {x: -165, y: -313}
   claimSize: {x: 230, y: 50}
   closePosition: {x: -435, y: 305}
@@ -81,8 +85,9 @@ MonoBehaviour:
   buttonFontSize: 20
   replyPosition: {x: 165, y: -313}
   replySize: {x: 200, y: 50}
-  attachmentPosition: {x: 0, y: -255}
-  attachmentSize: {x: 650, y: 44}
+  attachmentPosition: {x: 0, y: -130}
+  attachmentSize: {x: 650, y: 60}
+  attachmentButtonGap: 60
   productIconPosition: {x: -275, y: 0}
   productIconSize: {x: 56, y: 56}
 --- !u!1 &220547797587980095
@@ -5118,6 +5123,7 @@ MonoBehaviour:
   fontAsset: {fileID: 11400000, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
   theme: {fileID: 11400000, guid: b41c0e318f924eb6887f650d1d2ef41a, type: 2}
   woolItem: {fileID: 11400000, guid: 5a13c7e9b2464d0f8a1c3e6b9d527401, type: 2}
+  socksItem: {fileID: 11400000, guid: f5e36668e7af463cb61cc9c5a894ec7f, type: 2}
   slotCount: 4
   horizontalAnchor: 0.05
   verticalAnchor: 0.2

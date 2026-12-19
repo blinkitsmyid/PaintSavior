@@ -290,7 +290,7 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Расходует шерсть и выдаёт носки после подтверждения игрока.
+        /// Расходует шерсть, выдаёт носки и возвращает к выбору цвета без закрытия панели.
         /// </summary>
         private void ConfirmCraft()
         {
@@ -303,7 +303,8 @@ namespace Game.UI
                 _inventory.TryAddItem(woolItem, woolCost, out _, color);
                 return;
             }
-            Close();
+            _confirmation.SetActive(false);
+            RefreshAvailability();
             ProductCrafted?.Invoke(socksItem, color);
         }
 

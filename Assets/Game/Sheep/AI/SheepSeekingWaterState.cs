@@ -1,6 +1,7 @@
 using System;
 
 using Game.Animals.Core;
+using UnityEngine;
 
 namespace Game.Sheep.AI
 {
@@ -15,6 +16,7 @@ namespace Game.Sheep.AI
         private readonly Action _finishState;
 
         private SheepWaterPoint _waterPoint;
+        private Vector3 _destination;
         private bool _hasMoveOrder;
         private bool _hasReachedWater;
 
@@ -51,37 +53,36 @@ namespace Game.Sheep.AI
         public bool HasReachedWater => _hasReachedWater;
 
         /// <summary>
-        /// Сбрасывает цель и подготавливает состояние к новому поиску воды.
+        /// Проверяет путь до перехода в состояние, чтобы при отсутствии места овца могла заняться другим делом.
+        /// </summary>
+        public bool TryReserveDestination()
+        {
+            return _waterEnvironment != null &&
+                _waterEnvironment.TryReserveClosestPoint(_locomotion, out _waterPoint, out _destination);
+        }
+
+        /// <summary>
+        /// Отправляет овцу к заранее зарезервированному месту.
         /// </summary>
         public void Enter()
         {
-            _waterPoint = null;
-            _hasMoveOrder = false;
+            _hasMoveOrder = _waterPoint != null && _locomotion.TryMoveTo(_destination);
             _hasReachedWater = false;
         }
 
         /// <summary>
-        /// Выбирает водоём, ведёт овцу к нему и удерживает её после прибытия.
+        /// Передаёт место состоянию мытья только после фактического входа в воду.
         /// </summary>
         public void Tick(
             float deltaTime)
         {
-            if (!_hasMoveOrder)
-            {
-                if (!TryStartMovement())
-                {
-                    _finishState();
-                }
-
-                return;
-            }
-
             if (_hasReachedWater)
             {
                 return;
             }
 
-            if (_locomotion == null || _locomotion.HasInvalidPath)
+            if (!_hasMoveOrder || _waterPoint == null || !_waterPoint.IsAvailable ||
+                _locomotion == null || !_locomotion.IsReady || _locomotion.HasInvalidPath)
             {
                 _finishState();
                 return;
@@ -92,44 +93,32 @@ namespace Game.Sheep.AI
                 return;
             }
 
+            if (!_waterPoint.ContainsPosition(_locomotion.Position))
+            {
+                _finishState();
+                return;
+            }
+
             _locomotion.Stop();
             _hasReachedWater = true;
             _waterReached(_waterPoint);
         }
 
         /// <summary>
-        /// Останавливает движение и очищает временную цель при выходе из состояния.
+        /// При прерывании пути освобождает место, а при прибытии сохраняет его на время мытья.
         /// </summary>
         public void Exit()
         {
             _locomotion?.Stop();
+            if (!_hasReachedWater && _waterPoint != null)
+            {
+                _waterPoint.Release(_locomotion);
+            }
+
             _waterPoint = null;
             _hasMoveOrder = false;
             _hasReachedWater = false;
         }
 
-        /// <summary>
-        /// Выбирает ближайший водоём и создаёт для овцы команду движения к его точке подхода.
-        /// </summary>
-        private bool TryStartMovement()
-        {
-            if (_locomotion == null || _waterEnvironment == null ||
-                !_locomotion.IsReady ||
-                !_waterEnvironment.TryGetClosestPoint(
-                    _locomotion.Position,
-                    out SheepWaterPoint waterPoint))
-            {
-                return false;
-            }
-
-            if (!_locomotion.TryMoveTo(waterPoint.ApproachPosition))
-            {
-                return false;
-            }
-
-            _waterPoint = waterPoint;
-            _hasMoveOrder = true;
-            return true;
-        }
     }
 }

@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Game.Tutorial
 {
     /// <summary>
-    /// Запоминает найденную овцу и засчитывает попадания только по ней.
+    /// Выбирает первую встреченную или поражённую овцу и отслеживает действия с ней.
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(TutorialController))]
@@ -55,58 +55,63 @@ namespace Game.Tutorial
         }
 
         /// <summary>
-        /// Закрепляет за заданием первую овцу, к которой подошёл игрок.
+        /// Засчитывает приближение к выбранной овце или выбирает первую встреченную.
         /// </summary>
         public void ReportFound(SheepPaintController sheep)
         {
-            if (!isActiveAndEnabled || sheep == null || _foundSheep != null ||
-                _tutorialController == null || !_tutorialController.IsRunning)
+            if (!isActiveAndEnabled || sheep == null ||
+                (_foundSheep != null && _foundSheep != sheep) ||
+                _tutorialController == null ||
+                !_tutorialController.HasActiveCondition(
+                    TutorialConditionType.EnteredMeetingZone, targetId))
             {
                 return;
             }
 
-            TutorialTaskDefinition task = _tutorialController.CurrentTask;
-            if (task == null)
+            if (_foundSheep == null)
             {
-                return;
+                SelectSheep(sheep);
             }
 
-            for (int index = 0; index < task.Conditions.Count; index++)
-            {
-                TutorialConditionDefinition condition = task.Conditions[index];
-                if (condition == null ||
-                    condition.ConditionType != TutorialConditionType.EnteredMeetingZone ||
-                    (!string.IsNullOrWhiteSpace(condition.TargetId) && condition.TargetId != targetId))
-                {
-                    continue;
-                }
-
-                _foundSheep = sheep;
-                _foundSheepBrain = sheep.GetComponent<SheepBrain>();
-                _foundSheepCoverage = sheep.GetComponent<SheepPaintCoverage>();
-                SubscribeToSelectedSheep();
-
-                _tutorialController.ReportProgress(
-                    TutorialConditionType.EnteredMeetingZone,
-                    targetId: targetId);
-                return;
-            }
+            _tutorialController.ReportProgress(
+                TutorialConditionType.EnteredMeetingZone,
+                targetId: targetId);
         }
 
         /// <summary>
-        /// Продвигает задание стрельбы, если попадание получила найденная овца.
+        /// Выбирает первую поражённую овцу и засчитывает попадание по ней.
         /// </summary>
         public void ReportHit(SheepPaintController sheep)
         {
-            if (!isActiveAndEnabled || sheep == null || sheep != _foundSheep ||
-                _tutorialController == null || !_tutorialController.IsRunning)
+            if (!isActiveAndEnabled || sheep == null ||
+                (_foundSheep != null && sheep != _foundSheep) ||
+                _tutorialController == null ||
+                !_tutorialController.HasActiveCondition(
+                    TutorialConditionType.SheepPaintHit, targetId))
             {
                 return;
+            }
+
+            if (_foundSheep == null)
+            {
+                SelectSheep(sheep);
             }
 
             _tutorialController.ReportProgress(
                 TutorialConditionType.SheepPaintHit,
                 targetId: targetId);
+        }
+
+        /// <summary>
+        /// Закрепляет овцу за обучением и подключает её события после первого контакта.
+        /// </summary>
+        private void SelectSheep(SheepPaintController sheep)
+        {
+            _foundSheep = sheep;
+            _foundSheepBrain = sheep.GetComponent<SheepBrain>();
+            _foundSheepCoverage = sheep.GetComponent<SheepPaintCoverage>();
+            SubscribeToSelectedSheep();
+            CheckCurrentCoverage();
         }
 
         /// <summary>

@@ -8,7 +8,7 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     /// <summary>
-    /// Показывает задачи текущей главы обучения в настраиваемой панели списка дел.
+    /// Показывает группы задач обучения, которые можно выполнять в произвольном порядке.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class TaskTabUI : MonoBehaviour
@@ -48,7 +48,12 @@ namespace Game.UI
         [SerializeField, Range(0f, 1f)] private float pendingAlpha = 0.7f;
 
         private readonly List<TaskRowUI> _rows = new List<TaskRowUI>();
-        private TutorialChapterDefinition _shownChapter;
+        private readonly List<(TutorialChapterDefinition Chapter, TutorialTaskDefinition Task)> _visibleTasks =
+            new List<(TutorialChapterDefinition, TutorialTaskDefinition)>();
+        private int _shownGroupStart = -1;
+        private int TasksPerGroup => tutorialController != null
+            ? tutorialController.TasksPerGroup
+            : 5;
 
         /// <summary>
         /// Находит контроллер обучения на родительском объекте, если ссылка не задана вручную.
@@ -78,7 +83,7 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Подписывается на изменение прогресса и сразу восстанавливает вид текущей главы.
+        /// Подписывается на изменение прогресса и сразу восстанавливает текущую группу задач.
         /// </summary>
         private void OnEnable()
         {
@@ -108,7 +113,7 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Обновляет список при смене задания или переходе к следующей главе.
+        /// Обновляет список при смене задания или переходе к следующей группе.
         /// </summary>
         private void OnCurrentTaskChanged(
             TutorialChapterDefinition chapter,
@@ -129,15 +134,15 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Обновляет фон, шрифт и строки текущей главы из состояния контроллера обучения.
+        /// Обновляет фон, шрифт и группу задач из состояния контроллера обучения.
         /// </summary>
         private void Refresh()
         {
             ApplyAppearance();
 
-            TutorialChapterDefinition chapter = tutorialController.CurrentChapter;
+            TutorialDefinition definition = tutorialController.Definition;
 
-            if (chapter == null)
+            if (definition == null || !SelectVisibleTasks(definition, out int groupStart))
             {
                 if (chapterText != null)
                 {
@@ -146,39 +151,82 @@ namespace Game.UI
                         : "Список дел";
                 }
 
-                if (tutorialController.IsCompleted && _shownChapter != null)
-                {
-                    RefreshRows();
-                    return;
-                }
-
                 ClearRows();
-                _shownChapter = null;
                 return;
             }
 
             if (chapterText != null)
             {
-                chapterText.text = !showChapterTitle || string.IsNullOrWhiteSpace(chapter.Title)
-                    ? "Список дел"
-                    : chapter.Title;
+                TutorialChapterDefinition firstChapter = _visibleTasks[0].Chapter;
+                TutorialChapterDefinition lastChapter = _visibleTasks[_visibleTasks.Count - 1].Chapter;
+                chapterText.text = tutorialController.IsCompleted
+                    ? "Все дела выполнены"
+                    : showChapterTitle && firstChapter == lastChapter &&
+                      !string.IsNullOrWhiteSpace(firstChapter.Title)
+                        ? firstChapter.Title
+                        : "Список дел";
             }
 
-            if (_shownChapter != chapter || _rows.Count != Mathf.Max(minimumVisibleRows, chapter.Tasks.Count))
+            if (_shownGroupStart != groupStart ||
+                _rows.Count != Mathf.Max(minimumVisibleRows, TasksPerGroup))
             {
-                BuildRows(chapter);
+                BuildRows(groupStart);
             }
 
             RefreshRows();
         }
 
         /// <summary>
-        /// Создаёт по одной строке на каждую задачу главы из шаблона префаба.
+        /// Находит текущую группу в общем порядке глав и пропускает пустые задания.
         /// </summary>
-        private void BuildRows(TutorialChapterDefinition chapter)
+        private bool SelectVisibleTasks(TutorialDefinition definition, out int groupStart)
+        {
+            _visibleTasks.Clear();
+            groupStart = 0;
+            int taskCount = 0;
+            int currentIndex = -1;
+            TutorialTaskDefinition currentTask = tutorialController.CurrentTask;
+            TutorialChapterDefinition currentChapter = tutorialController.CurrentChapter;
+
+            foreach (TutorialChapterDefinition chapter in definition.Chapters)
+            {
+                if (chapter == null) continue;
+                foreach (TutorialTaskDefinition task in chapter.Tasks)
+                {
+                    if (task == null) continue;
+                    if (chapter == currentChapter && task == currentTask)
+                        currentIndex = taskCount;
+                    taskCount++;
+                }
+            }
+
+            if (taskCount == 0) return false;
+            if (tutorialController.IsCompleted) currentIndex = taskCount - 1;
+            groupStart = Mathf.Max(0, currentIndex) / TasksPerGroup * TasksPerGroup;
+
+            int orderedIndex = 0;
+            foreach (TutorialChapterDefinition chapter in definition.Chapters)
+            {
+                if (chapter == null) continue;
+                foreach (TutorialTaskDefinition task in chapter.Tasks)
+                {
+                    if (task == null) continue;
+                    if (orderedIndex++ < groupStart) continue;
+                    if (_visibleTasks.Count == TasksPerGroup) return true;
+                    _visibleTasks.Add((chapter, task));
+                }
+            }
+
+            return _visibleTasks.Count > 0;
+        }
+
+        /// <summary>
+        /// Создаёт постоянное количество строк для текущей группы из шаблона префаба.
+        /// </summary>
+        private void BuildRows(int groupStart)
         {
             ClearRows();
-            _shownChapter = chapter;
+            _shownGroupStart = groupStart;
 
             if (rowTemplate == null || taskContainer == null)
             {
@@ -186,7 +234,7 @@ namespace Game.UI
                 return;
             }
 
-            for (int index = 0; index < Mathf.Max(minimumVisibleRows, chapter.Tasks.Count); index++)
+            for (int index = 0; index < Mathf.Max(minimumVisibleRows, TasksPerGroup); index++)
             {
                 TaskRowUI row = Instantiate(rowTemplate, taskContainer);
                 row.gameObject.SetActive(true);
@@ -205,42 +253,39 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Отображает активное, ожидающее и выполненное состояние каждой строки главы.
+        /// Отображает все незавершённые строки группы как доступные и обновляет их счётчики.
         /// </summary>
         private void RefreshRows()
         {
-            if (_shownChapter == null || tutorialController == null)
+            if (_visibleTasks.Count == 0 || tutorialController == null)
             {
                 return;
             }
 
             for (int index = 0; index < _rows.Count; index++)
             {
-                if (index >= _shownChapter.Tasks.Count)
-                {
-                    _rows[index].SetState("", false, false, completedAlpha, pendingAlpha);
-                    continue;
-                }
-                TutorialTaskDefinition task = _shownChapter.Tasks[index];
-
-                if (task == null)
+                if (index >= _visibleTasks.Count)
                 {
                     _rows[index].gameObject.SetActive(false);
                     continue;
                 }
 
+                _rows[index].gameObject.SetActive(true);
+                TutorialChapterDefinition chapter = _visibleTasks[index].Chapter;
+                TutorialTaskDefinition task = _visibleTasks[index].Task;
+
                 bool completed = tutorialController.IsTaskCompleted(
-                    _shownChapter.Id,
+                    chapter.Id,
                     task.Id
                 );
-                bool active = task == tutorialController.CurrentTask;
+                bool active = !completed && tutorialController.IsRunning;
                 string text = string.IsNullOrWhiteSpace(task.ChecklistText)
                     ? "Новое задание"
                     : task.ChecklistText;
 
                 if (active && !completed)
                 {
-                    text = AppendCounter(text, task);
+                    text = AppendCounter(text, chapter, task);
                 }
 
                 _rows[index].SetState(
@@ -258,6 +303,7 @@ namespace Game.UI
         /// </summary>
         private string AppendCounter(
             string text,
+            TutorialChapterDefinition chapter,
             TutorialTaskDefinition task)
         {
             for (int index = 0; index < task.Conditions.Count; index++)
@@ -270,7 +316,7 @@ namespace Game.UI
                 }
 
                 int progress = tutorialController.GetConditionProgress(
-                    _shownChapter.Id,
+                    chapter.Id,
                     task.Id,
                     index
                 );
@@ -296,6 +342,7 @@ namespace Game.UI
             }
 
             _rows.Clear();
+            _shownGroupStart = -1;
         }
 
         /// <summary>
@@ -497,7 +544,7 @@ namespace Game.UI
             if (!Application.isPlaying || panelImage == null) return;
             GameObject previousCanvas = panelImage.canvas.gameObject;
             ClearRows();
-            _shownChapter = null;
+            _shownGroupStart = -1;
             previousCanvas.SetActive(false);
             Destroy(previousCanvas);
             BuildPanel();

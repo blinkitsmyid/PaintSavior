@@ -7,7 +7,7 @@ using UnityEngine;
 namespace Game.Tutorial
 {
     /// <summary>
-    /// Запускает обучение на сцене, отслеживает текущие задания и передаёт обновления интерфейсу.
+    /// Запускает обучение, отслеживает активную группу заданий и передаёт обновления интерфейсу.
     /// </summary>
     [DisallowMultipleComponent]
     [AddComponentMenu("Paint Savior/Tutorial/Tutorial Controller")]
@@ -15,24 +15,26 @@ namespace Game.Tutorial
     {
         [Header("Tutorial")]
         [SerializeField] private TutorialDefinition definition;
+        [SerializeField, Min(1)] private int tasksPerGroup = 5;
 
         private readonly Dictionary<string, int[]> _conditionProgress =
             new Dictionary<string, int[]>();
         private readonly HashSet<string> _completedTasks =
             new HashSet<string>();
+        private readonly List<(TutorialChapterDefinition Chapter, TutorialTaskDefinition Task)>
+            _orderedTasks = new List<(TutorialChapterDefinition, TutorialTaskDefinition)>();
 
-        private int _chapterIndex;
-        private int _taskIndex;
+        private int _currentTaskIndex;
         private bool _isRunning;
         private bool _isCompleted;
 
         /// <summary>
-        /// Сообщает об изменении текущего задания; null означает, что обучение завершено.
+        /// Сообщает о выполнении задания или смене группы; null означает завершение обучения.
         /// </summary>
         public event Action<TutorialChapterDefinition, TutorialTaskDefinition> CurrentTaskChanged;
 
         /// <summary>
-        /// Передаёт интерфейсу новое значение счётчика одного из условий текущего задания.
+        /// Передаёт интерфейсу новое значение счётчика одного из условий активной группы.
         /// </summary>
         public event Action<TutorialTaskDefinition, int, int> ConditionProgressChanged;
 
@@ -57,7 +59,17 @@ namespace Game.Tutorial
         public bool IsCompleted => _isCompleted;
 
         /// <summary>
-        /// Возвращает текущую главу или null, если её нет либо обучение закончено.
+        /// Предоставляет интерфейсу назначенные главы в порядке прохождения заданий.
+        /// </summary>
+        public TutorialDefinition Definition => definition;
+
+        /// <summary>
+        /// Возвращает число заданий, доступных одновременно в списке дел.
+        /// </summary>
+        public int TasksPerGroup => Mathf.Max(1, tasksPerGroup);
+
+        /// <summary>
+        /// Возвращает главу первого незавершённого задания или null после окончания обучения.
         /// </summary>
         public TutorialChapterDefinition CurrentChapter =>
             TryGetCurrentTask(out TutorialChapterDefinition chapter, out _)
@@ -65,7 +77,7 @@ namespace Game.Tutorial
                 : null;
 
         /// <summary>
-        /// Возвращает текущее задание или null, если все главы выполнены.
+        /// Возвращает первое незавершённое задание активной группы или null после окончания.
         /// </summary>
         public TutorialTaskDefinition CurrentTask =>
             TryGetCurrentTask(out _, out TutorialTaskDefinition task)
@@ -118,7 +130,7 @@ namespace Game.Tutorial
         }
 
         /// <summary>
-        /// Принимает событие от игрового наблюдателя и увеличивает подходящие счётчики активного задания.
+        /// Принимает событие от игрового наблюдателя для всех незавершённых заданий активной группы.
         /// </summary>
         public void ReportProgress(
             TutorialConditionType conditionType,
@@ -126,114 +138,136 @@ namespace Game.Tutorial
             ItemDefinition item = null,
             string targetId = null)
         {
-            if (!_isRunning || amount <= 0 ||
-                !TryGetCurrentTask(out _, out TutorialTaskDefinition task))
+            if (!_isRunning || amount <= 0 || !TryGetActiveGroupRange(out int start, out int end))
             {
                 return;
             }
 
-            int[] progress = GetProgressForTask(task);
-            bool changed = false;
-
-            for (int index = 0; index < task.Conditions.Count; index++)
+            for (int taskIndex = start; taskIndex < end; taskIndex++)
             {
-                TutorialConditionDefinition condition = task.Conditions[index];
-
-                if (!MatchesCondition(condition, conditionType, item, targetId))
+                (TutorialChapterDefinition chapter, TutorialTaskDefinition task) =
+                    _orderedTasks[taskIndex];
+                if (IsTaskCompleted(chapter.Id, task.Id))
                 {
                     continue;
                 }
 
-                progress[index] += Mathf.Min(
-                    condition.RequiredAmount - progress[index],
-                    amount
-                );
-                ConditionProgressChanged?.Invoke(
-                    task,
-                    index,
-                    progress[index]
-                );
-                changed = true;
-            }
+                int[] progress = GetProgressForTask(chapter, task);
+                bool changed = false;
+                for (int index = 0; index < task.Conditions.Count; index++)
+                {
+                    TutorialConditionDefinition condition = task.Conditions[index];
+                    if (!MatchesCondition(condition, conditionType, item, targetId) ||
+                        progress[index] >= condition.RequiredAmount)
+                    {
+                        continue;
+                    }
 
-            if (!changed)
+                    progress[index] = Mathf.Min(condition.RequiredAmount,
+                        progress[index] + amount);
+                    ConditionProgressChanged?.Invoke(task, index, progress[index]);
+                    changed = true;
+                }
+
+                if (changed)
+                {
+                    PublishHints(task, TutorialHintTrigger.ConditionProgressed);
+                    TryCompleteTask(chapter, task, progress);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Показывает подсказки о начале ситуации для незавершённых заданий активной группы.
+        /// </summary>
+        public void ReportSituationStarted()
+        {
+            if (!_isRunning || !TryGetActiveGroupRange(out int start, out int end))
             {
                 return;
             }
 
-            PublishHints(task, TutorialHintTrigger.ConditionProgressed);
-            TryCompleteCurrentTask(task, progress);
-        }
-
-        /// <summary>
-        /// Показывает подсказки о начале ситуации для текущего задания, например о приближении овцы к воде.
-        /// </summary>
-        public void ReportSituationStarted()
-        {
-            if (_isRunning && TryGetCurrentTask(out _, out TutorialTaskDefinition task))
+            for (int index = start; index < end; index++)
             {
-                PublishHints(task, TutorialHintTrigger.SituationStarted);
+                (TutorialChapterDefinition chapter, TutorialTaskDefinition task) = _orderedTasks[index];
+                if (!IsTaskCompleted(chapter.Id, task.Id))
+                {
+                    PublishHints(task, TutorialHintTrigger.SituationStarted);
+                }
             }
         }
 
         /// <summary>
-        /// Показывает подсказки об окончании ситуации для текущего задания.
+        /// Показывает подсказки об окончании ситуации для незавершённых заданий активной группы.
         /// </summary>
         public void ReportSituationEnded()
         {
-            if (_isRunning && TryGetCurrentTask(out _, out TutorialTaskDefinition task))
+            if (!_isRunning || !TryGetActiveGroupRange(out int start, out int end))
             {
-                PublishHints(task, TutorialHintTrigger.SituationEnded);
+                return;
+            }
+
+            for (int index = start; index < end; index++)
+            {
+                (TutorialChapterDefinition chapter, TutorialTaskDefinition task) = _orderedTasks[index];
+                if (!IsTaskCompleted(chapter.Id, task.Id))
+                {
+                    PublishHints(task, TutorialHintTrigger.SituationEnded);
+                }
             }
         }
 
         /// <summary>
-        /// Устанавливает текущий остаток предмета для условия наличия этого предмета в инвентаре.
+        /// Обновляет условие наличия предмета во всех незавершённых заданиях активной группы.
         /// </summary>
         public void ReportInventoryAmount(
             ItemDefinition item,
             int currentAmount)
         {
             if (!_isRunning || item == null ||
-                !TryGetCurrentTask(out _, out TutorialTaskDefinition task))
+                !TryGetActiveGroupRange(out int start, out int end))
             {
                 return;
             }
 
-            int[] progress = GetProgressForTask(task);
-            bool changed = false;
-
-            for (int index = 0; index < task.Conditions.Count; index++)
+            for (int taskIndex = start; taskIndex < end; taskIndex++)
             {
-                TutorialConditionDefinition condition = task.Conditions[index];
-
-                if (condition == null ||
-                    condition.ConditionType != TutorialConditionType.InventoryContainsItem ||
-                    condition.Item != item)
+                (TutorialChapterDefinition chapter, TutorialTaskDefinition task) =
+                    _orderedTasks[taskIndex];
+                if (IsTaskCompleted(chapter.Id, task.Id))
                 {
                     continue;
                 }
 
-                int updatedAmount = Mathf.Clamp(
-                    currentAmount,
-                    0,
-                    condition.RequiredAmount
-                );
-
-                if (progress[index] == updatedAmount)
+                int[] progress = GetProgressForTask(chapter, task);
+                bool changed = false;
+                for (int index = 0; index < task.Conditions.Count; index++)
                 {
-                    continue;
+                    TutorialConditionDefinition condition = task.Conditions[index];
+                    if (condition == null ||
+                        condition.ConditionType != TutorialConditionType.InventoryContainsItem ||
+                        condition.Item != item)
+                    {
+                        continue;
+                    }
+
+                    int updatedAmount = Mathf.Clamp(currentAmount, 0,
+                        condition.RequiredAmount);
+                    if (progress[index] == updatedAmount)
+                    {
+                        continue;
+                    }
+
+                    progress[index] = updatedAmount;
+                    ConditionProgressChanged?.Invoke(task, index, updatedAmount);
+                    changed = true;
                 }
 
-                progress[index] = updatedAmount;
-                ConditionProgressChanged?.Invoke(task, index, updatedAmount);
-                changed = true;
-            }
-
-            if (changed)
-            {
-                PublishHints(task, TutorialHintTrigger.ConditionProgressed);
-                TryCompleteCurrentTask(task, progress);
+                if (changed)
+                {
+                    PublishHints(task, TutorialHintTrigger.ConditionProgressed);
+                    TryCompleteTask(chapter, task, progress);
+                }
             }
         }
 
@@ -269,14 +303,52 @@ namespace Game.Tutorial
         }
 
         /// <summary>
+        /// Проверяет, доступно ли незавершённое условие в текущей пятёрке заданий.
+        /// </summary>
+        public bool HasActiveCondition(
+            TutorialConditionType conditionType,
+            string targetId = null)
+        {
+            if (!_isRunning || !TryGetActiveGroupRange(out int start, out int end))
+            {
+                return false;
+            }
+
+            for (int taskIndex = start; taskIndex < end; taskIndex++)
+            {
+                (TutorialChapterDefinition chapter, TutorialTaskDefinition task) =
+                    _orderedTasks[taskIndex];
+                if (IsTaskCompleted(chapter.Id, task.Id))
+                {
+                    continue;
+                }
+
+                int[] progress = GetProgressForTask(chapter, task);
+                for (int index = 0; index < task.Conditions.Count; index++)
+                {
+                    TutorialConditionDefinition condition = task.Conditions[index];
+                    if (condition != null && condition.ConditionType == conditionType &&
+                        progress[index] < condition.RequiredAmount &&
+                        (string.IsNullOrWhiteSpace(condition.TargetId) ||
+                         string.Equals(condition.TargetId, targetId, StringComparison.Ordinal)))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
         /// Создаёт чистое состояние прохождения и выбирает первое задание, которое нужно выполнить.
         /// </summary>
         private void InitializeProgress()
         {
             _conditionProgress.Clear();
             _completedTasks.Clear();
-            _chapterIndex = 0;
-            _taskIndex = 0;
+            _orderedTasks.Clear();
+            _currentTaskIndex = 0;
             _isCompleted = false;
 
             for (int chapterIndex = 0;
@@ -294,8 +366,9 @@ namespace Game.Tutorial
                 {
                     TutorialTaskDefinition task = chapter.Tasks[taskIndex];
 
-                    if (task != null && !string.IsNullOrWhiteSpace(task.Id))
+                    if (task != null)
                     {
+                        _orderedTasks.Add((chapter, task));
                         _conditionProgress[CreateTaskKey(chapter.Id, task.Id)] =
                             new int[task.Conditions.Count];
                     }
@@ -306,36 +379,20 @@ namespace Game.Tutorial
         }
 
         /// <summary>
-        /// Находит первое незавершённое задание, переходя к следующей главе при необходимости.
+        /// Продвигает указатель до первого незавершённого задания в общем порядке глав.
         /// </summary>
         private void MoveToNextTask()
         {
-            while (_chapterIndex < definition.Chapters.Count)
+            while (_currentTaskIndex < _orderedTasks.Count)
             {
-                TutorialChapterDefinition chapter = definition.Chapters[_chapterIndex];
-
-                if (chapter == null || chapter.Tasks.Count == 0)
+                (TutorialChapterDefinition chapter, TutorialTaskDefinition task) =
+                    _orderedTasks[_currentTaskIndex];
+                if (!IsTaskCompleted(chapter.Id, task.Id))
                 {
-                    _chapterIndex++;
-                    _taskIndex = 0;
-                    continue;
+                    return;
                 }
 
-                if (_taskIndex < chapter.Tasks.Count)
-                {
-                    TutorialTaskDefinition task = chapter.Tasks[_taskIndex];
-
-                    if (task != null)
-                    {
-                        return;
-                    }
-
-                    _taskIndex++;
-                    continue;
-                }
-
-                _chapterIndex++;
-                _taskIndex = 0;
+                _currentTaskIndex++;
             }
 
             _isCompleted = true;
@@ -353,21 +410,30 @@ namespace Game.Tutorial
             task = null;
 
             if (definition == null || _isCompleted ||
-                _chapterIndex < 0 || _chapterIndex >= definition.Chapters.Count)
+                _currentTaskIndex < 0 || _currentTaskIndex >= _orderedTasks.Count)
             {
                 return false;
             }
 
-            chapter = definition.Chapters[_chapterIndex];
+            (chapter, task) = _orderedTasks[_currentTaskIndex];
+            return true;
+        }
 
-            if (chapter == null || _taskIndex < 0 || _taskIndex >= chapter.Tasks.Count)
+        /// <summary>
+        /// Возвращает границы активной группы по первому незавершённому заданию.
+        /// </summary>
+        private bool TryGetActiveGroupRange(out int start, out int end)
+        {
+            start = 0;
+            end = 0;
+            if (_isCompleted || _currentTaskIndex >= _orderedTasks.Count)
             {
-                chapter = null;
                 return false;
             }
 
-            task = chapter.Tasks[_taskIndex];
-            return task != null;
+            start = _currentTaskIndex / TasksPerGroup * TasksPerGroup;
+            end = Mathf.Min(start + TasksPerGroup, _orderedTasks.Count);
+            return true;
         }
 
         /// <summary>
@@ -397,7 +463,8 @@ namespace Game.Tutorial
         /// <summary>
         /// Проверяет все условия задания и завершает его только после достижения каждого порога.
         /// </summary>
-        private void TryCompleteCurrentTask(
+        private void TryCompleteTask(
+            TutorialChapterDefinition chapter,
             TutorialTaskDefinition task,
             int[] progress)
         {
@@ -411,9 +478,13 @@ namespace Game.Tutorial
                 }
             }
 
-            string taskKey = CreateTaskKey(CurrentChapter.Id, task.Id);
-            _completedTasks.Add(taskKey);
-            _taskIndex++;
+            string taskKey = CreateTaskKey(chapter.Id, task.Id);
+            if (!_completedTasks.Add(taskKey))
+            {
+                return;
+            }
+
+            TutorialTaskDefinition previousTask = CurrentTask;
             MoveToNextTask();
 
             PublishHints(task, TutorialHintTrigger.TaskCompleted);
@@ -428,11 +499,15 @@ namespace Game.Tutorial
                 }
             }
 
-            if (TryGetCurrentTask(out TutorialChapterDefinition chapter,
+            if (TryGetCurrentTask(out TutorialChapterDefinition nextChapter,
                     out TutorialTaskDefinition nextTask))
             {
-                PublishHints(nextTask, TutorialHintTrigger.TaskStarted);
-                CurrentTaskChanged?.Invoke(chapter, nextTask);
+                if (nextTask != previousTask)
+                {
+                    PublishHints(nextTask, TutorialHintTrigger.TaskStarted);
+                }
+
+                CurrentTaskChanged?.Invoke(nextChapter, nextTask);
             }
             else
             {
@@ -462,9 +537,10 @@ namespace Game.Tutorial
         /// Возвращает массив счётчиков условий по постоянному ключу главы и задания.
         /// </summary>
         private int[] GetProgressForTask(
+            TutorialChapterDefinition chapter,
             TutorialTaskDefinition task)
         {
-            string taskKey = CreateTaskKey(CurrentChapter.Id, task.Id);
+            string taskKey = CreateTaskKey(chapter.Id, task.Id);
 
             if (_conditionProgress.TryGetValue(taskKey, out int[] progress))
             {

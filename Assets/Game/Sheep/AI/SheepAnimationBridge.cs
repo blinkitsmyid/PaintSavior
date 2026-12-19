@@ -107,6 +107,11 @@ namespace Game.Sheep.AI
         private void Update()
         {
             ApplyAnimatorPlaybackSpeed();
+            if (sheepBrain != null)
+            {
+                ApplyState(sheepBrain.CurrentStateId);
+            }
+
             ApplyMovementAnimation();
         }
 
@@ -262,7 +267,10 @@ namespace Game.Sheep.AI
                 case SheepStateId.Eating:
                 case SheepStateId.Drinking:
                 case SheepStateId.Resting:
-                    action = AnimalAnimationAction.Drink;
+                    if (sheepBrain != null && sheepBrain.IsPerformingNeedAction)
+                    {
+                        action = AnimalAnimationAction.Drink;
+                    }
                     break;
                 case SheepStateId.Washing:
                     action = AnimalAnimationAction.Wash;
@@ -272,7 +280,10 @@ namespace Game.Sheep.AI
                     break;
             }
 
-            animationPresenter.SetAction(action);
+            if (animationPresenter.CurrentAction != action)
+            {
+                animationPresenter.SetAction(action);
+            }
         }
 
         /// <summary>

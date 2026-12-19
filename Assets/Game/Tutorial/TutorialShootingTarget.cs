@@ -14,15 +14,20 @@ namespace Game.Tutorial
     {
         [SerializeField] private TutorialController tutorialController;
         [SerializeField] private string targetId = "target";
+        [SerializeField] private SurfacePaintReceiver paintReceiver;
 
         private MeshCollider _hitCollider;
 
         /// <summary>
-        /// Находит коллайдер попадания и контроллер обучения, включая выключенный режим.
+        /// Находит коллайдер попадания, визуальный получатель краски и контроллер обучения.
         /// </summary>
         private void Awake()
         {
             _hitCollider = GetComponent<MeshCollider>();
+            if (paintReceiver == null)
+            {
+                paintReceiver = GetComponentInChildren<SurfacePaintReceiver>(true);
+            }
             if (tutorialController == null)
             {
                 tutorialController = FindFirstObjectByType<TutorialController>(FindObjectsInactive.Include);
@@ -62,19 +67,26 @@ namespace Game.Tutorial
         }
 
         /// <summary>
-        /// Засчитывает только столкновение с твёрдым коллайдером этой мишени.
+        /// Показывает кляксу и засчитывает попадание только по твёрдому коллайдеру мишени.
         /// </summary>
         public void ReceivePaint(PaintImpactData impact)
         {
-            if (!isActiveAndEnabled || tutorialController == null ||
-                impact.Collider != _hitCollider)
+            if (!isActiveAndEnabled || impact.Collider != _hitCollider)
             {
                 return;
             }
 
-            tutorialController.ReportProgress(
-                TutorialConditionType.TargetHit,
-                targetId: targetId);
+            if (paintReceiver != null)
+            {
+                paintReceiver.ReceivePaint(impact);
+            }
+
+            if (tutorialController != null)
+            {
+                tutorialController.ReportProgress(
+                    TutorialConditionType.TargetHit,
+                    targetId: targetId);
+            }
         }
     }
 }

@@ -16,7 +16,7 @@ namespace Game.Player
     }
 
     /// <summary>
-    /// Управляет текущим предметом в руках игрока и переключением рогатки по клавише Q.
+    /// Управляет предметом в руках: Q переключает рогатку, R переключает морковку.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class PlayerEquipment : MonoBehaviour
@@ -25,6 +25,7 @@ namespace Game.Player
         [SerializeField] private GameObject slingshotRoot;
 
         private PlayerInputActions _inputActions;
+        private InputAction _toggleCarrotAction;
 
         public EquippedTool CurrentTool { get; private set; }
 
@@ -44,24 +45,30 @@ namespace Game.Player
         {
             _inputActions =
                 new PlayerInputActions();
+            _toggleCarrotAction = _inputActions.Player.Get().AddAction(
+                "ToggleCarrot",
+                InputActionType.Button,
+                "<Keyboard>/r"
+            );
 
             CurrentTool = EquippedTool.None;
             ApplySlingshotVisibility(false);
         }
 
         /// <summary>
-        /// Включает карту игрока и подписывается на переключение рогатки по Q.
+        /// Включает карту игрока и подписывается на переключение рогатки и морковки.
         /// </summary>
         private void OnEnable()
         {
             _inputActions.Player.ToggleSlingshot.performed +=
                 OnToggleSlingshot;
+            _toggleCarrotAction.performed += OnToggleCarrot;
 
             _inputActions.Player.Enable();
         }
 
         /// <summary>
-        /// Отписывается от Q и отключает карту игрока при выключении компонента.
+        /// Отписывается от переключения предметов и отключает карту игрока.
         /// </summary>
         private void OnDisable()
         {
@@ -72,6 +79,7 @@ namespace Game.Player
 
             _inputActions.Player.ToggleSlingshot.performed -=
                 OnToggleSlingshot;
+            _toggleCarrotAction.performed -= OnToggleCarrot;
 
             _inputActions.Player.Disable();
         }
@@ -91,19 +99,21 @@ namespace Game.Player
         }
 
         /// <summary>
-        /// Переключает экипировку по кругу: пустые руки, рогатка, морковка.
+        /// Достаёт рогатку по Q или убирает её, если она уже в руках.
         /// </summary>
         private void OnToggleSlingshot(
             InputAction.CallbackContext context)
         {
-            EquippedTool nextTool = CurrentTool switch
-            {
-                EquippedTool.None => EquippedTool.Slingshot,
-                EquippedTool.Slingshot => EquippedTool.Carrot,
-                _ => EquippedTool.None
-            };
+            SetSlingshotEquipped(!IsSlingshotEquipped);
+        }
 
-            SetEquippedTool(nextTool);
+        /// <summary>
+        /// Достаёт морковку по R или убирает её, если она уже в руках.
+        /// </summary>
+        private void OnToggleCarrot(
+            InputAction.CallbackContext context)
+        {
+            SetCarrotEquipped(CurrentTool != EquippedTool.Carrot);
         }
 
         /// <summary>

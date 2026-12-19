@@ -23,58 +23,62 @@ MonoBehaviour:
       - conditionType: 0
         requiredAmount: 1
         item: {fileID: 0}
-        targetId:
+        targetId: 
       - conditionType: 1
         requiredAmount: 1
         item: {fileID: 0}
-        targetId:
-      - conditionType: 2
-        requiredAmount: 1
-        item: {fileID: 0}
-        targetId:
+        targetId: 
       hints:
       - id: look_around
         trigger: 0
-        title: "Добро пожаловать"
-        message: "Тебя так давно не было в этих краях… Должно быть всё ощущается вновинку… Попробуй тут осмотреться."
-        largePanel: 1
-        controlsText: "WASD — перемещение\nSpace — прыжок\nМышь — поворот\nShift — бег"
+        title: "\u0414\u043E\u0431\u0440\u043E \u043F\u043E\u0436\u0430\u043B\u043E\u0432\u0430\u0442\u044C"
+        message: "\u041F\u043E\u0441\u043B\u0435 \u0434\u043E\u043B\u0433\u043E\u0433\u043E
+          \u043F\u0443\u0442\u0438 \u0442\u044B \u043E\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u043B\u0441\u044F
+          \u043D\u0430 \u0420\u0430\u0441\u0441\u0432\u0435\u0442\u043D\u044B\u0445
+          \u043B\u0443\u0433\u0430\u0445. \u0421\u0442\u043E\u0438\u0442 \u0445\u043E\u0440\u043E\u0448\u0435\u043D\u044C\u043A\u043E
+          \u0437\u0434\u0435\u0441\u044C \u043E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C\u0441\u044F.\_"
         illustration: {fileID: 0}
+        largePanel: 1
+        controlsText: "WASD \u2014 \u043F\u0435\u0440\u0435\u043C\u0435\u0449\u0435\u043D\u0438\u0435\nSpace
+          \u2014 \u043F\u0440\u044B\u0436\u043E\u043A\nShift \u2014 \u0431\u0435\u0433"
         visibleDuration: 12
       rewards: []
   - id: 02
-    title: "Ягоды"
+    title: "\u042F\u0433\u043E\u0434\u044B"
     tasks:
     - id: 021
-      checklistText: "Найди куст"
+      checklistText: "\u041D\u0430\u0439\u0434\u0438 \u043A\u0443\u0441\u0442"
       conditions:
       - conditionType: 24
         requiredAmount: 1
         item: {fileID: 0}
-        targetId:
+        targetId: 
       hints:
       - id: found_bush
         trigger: 2
-        title: "Ягоды"
-        message: "Смотри! Какие яркие ягоды! Давай соберём немного… на всякий случай"
-        controlsText: "E — собрать ягоды"
+        title: "\u042F\u0433\u043E\u0434\u044B"
+        message: "\u041A\u0430\u043A\u0438\u0435 \u044F\u0440\u043A\u0438\u0435 \u044F\u0433\u043E\u0434\u044B!
+          \u041D\u0443\u0436\u043D\u043E \u0441\u043E\u0431\u0440\u0430\u0442\u044C
+          \u043D\u0435\u043C\u043D\u043E\u0433\u043E \u0432 \u0434\u043E\u0440\u043E\u0433\u0443."
         illustration: {fileID: 0}
+        largePanel: 0
+        controlsText: "E \u2014 \u0441\u043E\u0431\u0440\u0430\u0442\u044C \u044F\u0433\u043E\u0434\u044B"
         visibleDuration: 6
       rewards: []
     - id: 022
-      checklistText: "Собери 5 ягод"
+      checklistText: "\u0421\u043E\u0431\u0435\u0440\u0438 5 \u044F\u0433\u043E\u0434"
       conditions:
       - conditionType: 3
         requiredAmount: 5
         item: {fileID: 0}
-        targetId:
+        targetId: 
       hints: []
       rewards: []
   - id: 03
-    title: "Стрельба"
+    title: "\u0421\u0442\u0440\u0435\u043B\u044C\u0431\u0430"
     tasks:
     - id: 031
-      checklistText: "Подойди к мишени"
+      checklistText: "\u041F\u043E\u0434\u043E\u0439\u0434\u0438 \u043A \u043C\u0438\u0448\u0435\u043D\u0438"
       conditions:
       - conditionType: 25
         requiredAmount: 1
@@ -83,13 +87,19 @@ MonoBehaviour:
       hints:
       - id: target_zone
         trigger: 2
-        title: "Рогатка"
-        message: "Мало кто знает, но ягодами можно стрелять! Достань рогатку клавишей Q и стреляй по мишени."
+        title: "\u0420\u043E\u0433\u0430\u0442\u043A\u0430"
+        message: "\u041C\u0430\u043B\u043E \u043A\u0442\u043E \u0437\u043D\u0430\u0435\u0442,
+          \u043D\u043E \u044F\u0433\u043E\u0434\u043A\u0430\u043C\u0438 \u043C\u043E\u0436\u043D\u043E
+          \u0441\u0442\u0440\u0435\u043B\u044F\u0442\u044C!\n\u0414\u043E\u0441\u0442\u0430\u043D\u044C
+          \u0440\u043E\u0433\u0430\u0442\u043A\u0443 \u0438 \u0441\u0442\u0440\u0435\u043B\u044F\u0439
+          \u043F\u043E \u043C\u0438\u0448\u0435\u043D\u0438.  "
         illustration: {fileID: 0}
+        largePanel: 0
+        controlsText: "Q - \u0420\u0435\u0436\u0438\u043C \u0441\u0442\u0440\u0435\u043B\u044C\u0431\u044B"
         visibleDuration: 7
       rewards: []
     - id: 032
-      checklistText: "Попади в мишень"
+      checklistText: "\u041F\u043E\u043F\u0430\u0434\u0438 \u0432 \u043C\u0438\u0448\u0435\u043D\u044C"
       conditions:
       - conditionType: 4
         requiredAmount: 1
@@ -98,16 +108,21 @@ MonoBehaviour:
       hints:
       - id: target_painted
         trigger: 2
-        title: "Цветной след"
-        message: "Сок ягод оставляет цветные следы на шерсти и других впитывающих материалах."
+        title: "\u0426\u0432\u0435\u0442\u043D\u043E\u0439 \u0441\u043B\u0435\u0434"
+        message: "\u0421\u043E\u043A \u044F\u0433\u043E\u0434 \u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u0442
+          \u0446\u0432\u0435\u0442\u043D\u044B\u0435 \u0441\u043B\u0435\u0434\u044B
+          \u043D\u0430 \u0448\u0435\u0440\u0441\u0442\u0438 \u0438 \u0434\u0440\u0443\u0433\u0438\u0445
+          \u0432\u043F\u0438\u0442\u044B\u0432\u0430\u044E\u0449\u0438\u0445 \u043C\u0430\u0442\u0435\u0440\u0438\u0430\u043B\u0430\u0445."
         illustration: {fileID: 0}
+        largePanel: 0
+        controlsText: 
         visibleDuration: 7
       rewards: []
   - id: 04
-    title: "Овца"
+    title: "\u041E\u0432\u0446\u0430"
     tasks:
     - id: 041
-      checklistText: "Найди овечку"
+      checklistText: "\u041D\u0430\u0439\u0434\u0438 \u043E\u0432\u0435\u0447\u043A\u0443"
       conditions:
       - conditionType: 6
         requiredAmount: 1
@@ -116,19 +131,32 @@ MonoBehaviour:
       hints:
       - id: sheep_found
         trigger: 2
-        title: "Овечка"
-        message: "Ты нашёл овечку! Если в её шерсть выстрелить ягодой, она поменяет цвет."
+        title: "\u041E\u0432\u0435\u0447\u043A\u0430"
+        message: "\u0422\u044B \u043D\u0430\u0448\u0451\u043B \u043E\u0432\u0435\u0446!
+          \u0415\u0441\u043B\u0438 \u0432 \u0438\u0445 \u0448\u0435\u0440\u0441\u0442\u044C
+          \u0432\u044B\u0441\u0442\u0440\u0435\u043B\u0438\u0442\u044C \u044F\u0433\u043E\u0434\u043E\u0439,
+          \u0442\u043E \u043E\u043D\u0430 \u043F\u043E\u043C\u0435\u043D\u044F\u0435\u0442
+          \u0446\u0432\u0435\u0442."
         illustration: {fileID: 0}
+        largePanel: 0
+        controlsText: 
         visibleDuration: 6
       - id: sheep_color_change
         trigger: 2
-        title: "Выбор цвета"
-        message: "Для смены цвета ягод используй колёсико мыши."
+        title: "\u0412\u044B\u0431\u043E\u0440 \u0446\u0432\u0435\u0442\u0430"
+        message: "\u0423 \u0442\u0435\u0431\u044F \u0441 \u0441\u043E\u0431\u043E\u0439
+          \u0435\u0441\u0442\u044C \u0435\u0449\u0451 \u044F\u0433\u043E\u0434\u044B.
+          \u0414\u043B\u044F \u0441\u043C\u0435\u043D\u044B \u0446\u0432\u0435\u0442\u0430
+          \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439 \u043A\u043E\u043B\u0451\u0441\u0438\u043A\u043E
+          \u043C\u044B\u0448\u0438."
         illustration: {fileID: 0}
+        largePanel: 0
+        controlsText: 
         visibleDuration: 5
       rewards: []
     - id: 042
-      checklistText: "Попади в овечку 5 раз"
+      checklistText: "\u041F\u043E\u043F\u0430\u0434\u0438 \u0432 \u043E\u0432\u0435\u0447\u043A\u0443
+        5 \u0440\u0430\u0437"
       conditions:
       - conditionType: 8
         requiredAmount: 5
@@ -137,13 +165,22 @@ MonoBehaviour:
       hints:
       - id: sheep_scared
         trigger: 2
-        title: "Овца испугалась"
-        message: "Овцы пугаются и убегают от ягод. Успокой овцу, угостив её морковкой."
+        title: "\u041E\u0432\u0446\u0430 \u0438\u0441\u043F\u0443\u0433\u0430\u043B\u0430\u0441\u044C"
+        message: "\u041E\u0432\u0446\u044B \u043F\u0443\u0433\u0430\u044E\u0442\u0441\u044F
+          \u0438 \u0443\u0431\u0435\u0433\u0430\u044E\u0442, \u0435\u0441\u043B\u0438
+          \u0432 \u043D\u0438\u0445 \u0434\u043E\u043B\u0433\u043E \u043C\u0435\u0442\u0430\u0442\u044C
+          \u044F\u0433\u043E\u0434\u044B.\n\u0425\u043E\u0440\u043E\u0448\u043E,
+          \u0447\u0442\u043E \u043C\u043E\u0436\u043D\u043E \u0443\u0441\u043F\u043E\u043A\u043E\u0438\u0442\u044C
+          \u043E\u0432\u0446\u0443, \u0443\u0433\u043E\u0441\u0442\u0438\u0432 \u0435\u0451
+          \u043C\u043E\u0440\u043A\u043E\u0432\u043A\u043E\u0439."
         illustration: {fileID: 0}
+        largePanel: 0
+        controlsText: 
         visibleDuration: 6
       rewards: []
     - id: 043
-      checklistText: "Успокой овечку морковкой"
+      checklistText: "\u0423\u0441\u043F\u043E\u043A\u043E\u0439 \u043E\u0432\u0435\u0447\u043A\u0443
+        \u043C\u043E\u0440\u043A\u043E\u0432\u043A\u043E\u0439"
       conditions:
       - conditionType: 9
         requiredAmount: 1
@@ -152,19 +189,33 @@ MonoBehaviour:
       hints:
       - id: equip_carrot
         trigger: 0
-        title: "Морковка"
-        message: "Переключись на морковку клавишей Q, подойди к овце спереди и нажми E."
+        title: "\u041C\u043E\u0440\u043A\u043E\u0432\u043A\u0430"
+        message: "\u041F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0438\u0441\u044C
+          \u043D\u0430 \u043C\u043E\u0440\u043A\u043E\u0432\u043A\u0443 \u043A\u043B\u0430\u0432\u0438\u0448\u0435\u0439
+          R, \u043F\u043E\u0434\u043E\u0439\u0434\u0438 \u043A \u043E\u0432\u0446\u0435
+          \u0441\u043F\u0435\u0440\u0435\u0434\u0438 \u0438 \u043D\u0430\u0436\u043C\u0438
+          E."
         illustration: {fileID: 0}
+        largePanel: 0
+        controlsText: 
         visibleDuration: 7
       - id: sheep_calm
         trigger: 2
-        title: "Овечка успокоилась"
-        message: "Вот так-то, ничего страшного, овечка! Когда она спокойна, продолжай красить шерсть ягодами."
+        title: "\u041E\u0432\u0435\u0447\u043A\u0430 \u0443\u0441\u043F\u043E\u043A\u043E\u0438\u043B\u0430\u0441\u044C"
+        message: "\u0412\u043E\u0442 \u0442\u0430\u043A-\u0442\u043E. \u041D\u0438\u0447\u0435\u0433\u043E
+          \u0441\u0442\u0440\u0430\u0448\u043D\u043E\u0433\u043E, \u043E\u0432\u0435\u0447\u043A\u0430!\n\u041A\u043E\u0433\u0434\u0430
+          \u043E\u0432\u0446\u0430 \u0441\u043F\u043E\u043A\u043E\u0439\u043D\u0430,
+          \u0435\u0451 \u0448\u0435\u0440\u0441\u0442\u044C \u043D\u0430\u043C\u043D\u043E\u0433\u043E
+          \u043F\u0440\u043E\u0449\u0435 \u043A\u0440\u0430\u0441\u0438\u0442\u044C.\n\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0430\u0439
+          \u0441\u0442\u0440\u0435\u043B\u044F\u0442\u044C \u044F\u0433\u043E\u0434\u0430\u043C\u0438."
         illustration: {fileID: 0}
+        largePanel: 0
+        controlsText: 
         visibleDuration: 7
       rewards: []
     - id: 044
-      checklistText: "Докрась шерсть овечки"
+      checklistText: "\u0414\u043E\u043A\u0440\u0430\u0441\u044C \u0448\u0435\u0440\u0441\u0442\u044C
+        \u043E\u0432\u0435\u0447\u043A\u0438"
       conditions:
       - conditionType: 10
         requiredAmount: 1
@@ -177,13 +228,17 @@ MonoBehaviour:
       hints:
       - id: sheep_ready_to_shear
         trigger: 2
-        title: "Шерсть готова"
-        message: "Ты окрасил достаточно шерсти. Теперь её можно состричь."
+        title: "\u0428\u0435\u0440\u0441\u0442\u044C \u0433\u043E\u0442\u043E\u0432\u0430"
+        message: "\u0422\u044B \u043E\u043A\u0440\u0430\u0441\u0438\u043B \u0434\u043E\u0441\u0442\u0430\u0442\u043E\u0447\u043D\u043E
+          \u0448\u0435\u0440\u0441\u0442\u0438. \u0422\u0435\u043F\u0435\u0440\u044C
+          \u0435\u0451 \u043C\u043E\u0436\u043D\u043E \u0441\u043E\u0441\u0442\u0440\u0438\u0447\u044C."
         illustration: {fileID: 0}
+        largePanel: 0
+        controlsText: 
         visibleDuration: 6
       rewards: []
     - id: 045
-      checklistText: "Постриги овечку"
+      checklistText: "\u041F\u043E\u0441\u0442\u0440\u0438\u0433\u0438 \u043E\u0432\u0435\u0447\u043A\u0443"
       conditions:
       - conditionType: 13
         requiredAmount: 1
@@ -192,122 +247,169 @@ MonoBehaviour:
       hints:
       - id: shear_before_wash
         trigger: 0
-        title: "Успей постричь"
-        message: "Овцы очень чистоплотны. Подойди к овце с пустыми руками и нажми E, пока она не смыла краску."
+        title: "\u0423\u0441\u043F\u0435\u0439 \u043F\u043E\u0441\u0442\u0440\u0438\u0447\u044C"
+        message: "\u041E\u0432\u0446\u044B \u043E\u0447\u0435\u043D\u044C \u0447\u0438\u0441\u0442\u043E\u043F\u043B\u043E\u0442\u043D\u044B.
+          \u041F\u043E\u0434\u043E\u0439\u0434\u0438 \u043A \u043E\u0432\u0446\u0435
+          \u0441 \u043F\u0443\u0441\u0442\u044B\u043C\u0438 \u0440\u0443\u043A\u0430\u043C\u0438
+          \u0438 \u043D\u0430\u0436\u043C\u0438 E, \u043F\u043E\u043A\u0430 \u043E\u043D\u0430
+          \u043D\u0435 \u0441\u043C\u044B\u043B\u0430 \u043A\u0440\u0430\u0441\u043A\u0443."
         illustration: {fileID: 0}
+        largePanel: 0
+        controlsText: 
         visibleDuration: 7
       - id: sheep_to_water
         trigger: 3
-        title: "Овца идёт купаться"
-        message: "Она направляется к воде! Успей состричь цветную шерсть."
+        title: "\u041E\u0432\u0446\u0430 \u0438\u0434\u0451\u0442 \u043A\u0443\u043F\u0430\u0442\u044C\u0441\u044F"
+        message: "\u041E\u043D\u0430 \u043D\u0430\u043F\u0440\u0430\u0432\u043B\u044F\u0435\u0442\u0441\u044F
+          \u043A \u0432\u043E\u0434\u0435! \u0423\u0441\u043F\u0435\u0439 \u0441\u043E\u0441\u0442\u0440\u0438\u0447\u044C
+          \u0446\u0432\u0435\u0442\u043D\u0443\u044E \u0448\u0435\u0440\u0441\u0442\u044C."
         illustration: {fileID: 0}
+        largePanel: 0
+        controlsText: 
         visibleDuration: 5
       - id: sheep_washed
         trigger: 4
-        title: "Краска смылась"
-        message: "Овца помылась. Покрась её снова и попробуй постричь до следующего купания."
+        title: "\u041A\u0440\u0430\u0441\u043A\u0430 \u0441\u043C\u044B\u043B\u0430\u0441\u044C"
+        message: "\u041F\u043E\u043A\u0440\u0430\u0441\u044C \u043E\u0432\u0446\u0443
+          \u0441\u043D\u043E\u0432\u0430 \u0438 \u043F\u043E\u043F\u0440\u043E\u0431\u0443\u0439
+          \u043F\u043E\u0441\u0442\u0440\u0438\u0447\u044C."
         illustration: {fileID: 0}
+        largePanel: 0
+        controlsText: 
         visibleDuration: 7
       - id: sheep_sheared
         trigger: 2
-        title: "Цветная шерсть"
-        message: "Вот так и получается цветная шерсть. Осталось только её собрать."
+        title: "\u0426\u0432\u0435\u0442\u043D\u0430\u044F \u0448\u0435\u0440\u0441\u0442\u044C"
+        message: "\u0412\u043E\u0442 \u0442\u0430\u043A \u0438 \u043F\u043E\u043B\u0443\u0447\u0430\u0435\u0442\u0441\u044F
+          \u0446\u0432\u0435\u0442\u043D\u0430\u044F \u0448\u0435\u0440\u0441\u0442\u044C,
+          \u043E\u0441\u0442\u0430\u043B\u043E\u0441\u044C \u0442\u043E\u043B\u044C\u043A\u043E
+          \u0435\u0451 \u0441\u043E\u0431\u0440\u0430\u0442\u044C."
         illustration: {fileID: 0}
+        largePanel: 0
+        controlsText: 
         visibleDuration: 6
       rewards: []
   - id: 05
-    title: "Шерсть"
+    title: "\u0428\u0435\u0440\u0441\u0442\u044C"
     tasks:
     - id: 051
-      checklistText: "Собери цветную шерсть"
+      checklistText: "\u0421\u043E\u0431\u0435\u0440\u0438 \u0446\u0432\u0435\u0442\u043D\u0443\u044E
+        \u0448\u0435\u0440\u0441\u0442\u044C"
       conditions:
       - conditionType: 14
         requiredAmount: 1
         item: {fileID: 11400000, guid: 5a13c7e9b2464d0f8a1c3e6b9d527401, type: 2}
-        targetId:
+        targetId: 
       hints: []
       rewards: []
   - id: 06
-    title: "Почта"
+    title: "\u041F\u043E\u0447\u0442\u0430"
     tasks:
     - id: 061
-      checklistText: "Проверь почтовый ящик"
+      checklistText: "\u041F\u0440\u043E\u0432\u0435\u0440\u044C \u043F\u043E\u0447\u0442\u043E\u0432\u044B\u0439
+        \u044F\u0449\u0438\u043A"
       conditions:
       - conditionType: 15
         requiredAmount: 1
         item: {fileID: 0}
-        targetId:
+        targetId: 
       hints:
       - id: mail_arrived
         trigger: 0
-        title: "Письмо"
-        message: "Слышал? Тебе пришло письмо. Загляни в свой новый дом и узнай, что там."
+        title: "\u041F\u0438\u0441\u044C\u043C\u043E"
+        message: "\u0421\u043B\u044B\u0448\u0430\u043B? \u0422\u0435\u0431\u0435
+          \u043F\u0440\u0438\u0448\u043B\u043E \u043F\u0438\u0441\u044C\u043C\u043E.
+          \u0417\u0430\u0433\u043B\u044F\u043D\u0438 \u0432 \u0441\u0432\u043E\u0439
+          \u043D\u043E\u0432\u044B\u0439 \u0434\u043E\u043C \u0438 \u0443\u0437\u043D\u0430\u0439,
+          \u0447\u0442\u043E \u0442\u0430\u043C."
         illustration: {fileID: 0}
+        largePanel: 0
+        controlsText: 
         visibleDuration: 8
       rewards: []
     - id: 062
-      checklistText: "Забери эскиз носков"
+      checklistText: "\u0417\u0430\u0431\u0435\u0440\u0438 \u044D\u0441\u043A\u0438\u0437
+        \u043D\u043E\u0441\u043A\u043E\u0432"
       conditions:
       - conditionType: 16
         requiredAmount: 1
         item: {fileID: 11400000, guid: 71bc38ee78ad4e8b83a299840e11f0b3, type: 2}
-        targetId:
+        targetId: 
       hints:
       - id: claim_socks_sketch
         trigger: 0
-        title: "Подарок родителям"
-        message: "Отличная идея, носки согреют ноги и сердце. Забери эскиз из письма — осталось найти спицы."
+        title: "\u041F\u043E\u0434\u0430\u0440\u043E\u043A \u0440\u043E\u0434\u0438\u0442\u0435\u043B\u044F\u043C"
+        message: "\u041E\u0442\u043B\u0438\u0447\u043D\u0430\u044F \u0438\u0434\u0435\u044F,
+          \u043D\u043E\u0441\u043A\u0438 \u0441\u043E\u0433\u0440\u0435\u044E\u0442
+          \u043D\u043E\u0433\u0438 \u0438 \u0441\u0435\u0440\u0434\u0446\u0435. \u041E\u0441\u0442\u0430\u043B\u043E\u0441\u044C
+          \u043B\u0438\u0448\u044C \u0438\u0445 \u0441\u0432\u044F\u0437\u0430\u0442\u044C."
         illustration: {fileID: 0}
+        largePanel: 0
+        controlsText: 
         visibleDuration: 8
       rewards: []
   - id: 07
-    title: "Вязание"
+    title: "\u0412\u044F\u0437\u0430\u043D\u0438\u0435"
     tasks:
     - id: 071
-      checklistText: "Найди дома корзину для вязания"
+      checklistText: "\u041D\u0430\u0439\u0434\u0438 \u043A\u0440\u0435\u0441\u043B\u043E-\u043A\u0430\u0447\u0430\u043B\u043A\u0443"
       conditions:
       - conditionType: 26
         requiredAmount: 1
         item: {fileID: 0}
-        targetId:
+        targetId: 
       hints:
       - id: find_knitting_basket
         trigger: 0
-        title: "Начни творить"
-        message: "Найди дома корзину с пряжей. Подойди к ней, наведи на неё взгляд и нажми E."
+        title: "\u041D\u0430\u0447\u043D\u0438 \u0442\u0432\u043E\u0440\u0438\u0442\u044C"
+        message: "\u041D\u0430\u0439\u0434\u0438 \u043A\u043E\u0440\u0437\u0438\u043D\u0443
+          \u0441 \u043F\u0440\u044F\u0436\u0435\u0439. \u041F\u043E\u0434\u043E\u0439\u0434\u0438
+          \u043A \u043D\u0435\u0439 \u0438 \u043D\u0430\u0436\u043C\u0438 E."
         illustration: {fileID: 0}
+        largePanel: 0
+        controlsText: 
         visibleDuration: 8
       rewards: []
     - id: 072
-      checklistText: "Свяжи носки"
+      checklistText: "\u0421\u0432\u044F\u0436\u0438 \u043D\u043E\u0441\u043A\u0438"
       conditions:
       - conditionType: 20
         requiredAmount: 1
         item: {fileID: 11400000, guid: f5e36668e7af463cb61cc9c5a894ec7f, type: 2}
-        targetId:
+        targetId: 
       hints:
       - id: knit_socks
         trigger: 0
-        title: "Цветная шерсть"
-        message: "Выбери цвет собранной шерсти, нажми «Связать» и подтверди расход кнопкой «Использовать»."
+        title: "\u0426\u0432\u0435\u0442\u043D\u0430\u044F \u0448\u0435\u0440\u0441\u0442\u044C"
+        message: "\u0412\u044B\u0431\u0435\u0440\u0438 \u0446\u0432\u0435\u0442 \u0441\u043E\u0431\u0440\u0430\u043D\u043D\u043E\u0439
+          \u0448\u0435\u0440\u0441\u0442\u0438, \u043D\u0430\u0436\u043C\u0438 \xAB\u0421\u0432\u044F\u0437\u0430\u0442\u044C\xBB
+          \u0438 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0434\u0438 \u0440\u0430\u0441\u0445\u043E\u0434
+          \u043A\u043D\u043E\u043F\u043A\u043E\u0439 \xAB\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C\xBB."
         illustration: {fileID: 0}
+        largePanel: 0
+        controlsText: 
         visibleDuration: 8
       rewards: []
   - id: 08
-    title: "Подарок родителям"
+    title: "\u041F\u043E\u0434\u0430\u0440\u043E\u043A \u0440\u043E\u0434\u0438\u0442\u0435\u043B\u044F\u043C"
     tasks:
     - id: 081
-      checklistText: "Отправь носки родителям"
+      checklistText: "\u041E\u0442\u043F\u0440\u0430\u0432\u044C \u043D\u043E\u0441\u043A\u0438
+        \u0440\u043E\u0434\u0438\u0442\u0435\u043B\u044F\u043C"
       conditions:
       - conditionType: 22
         requiredAmount: 1
         item: {fileID: 11400000, guid: f5e36668e7af463cb61cc9c5a894ec7f, type: 2}
-        targetId:
+        targetId: 
       hints:
       - id: send_socks_home
         trigger: 0
-        title: "Посылка домой"
-        message: "Носки готовы! Пора отправить их родителям. Открой почтовый ящик, нажми «Ответить» в письме папы и отправь ответ с носками."
+        title: "\u041E\u0442\u043F\u0440\u0430\u0432\u044C \u043D\u043E\u0441\u043A\u0438"
+        message: "\u041D\u043E\u0441\u043A\u0438 \u0433\u043E\u0442\u043E\u0432\u044B!
+          \u041F\u043E\u0440\u0430 \u043E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u044C
+          \u0438\u0445 \u0440\u043E\u0434\u0438\u0442\u0435\u043B\u044F\u043C."
         illustration: {fileID: 0}
+        largePanel: 0
+        controlsText: 
         visibleDuration: 10
       rewards: []

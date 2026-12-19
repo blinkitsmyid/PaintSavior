@@ -195,7 +195,7 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Последовательно показывает сообщения с указанной в данных длительностью.
+        /// Последовательно показывает сообщения и оставляет последнее до смены задания.
         /// </summary>
         private IEnumerator DisplayHints()
         {
@@ -217,12 +217,11 @@ namespace Game.UI
                 yield return new WaitForSecondsRealtime(hint.VisibleDuration);
             }
 
-            _panel.SetActive(false);
             _displayRoutine = null;
         }
 
         /// <summary>
-        /// Заполняет заголовок, основной текст и необязательную иллюстрацию подсказки.
+        /// Заполняет подсказку и размещает текст с управлением компактно в короткой панели.
         /// </summary>
         private void ShowHint(TutorialHintDefinition hint)
         {
@@ -259,22 +258,48 @@ namespace Game.UI
             string[] controlLines = hasControls ? hint.ControlsText.Split('\n') : Array.Empty<string>();
             float controlHeight = controlLines.Length * controlRowHeight;
             _controlsRoot.gameObject.SetActive(hasControls);
-            _controlsRoot.offsetMin = new Vector2(contentPadding, contentPadding);
-            _controlsRoot.offsetMax = new Vector2(-contentPadding, contentPadding + controlHeight);
             UpdateControlRows(controlLines);
-            SetMargins(_message.rectTransform, contentPadding,
-                contentPadding + controlHeight, -contentPadding, -headerHeight - 12f);
 
             _illustration.sprite = hint.Illustration;
             _illustration.gameObject.SetActive(hint.Illustration != null);
-            _message.rectTransform.offsetMin = new Vector2(
-                hint.Illustration != null ? 140f : contentPadding,
-                contentPadding + controlHeight);
+
+            float messageLeft = hint.Illustration != null ? 140f : contentPadding;
+            if (hint.LargePanel)
+            {
+                _controlsRoot.offsetMin = new Vector2(contentPadding, contentPadding);
+                _controlsRoot.offsetMax = new Vector2(-contentPadding,
+                    contentPadding + controlHeight);
+                SetMargins(_message.rectTransform, messageLeft,
+                    contentPadding + controlHeight, -contentPadding,
+                    -headerHeight - 12f);
+            }
+            else
+            {
+                Vector2 panelDimensions = _panelImage.rectTransform.sizeDelta;
+                float messageWidth = Mathf.Max(1f,
+                    panelDimensions.x - messageLeft - contentPadding);
+                float messageHeight = Mathf.Ceil(
+                    _message.GetPreferredValues(hint.Message, messageWidth, 0f).y) + 4f;
+                float gap = hasControls ? 12f : 0f;
+                float availableHeight = panelDimensions.y - headerHeight - 12f -
+                    contentPadding;
+                float blockHeight = messageHeight + gap + controlHeight;
+                float top = headerHeight + 12f +
+                    Mathf.Max(0f, (availableHeight - blockHeight) * 0.5f);
+                float messageBottom = panelDimensions.y - top - messageHeight;
+
+                SetMargins(_message.rectTransform, messageLeft, messageBottom,
+                    -contentPadding, -top);
+                float controlsBottom = messageBottom - gap - controlHeight;
+                _controlsRoot.offsetMin = new Vector2(contentPadding, controlsBottom);
+                _controlsRoot.offsetMax = new Vector2(-contentPadding,
+                    controlsBottom + controlHeight);
+            }
             _panel.SetActive(true);
         }
 
         /// <summary>
-        /// Показывает значки клавиш и подписи из строк управления, сохраняя текст при отсутствии спрайта.
+        /// Распознаёт клавиши с разными тире и ставит подпись рядом с видимой иконкой.
         /// </summary>
         private void UpdateControlRows(string[] lines)
         {
@@ -294,14 +319,27 @@ namespace Game.UI
 
                 string line = lines[index].Trim();
                 int separator = line.IndexOf('—');
+                if (separator < 0)
+                {
+                    separator = line.IndexOf('–');
+                }
+                if (separator < 0)
+                {
+                    separator = line.IndexOf('-');
+                }
                 string key = separator >= 0 ? line.Substring(0, separator).Trim() : line;
                 Sprite icon = theme != null ? theme.GetControlIcon(key) : null;
                 Image image = _controlIcons[index];
                 image.sprite = icon;
                 image.gameObject.SetActive(icon != null);
+                float iconHeight = Mathf.Clamp(controlIconSize.y, 1f, controlRowHeight);
+                float iconWidth = icon != null && icon.rect.height > 0f
+                    ? Mathf.Min(Mathf.Max(1f, controlIconSize.x),
+                        iconHeight * icon.rect.width / icon.rect.height)
+                    : 0f;
                 image.rectTransform.sizeDelta = new Vector2(
-                    Mathf.Max(1f, controlIconSize.x),
-                    Mathf.Clamp(controlIconSize.y, 1f, controlRowHeight));
+                    iconWidth,
+                    iconHeight);
 
                 TMP_Text label = _controlLabels[index];
                 label.text = icon != null && separator >= 0
@@ -319,7 +357,7 @@ namespace Game.UI
                 }
 
                 label.rectTransform.offsetMin = new Vector2(
-                    icon != null ? Mathf.Max(1f, controlIconSize.x) + controlTextGap : 0f,
+                    icon != null ? iconWidth + controlTextGap : 0f,
                     0f);
                 _controlRows[index].sizeDelta = new Vector2(0f, controlRowHeight);
                 _controlRows[index].anchoredPosition =

@@ -40,7 +40,7 @@ namespace Game.Tutorial
         }
 
         /// <summary>
-        /// Подключает события и доставляет письмо, если задание почты уже активно.
+        /// Подключает события и доставляет письмо, если задание почты есть в активной группе.
         /// </summary>
         private void OnEnable()
         {
@@ -85,7 +85,7 @@ namespace Game.Tutorial
         }
 
         /// <summary>
-        /// Доставляет письмо при переходе к почте и сверяет новое задание с состоянием учебного письма.
+        /// Проверяет доступность письма после обновления активной группы.
         /// </summary>
         private void OnCurrentTaskChanged(
             TutorialChapterDefinition chapter,
@@ -129,13 +129,13 @@ namespace Game.Tutorial
         }
 
         /// <summary>
-        /// Воспроизводит доставку один раз, когда игрок уже собрал цветную шерсть.
+        /// Доставляет письмо один раз, когда открывается группа с почтовым заданием.
         /// </summary>
         private void TryDeliverLetterForCurrentTask()
         {
             if (_letterDelivered || mailbox == null || letter == null ||
                 tutorialController == null || !tutorialController.IsRunning ||
-                !IsMailboxTask(tutorialController.CurrentTask))
+                !tutorialController.HasActiveCondition(TutorialConditionType.MailboxOpened))
             {
                 return;
             }
@@ -154,28 +154,6 @@ namespace Game.Tutorial
                 tutorialController.ReportProgress(
                     TutorialConditionType.MailboxOpened);
             }
-        }
-
-        /// <summary>
-        /// Проверяет, ожидает ли активное задание открытия почтового ящика.
-        /// </summary>
-        private static bool IsMailboxTask(TutorialTaskDefinition task)
-        {
-            if (task == null)
-            {
-                return false;
-            }
-
-            foreach (TutorialConditionDefinition condition in task.Conditions)
-            {
-                if (condition != null &&
-                    condition.ConditionType == TutorialConditionType.MailboxOpened)
-                {
-                    return true;
-                }
-            }
-
-            return false;
         }
     }
 }

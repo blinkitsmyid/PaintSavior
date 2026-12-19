@@ -101,7 +101,7 @@ namespace Game.Tutorial
         [SerializeField, TextArea(1, 5)] private string controlsText;
         public bool LargePanel => largePanel;
         public string ControlsText => controlsText;
-        [Tooltip("Время до автоматического скрытия сообщения; ноль оставляет подсказку видимой до следующего события.")]
+        [Tooltip("Интервал до следующего сообщения, если их несколько. Последнее сообщение остаётся до смены задания.")]
         [SerializeField, Min(0f)] private float visibleDuration = 5f;
 
         /// <summary>
@@ -130,7 +130,7 @@ namespace Game.Tutorial
         public Sprite Illustration => illustration;
 
         /// <summary>
-        /// Возвращает время отображения сообщения или ноль для показа до следующего события.
+        /// Возвращает интервал до следующего сообщения; последнее остаётся до смены задания.
         /// </summary>
         public float VisibleDuration => Mathf.Max(0f, visibleDuration);
     }
