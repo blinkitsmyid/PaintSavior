@@ -2016,8 +2016,8 @@ Transform:
   m_GameObject: {fileID: 403826613739492894}
   serializedVersion: 2
   m_LocalRotation: {x: 0.0006051522, y: 0.5678829, z: -0.004131886, w: 0.8230988}
-  m_LocalPosition: {x: 73.66153, y: -63.3885, z: 57.135067}
-  m_LocalScale: {x: 15615.3955, y: 20802.807, z: 16109.971}
+  m_LocalPosition: {x: 82.56874, y: -64.79795, z: 45.880146}
+  m_LocalScale: {x: 11049.454, y: 14720.066, z: 11399.415}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
@@ -32942,11 +32942,10 @@ Transform:
   m_GameObject: {fileID: 8107482929745473988}
   serializedVersion: 2
   m_LocalRotation: {x: 0.00593194, y: 0.8873461, z: -0.0073638535, w: -0.46100718}
-  m_LocalPosition: {x: -176.46669, y: -15.665683, z: 39.59288}
-  m_LocalScale: {x: 18.66, y: 18.66, z: 18.660002}
+  m_LocalPosition: {x: -167.11487, y: -18.48468, z: 29.33815}
+  m_LocalScale: {x: 13.203815, y: 13.203815, z: 13.203817}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 878762940503203111}
+  m_Children: [{fileID: 878762940503203111}]
   m_Father: {fileID: 6563140933575465388}
   m_LocalEulerAnglesHint: {x: 0.435, y: 234.91101, z: 0.992}
 --- !u!33 &7120217468903366175
@@ -33106,7 +33105,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f2a8c7e1d4b49a6b3c0e9f2d7a5b1c8, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Paint.SurfacePaintReceiver
   blobPrefab: {fileID: 6485457838277452250, guid: d257c7e54b7f22c4f95cab5f25220c14, type: 3}
   blobParent: {fileID: 0}
