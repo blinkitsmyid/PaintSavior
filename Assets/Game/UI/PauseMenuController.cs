@@ -26,6 +26,20 @@ namespace Game.UI
         [SerializeField] private string continueLabel = "Продолжить";
         [SerializeField] private string exitLabel = "Выход";
 
+        [Header("Text Layout")]
+        [SerializeField, Min(1f)] private float titleFontSize = 54f;
+        [SerializeField] private Vector2 titlePosition = new Vector2(0f, -62f);
+        [SerializeField, Min(1f)] private float subtitleFontSize = 27f;
+        [SerializeField] private Vector2 subtitlePosition = new Vector2(0f, -132f);
+
+        [Header("Button Layout")]
+        [SerializeField, Min(1f)] private float continueButtonFontSize = 28f;
+        [SerializeField] private Vector2 continueButtonSize = new Vector2(320f, 58f);
+        [SerializeField] private Vector2 continueButtonPosition = new Vector2(0f, -220f);
+        [SerializeField, Min(1f)] private float exitButtonFontSize = 28f;
+        [SerializeField] private Vector2 exitButtonSize = new Vector2(320f, 58f);
+        [SerializeField] private Vector2 exitButtonPosition = new Vector2(0f, -300f);
+
         private GameObject _pauseOverlay;
         private bool[] _inputWasEnabled;
         private bool _isPaused;
@@ -204,12 +218,12 @@ namespace Game.UI
                 "PauseTitle",
                 card.transform,
                 title,
-                54f,
+                titleFontSize,
                 FontStyles.Bold,
                 textColor,
                 new Vector2(0.5f, 1f),
                 new Vector2(0.5f, 1f),
-                new Vector2(0f, -62f),
+                titlePosition,
                 new Vector2(440f, 70f)
             );
 
@@ -217,12 +231,12 @@ namespace Game.UI
                 "PauseSubtitle",
                 card.transform,
                 subtitle,
-                27f,
+                subtitleFontSize,
                 FontStyles.Normal,
                 textColor,
                 new Vector2(0.5f, 1f),
                 new Vector2(0.5f, 1f),
-                new Vector2(0f, -132f),
+                subtitlePosition,
                 new Vector2(440f, 48f)
             );
 
@@ -230,7 +244,9 @@ namespace Game.UI
                 "ContinueButton",
                 card.transform,
                 continueLabel,
-                new Vector2(0f, -220f),
+                continueButtonFontSize,
+                continueButtonPosition,
+                continueButtonSize,
                 ResumeGame
             );
 
@@ -238,7 +254,9 @@ namespace Game.UI
                 "ExitButton",
                 card.transform,
                 exitLabel,
-                new Vector2(0f, -300f),
+                exitButtonFontSize,
+                exitButtonPosition,
+                exitButtonSize,
                 ExitGame
             );
         }
@@ -261,7 +279,9 @@ namespace Game.UI
             string objectName,
             Transform parent,
             string label,
+            float fontSize,
             Vector2 anchoredPosition,
+            Vector2 size,
             Action onClick)
         {
             GameObject buttonObject = new GameObject(
@@ -278,7 +298,7 @@ namespace Game.UI
             rectTransform.anchorMin = new Vector2(0.5f, 1f);
             rectTransform.anchorMax = new Vector2(0.5f, 1f);
             rectTransform.anchoredPosition = anchoredPosition;
-            rectTransform.sizeDelta = new Vector2(320f, 58f);
+            rectTransform.sizeDelta = size;
 
             Image image = buttonObject.GetComponent<Image>();
             ApplySprite(image, buttonBackground);
@@ -298,7 +318,7 @@ namespace Game.UI
                 "Label",
                 buttonObject.transform,
                 label,
-                28f,
+                fontSize,
                 FontStyles.Bold,
                 textColor,
                 Vector2.zero,

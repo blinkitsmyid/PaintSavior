@@ -81,7 +81,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Sheep.AI.SheepNeedPoint
   needType: 1
   interactionPoint: {fileID: 1029376184639133495}
-  interactionPoints: []
+  interactionPoints:
+  - {fileID: 606859337357342760}
+  - {fileID: 7463619026696764503}
   minimumSlotSpacing: 1.2
   departureDistance: 1.5
   departureTimeout: 4
@@ -182,37 +184,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 76959634740765073, guid: 332521967cc64cdbb3ca4c09d2c79063, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2006726808936164345}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 332521967cc64cdbb3ca4c09d2c79063, type: 3}
---- !u!1 &80304883298190662 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 76959634740765073, guid: 332521967cc64cdbb3ca4c09d2c79063, type: 3}
-  m_PrefabInstance: {fileID: 3420292381910231}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &2006726808936164345
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 80304883298190662}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.03998049, y: 0.0063867215, z: 0.0369336}
-  m_Center: {x: 0.000000014901161, y: 0, z: 0}
 --- !u!4 &8296651662287545557 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8300000000000000002, guid: 332521967cc64cdbb3ca4c09d2c79063, type: 3}

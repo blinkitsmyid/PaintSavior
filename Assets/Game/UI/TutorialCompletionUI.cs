@@ -31,6 +31,8 @@ namespace Game.UI
         [SerializeField] private Color textColor = new Color(0.3f, 0.18f, 0.1f);
         [SerializeField, Min(1f)] private float messageFontSize = 30f;
         [SerializeField, Min(1f)] private float buttonFontSize = 23f;
+        [SerializeField] private bool messageBold;
+        [SerializeField] private bool buttonTextBold;
 
         [Header("Message Layout")]
         [SerializeField] private Vector2 messagePosition = new Vector2(0f, 85f);
@@ -231,7 +233,7 @@ namespace Game.UI
             Image panel = CreateImage("CompletionPanel", shade.transform, panelBackground, panelColor);
             panel.rectTransform.sizeDelta = panelSize;
             CreateLabel(panel.transform, message, new Vector2(panelSize.x - 70f, 130f),
-                messagePosition, messageFontSize);
+                messagePosition, messageFontSize, messageBold);
             Button resume = CreateButton(panel.transform, continueText,
                 continueButtonSize, continueButtonPosition);
             resume.onClick.AddListener(ContinuePlaying);
@@ -257,9 +259,10 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Создаёт читаемый текст, не перехватывающий нажатия на кнопки.
+        /// Создаёт текст с выбранной жирностью, не перехватывающий нажатия на кнопки.
         /// </summary>
-        private void CreateLabel(Transform parent, string text, Vector2 size, Vector2 position, float sizeOfFont)
+        private void CreateLabel(Transform parent, string text, Vector2 size, Vector2 position,
+            float sizeOfFont, bool bold)
         {
             GameObject obj = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
             obj.transform.SetParent(parent, false);
@@ -268,6 +271,7 @@ namespace Game.UI
             label.rectTransform.anchoredPosition = position;
             label.font = font != null ? font : TMP_Settings.defaultFontAsset;
             label.fontSize = sizeOfFont;
+            label.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
             label.text = text;
             label.color = textColor;
             label.alignment = TextAlignmentOptions.Center;
@@ -288,7 +292,8 @@ namespace Game.UI
             if (buttonBackground != null) background.color = Color.white;
             background.rectTransform.sizeDelta = size;
             background.rectTransform.anchoredPosition = position;
-            CreateLabel(background.transform, text, size - new Vector2(20f, 6f), Vector2.zero, buttonFontSize);
+            CreateLabel(background.transform, text, size - new Vector2(20f, 6f), Vector2.zero,
+                buttonFontSize, buttonTextBold);
             Button button = background.gameObject.AddComponent<Button>();
             button.targetGraphic = background;
             return button;

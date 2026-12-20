@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WoolItem
   m_EditorClassIdentifier: Assembly-CSharp::Game.Items.ItemDefinition
   itemId: wool
-  displayName: Wool
+  displayName: "\u0428\u0435\u0440\u0441\u0442\u044C"
   icon: {fileID: 0}
   category: 1
   maxStack: 99

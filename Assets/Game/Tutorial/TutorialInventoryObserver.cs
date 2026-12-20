@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 
 using Game.Items;
@@ -26,6 +27,8 @@ namespace Game.Tutorial
         private readonly Dictionary<ItemDefinition, Dictionary<Color32, int>>
             _amountByItemAndColor =
                 new Dictionary<ItemDefinition, Dictionary<Color32, int>>();
+        private int _pendingWoolPickups;
+        private Coroutine _pendingWoolRoutine;
 
         /// <summary>
         /// Находит ссылки на компоненты игрока, если они находятся на том же объекте.
@@ -44,7 +47,7 @@ namespace Game.Tutorial
         }
 
         /// <summary>
-        /// Находит инвентарь игрока, подключается к его событиям и передаёт начальные остатки.
+        /// Подключает события инвентаря и обучения, затем передаёт доступный прогресс.
         /// </summary>
         private void OnEnable()
         {
@@ -68,14 +71,27 @@ namespace Game.Tutorial
 
             inventory.ItemPickedUp += OnItemPickedUp;
             inventory.ItemAmountChanged += OnItemAmountChanged;
+            tutorialController.CurrentTaskChanged += OnCurrentTaskChanged;
             ReportInitialAmounts();
+            SchedulePendingWoolReport();
         }
 
         /// <summary>
-        /// Отписывается от событий инвентаря при выключении обучения.
+        /// Отписывается от событий и останавливает отложенный зачёт при выключении обучения.
         /// </summary>
         private void OnDisable()
         {
+            if (tutorialController != null)
+            {
+                tutorialController.CurrentTaskChanged -= OnCurrentTaskChanged;
+            }
+
+            if (_pendingWoolRoutine != null)
+            {
+                StopCoroutine(_pendingWoolRoutine);
+                _pendingWoolRoutine = null;
+            }
+
             if (inventory == null)
             {
                 return;
@@ -86,7 +102,7 @@ namespace Game.Tutorial
         }
 
         /// <summary>
-        /// Передаёт событие успешного подбора ягод или назначенного предмета шерсти.
+        /// Передаёт подбор ягод и сохраняет ранний подбор шерсти до открытия её задания.
         /// </summary>
         private void OnItemPickedUp(
             ItemDefinition item,
@@ -109,12 +125,66 @@ namespace Game.Tutorial
 
             if (item == woolItem)
             {
-                tutorialController.ReportProgress(
-                    TutorialConditionType.WoolPickedUp,
-                    amount,
-                    item
-                );
+                if (tutorialController.HasActiveCondition(TutorialConditionType.WoolPickedUp))
+                {
+                    int amountToReport = amount + _pendingWoolPickups;
+                    _pendingWoolPickups = 0;
+                    tutorialController.ReportProgress(
+                        TutorialConditionType.WoolPickedUp,
+                        amountToReport,
+                        item
+                    );
+                }
+                else
+                {
+                    _pendingWoolPickups += amount;
+                }
             }
+        }
+
+        /// <summary>
+        /// Проверяет, можно ли зачесть шерсть, подобранную до открытия её группы заданий.
+        /// </summary>
+        private void OnCurrentTaskChanged(
+            TutorialChapterDefinition chapter,
+            TutorialTaskDefinition task)
+        {
+            SchedulePendingWoolReport();
+        }
+
+        /// <summary>
+        /// Откладывает зачёт раннего подбора до завершения уведомлений о смене задания.
+        /// </summary>
+        private void SchedulePendingWoolReport()
+        {
+            if (_pendingWoolPickups > 0 && _pendingWoolRoutine == null &&
+                tutorialController.HasActiveCondition(TutorialConditionType.WoolPickedUp))
+            {
+                _pendingWoolRoutine = StartCoroutine(ReportPendingWoolNextFrame());
+            }
+        }
+
+        /// <summary>
+        /// Передаёт накопленный подбор новой группе после завершения текущего перехода.
+        /// </summary>
+        private IEnumerator ReportPendingWoolNextFrame()
+        {
+            yield return null;
+            _pendingWoolRoutine = null;
+
+            if (_pendingWoolPickups <= 0 ||
+                !tutorialController.HasActiveCondition(TutorialConditionType.WoolPickedUp))
+            {
+                yield break;
+            }
+
+            int amountToReport = _pendingWoolPickups;
+            _pendingWoolPickups = 0;
+            tutorialController.ReportProgress(
+                TutorialConditionType.WoolPickedUp,
+                amountToReport,
+                woolItem
+            );
         }
 
         /// <summary>

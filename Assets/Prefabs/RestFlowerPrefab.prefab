@@ -81,7 +81,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Sheep.AI.SheepNeedPoint
   needType: 2
   interactionPoint: {fileID: 2129050771286131425}
-  interactionPoints: []
+  interactionPoints:
+  - {fileID: 3349134851718164275}
+  - {fileID: 3542943829788775045}
+  - {fileID: 2129050771286131425}
   minimumSlotSpacing: 1.2
   departureDistance: 1.5
   departureTimeout: 4

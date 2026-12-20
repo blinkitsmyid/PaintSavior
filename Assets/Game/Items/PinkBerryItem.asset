@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PinkBerryItem
   m_EditorClassIdentifier: Assembly-CSharp::Game.Items.ItemDefinition
   itemId: berry_pink
-  displayName: Pink Berry
+  displayName: "\u042F\u0433\u043E\u0434\u0430"
   icon: {fileID: 21300000, guid: 886a62e143ec57e47b749e32bd2c28b6, type: 3}
   category: 0
   maxStack: 10

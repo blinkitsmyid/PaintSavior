@@ -16,8 +16,8 @@ MonoBehaviour:
   bodySource: {fileID: 11400000, guid: 3eacf1e5748793546b93d926e33883ec, type: 2}
   textColor: {r: 0.48235294, g: 0.10588235, b: 0.09019608, a: 1}
   tasks: {fileID: 21300000, guid: f7658b23788a6d84a877355235054a2e, type: 3}
-  hintLarge: {fileID: 21300000, guid: 53536a0559755a64abe13bfacc6c1f22, type: 3}
-  hintSmall: {fileID: 21300000, guid: 29658159c03fd8143b4d18c80d6ff61c, type: 3}
+  hintLarge: {fileID: 21300000, guid: b53317c035e7c3e46ba7be223a8a418e, type: 3}
+  hintSmall: {fileID: 21300000, guid: b544f7e943ab1444ebf0257ee2fcb05c, type: 3}
   crafting: {fileID: 21300000, guid: f69a05306c34ddf41855d358b5e2c0cc, type: 3}
   confirmation: {fileID: 21300000, guid: f21520143062a7b429e6bebe39a017df, type: 3}
   mailList: {fileID: 21300000, guid: 29c5f16f68f31e146a2def9452f0b8ed, type: 3}
