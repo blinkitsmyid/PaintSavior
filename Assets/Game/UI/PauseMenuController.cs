@@ -18,17 +18,12 @@ namespace Game.UI
 
         [Header("Text")]
         [SerializeField] private TMP_FontAsset fontAsset;
+        [SerializeField] private Sprite panelBackground;
+        [SerializeField] private Sprite buttonBackground;
         [SerializeField] private string title = "Пауза";
         [SerializeField] private string subtitle = "Игра приостановлена";
         [SerializeField] private string continueLabel = "Продолжить";
         [SerializeField] private string exitLabel = "Выход";
-
-        [Header("Colors")]
-        [SerializeField] private Color overlayColor = new(0f, 0f, 0f, 0.62f);
-        [SerializeField] private Color panelColor = new(0.98f, 0.92f, 0.82f, 1f);
-        [SerializeField] private Color textColor = new(0.30f, 0.20f, 0.15f, 1f);
-        [SerializeField] private Color continueButtonColor = new(0.38f, 0.58f, 0.28f, 1f);
-        [SerializeField] private Color exitButtonColor = new(0.76f, 0.36f, 0.27f, 1f);
 
         private GameObject _pauseOverlay;
         private bool[] _inputWasEnabled;
@@ -176,12 +171,13 @@ namespace Game.UI
             _pauseOverlay = CreateImage(
                 "PauseOverlay",
                 canvasObject.transform,
-                overlayColor,
+                new Color(0f, 0f, 0f, 0.62f),
                 Vector2.zero,
                 Vector2.one,
                 Vector2.zero,
                 Vector2.zero
             );
+            _pauseOverlay.GetComponent<Image>().raycastTarget = true;
 
             CreatePauseCard(_pauseOverlay.transform);
             _pauseOverlay.SetActive(false);
@@ -195,12 +191,13 @@ namespace Game.UI
             GameObject card = CreateImage(
                 "PauseCard",
                 overlay,
-                panelColor,
+                Color.white,
                 new Vector2(0.5f, 0.5f),
                 new Vector2(0.5f, 0.5f),
                 Vector2.zero,
                 new Vector2(500f, 390f)
             );
+            ApplySprite(card.GetComponent<Image>(), panelBackground);
 
             CreateText(
                 "PauseTitle",
@@ -208,7 +205,7 @@ namespace Game.UI
                 title,
                 54f,
                 FontStyles.Bold,
-                textColor,
+                new Color(0.30f, 0.20f, 0.15f, 1f),
                 new Vector2(0.5f, 1f),
                 new Vector2(0.5f, 1f),
                 new Vector2(0f, -62f),
@@ -221,7 +218,7 @@ namespace Game.UI
                 subtitle,
                 27f,
                 FontStyles.Normal,
-                textColor,
+                new Color(0.30f, 0.20f, 0.15f, 1f),
                 new Vector2(0.5f, 1f),
                 new Vector2(0.5f, 1f),
                 new Vector2(0f, -132f),
@@ -232,7 +229,6 @@ namespace Game.UI
                 "ContinueButton",
                 card.transform,
                 continueLabel,
-                continueButtonColor,
                 new Vector2(0f, -220f),
                 ResumeGame
             );
@@ -241,14 +237,78 @@ namespace Game.UI
                 "ExitButton",
                 card.transform,
                 exitLabel,
-                exitButtonColor,
                 new Vector2(0f, -300f),
                 ExitGame
             );
         }
 
         /// <summary>
-        /// Создаёт цветную UI-плашку с заданными anchors и размерами.
+        /// Назначает спрайт фону панели и использует sliced-режим для рамки с границами.
+        /// </summary>
+        private static void ApplySprite(Image image, Sprite sprite)
+        {
+            if (sprite == null) return;
+            image.sprite = sprite;
+            image.color = Color.white;
+            image.type = sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+        }
+
+        /// <summary>
+        /// Создаёт кнопку меню с общей фоновой картинкой, подписью и действием.
+        /// </summary>
+        private void CreateButton(
+            string objectName,
+            Transform parent,
+            string label,
+            Vector2 anchoredPosition,
+            Action onClick)
+        {
+            GameObject buttonObject = new GameObject(
+                objectName,
+                typeof(RectTransform),
+                typeof(CanvasRenderer),
+                typeof(Image),
+                typeof(Button)
+            );
+
+            buttonObject.transform.SetParent(parent, false);
+
+            RectTransform rectTransform = buttonObject.GetComponent<RectTransform>();
+            rectTransform.anchorMin = new Vector2(0.5f, 1f);
+            rectTransform.anchorMax = new Vector2(0.5f, 1f);
+            rectTransform.anchoredPosition = anchoredPosition;
+            rectTransform.sizeDelta = new Vector2(320f, 58f);
+
+            Image image = buttonObject.GetComponent<Image>();
+            ApplySprite(image, buttonBackground);
+
+            Button button = buttonObject.GetComponent<Button>();
+            button.targetGraphic = image;
+            button.onClick.AddListener(() => onClick?.Invoke());
+
+            ColorBlock colors = button.colors;
+            colors.normalColor = Color.white;
+            colors.highlightedColor = new Color(0.88f, 0.88f, 0.88f, 1f);
+            colors.pressedColor = new Color(0.76f, 0.76f, 0.76f, 1f);
+            colors.selectedColor = colors.highlightedColor;
+            button.colors = colors;
+
+            CreateText(
+                "Label",
+                buttonObject.transform,
+                label,
+                28f,
+                FontStyles.Bold,
+                new Color(0.30f, 0.20f, 0.15f, 1f),
+                Vector2.zero,
+                Vector2.one,
+                Vector2.zero,
+                Vector2.zero
+            );
+        }
+
+        /// <summary>
+        /// Создаёт UI-изображение с заданным цветом и положением.
         /// </summary>
         private GameObject CreateImage(
             string objectName,
@@ -260,24 +320,14 @@ namespace Game.UI
             Vector2 size)
         {
             GameObject imageObject = new GameObject(
-                objectName,
-                typeof(RectTransform),
-                typeof(CanvasRenderer),
-                typeof(Image)
-            );
-
+                objectName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             imageObject.transform.SetParent(parent, false);
-
-            RectTransform rectTransform =
-                imageObject.GetComponent<RectTransform>();
+            RectTransform rectTransform = imageObject.GetComponent<RectTransform>();
             rectTransform.anchorMin = anchorMin;
             rectTransform.anchorMax = anchorMax;
             rectTransform.anchoredPosition = anchoredPosition;
             rectTransform.sizeDelta = size;
-
-            Image image = imageObject.GetComponent<Image>();
-            image.color = color;
-
+            imageObject.GetComponent<Image>().color = color;
             return imageObject;
         }
 
@@ -324,61 +374,6 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Создаёт кнопку меню с цветом, подписью и обработчиком нажатия.
-        /// </summary>
-        private void CreateButton(
-            string objectName,
-            Transform parent,
-            string label,
-            Color color,
-            Vector2 anchoredPosition,
-            Action onClick)
-        {
-            GameObject buttonObject = new GameObject(
-                objectName,
-                typeof(RectTransform),
-                typeof(CanvasRenderer),
-                typeof(Image),
-                typeof(Button)
-            );
-
-            buttonObject.transform.SetParent(parent, false);
-
-            RectTransform rectTransform =
-                buttonObject.GetComponent<RectTransform>();
-            rectTransform.anchorMin = new Vector2(0.5f, 1f);
-            rectTransform.anchorMax = new Vector2(0.5f, 1f);
-            rectTransform.anchoredPosition = anchoredPosition;
-            rectTransform.sizeDelta = new Vector2(320f, 58f);
-
-            Image image = buttonObject.GetComponent<Image>();
-            image.color = color;
-
-            Button button = buttonObject.GetComponent<Button>();
-            button.targetGraphic = image;
-            button.onClick.AddListener(() => onClick?.Invoke());
-
-            ColorBlock colors = button.colors;
-            colors.normalColor = color;
-            colors.highlightedColor = Color.Lerp(color, Color.white, 0.16f);
-            colors.pressedColor = Color.Lerp(color, Color.black, 0.14f);
-            colors.selectedColor = colors.highlightedColor;
-            button.colors = colors;
-
-            CreateText(
-                "Label",
-                buttonObject.transform,
-                label,
-                28f,
-                FontStyles.Bold,
-                Color.white,
-                Vector2.zero,
-                Vector2.one,
-                Vector2.zero,
-                Vector2.zero
-            );
-        }
-
         /// <summary>
         /// Скрывает меню и возвращает игровое управление.
         /// </summary>

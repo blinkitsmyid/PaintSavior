@@ -79,9 +79,9 @@ namespace Game.Items
         }
 
         /// <summary>
-        /// Добавляет новое письмо и воспроизводит звук доставки через аудиосервис.
+        /// Добавляет новое письмо и при необходимости воспроизводит звук его доставки.
         /// </summary>
-        public bool Receive(MailLetter letter)
+        public bool Receive(MailLetter letter, bool playNotificationSound = true)
         {
             if (letter == null)
             {
@@ -90,7 +90,7 @@ namespace Game.Items
 
             _letters.Add(new Entry(letter));
             MailChanged?.Invoke();
-            if (audioService != null)
+            if (playNotificationSound && audioService != null)
             {
                 audioService.TryPlay(mailReceivedCue, transform.position);
             }

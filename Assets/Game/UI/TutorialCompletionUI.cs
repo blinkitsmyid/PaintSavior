@@ -32,6 +32,12 @@ namespace Game.UI
         [SerializeField, Min(1f)] private float messageFontSize = 30f;
         [SerializeField, Min(1f)] private float buttonFontSize = 23f;
 
+        [Header("Button Layout")]
+        [SerializeField] private Vector2 continueButtonSize = new Vector2(540f, 58f);
+        [SerializeField] private Vector2 continueButtonPosition = new Vector2(0f, -35f);
+        [SerializeField] private Vector2 quitButtonSize = new Vector2(540f, 58f);
+        [SerializeField] private Vector2 quitButtonPosition = new Vector2(0f, -110f);
+
         [Header("References")]
         [SerializeField] private MailPanelUI mailPanel;
         [SerializeField] private CraftUI craftUI;
@@ -223,9 +229,11 @@ namespace Game.UI
             panel.rectTransform.sizeDelta = panelSize;
             CreateLabel(panel.transform, message, new Vector2(panelSize.x - 70f, 130f),
                 new Vector2(0f, 85f), messageFontSize);
-            Button resume = CreateButton(panel.transform, continueText, new Vector2(0f, -35f));
+            Button resume = CreateButton(panel.transform, continueText,
+                continueButtonSize, continueButtonPosition);
             resume.onClick.AddListener(ContinuePlaying);
-            Button quit = CreateButton(panel.transform, quitText, new Vector2(0f, -110f));
+            Button quit = CreateButton(panel.transform, quitText,
+                quitButtonSize, quitButtonPosition);
             quit.onClick.AddListener(QuitGame);
         }
 
@@ -267,9 +275,12 @@ namespace Game.UI
         /// <summary>
         /// Создаёт кнопку с подписью в центре финальной панели.
         /// </summary>
-        private Button CreateButton(Transform parent, string text, Vector2 position)
+        private Button CreateButton(
+            Transform parent,
+            string text,
+            Vector2 size,
+            Vector2 position)
         {
-            Vector2 size = new Vector2(panelSize.x - 120f, 58f);
             Image background = CreateImage(text, parent, buttonBackground, new Color(0.9f, 0.9f, 0.9f));
             if (buttonBackground != null) background.color = Color.white;
             background.rectTransform.sizeDelta = size;

@@ -3683,15 +3683,12 @@ MonoBehaviour:
   - {fileID: 7175379590648416848}
   - {fileID: 4974927355073286569}
   fontAsset: {fileID: 11400000, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
+  panelBackground: {fileID: 21300000, guid: f21520143062a7b429e6bebe39a017df, type: 3}
+  buttonBackground: {fileID: 21300000, guid: a0bad8d05b02adf4785cf5ace7269717, type: 3}
   title: "\u041F\u0430\u0443\u0437\u0430"
   subtitle: "\u0418\u0433\u0440\u0430 \u043F\u0440\u0438\u043E\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0430"
   continueLabel: "\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C"
   exitLabel: "\u0412\u044B\u0445\u043E\u0434"
-  overlayColor: {r: 0, g: 0, b: 0, a: 0.62}
-  panelColor: {r: 0.98, g: 0.92, b: 0.82, a: 1}
-  textColor: {r: 0.3, g: 0.2, b: 0.15, a: 1}
-  continueButtonColor: {r: 0.38, g: 0.58, b: 0.28, a: 1}
-  exitButtonColor: {r: 0.76, g: 0.36, b: 0.27, a: 1}
 --- !u!1 &5731585933041784819
 GameObject:
   m_ObjectHideFlags: 0

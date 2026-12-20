@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Game.Audio;
 using Game.Tutorial;
 using TMPro;
 using UnityEngine;
@@ -16,6 +17,7 @@ namespace Game.UI
     {
         [Header("Tutorial")]
         [SerializeField] private TutorialController tutorialController;
+        [SerializeField] private AudioService audioService;
 
         [Header("Appearance")]
         [SerializeField] private GameUITheme theme;
@@ -73,6 +75,10 @@ namespace Game.UI
             if (tutorialController == null)
             {
                 tutorialController = GetComponentInParent<TutorialController>();
+            }
+            if (audioService == null)
+            {
+                audioService = FindFirstObjectByType<AudioService>();
             }
 
             BuildPanel();
@@ -195,13 +201,25 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Последовательно показывает сообщения и оставляет последнее до смены задания.
+        /// Проигрывает настроенный сигнал перед подсказкой и оставляет последнее сообщение до смены задания.
         /// </summary>
         private IEnumerator DisplayHints()
         {
             while (_pendingHints.Count > 0)
             {
                 TutorialHintDefinition hint = _pendingHints.Dequeue();
+                if (hint.Sound != null && hint.DelayBeforeSound > 0f)
+                {
+                    yield return new WaitForSecondsRealtime(hint.DelayBeforeSound);
+                }
+
+                bool soundStarted = hint.Sound != null && audioService != null &&
+                    audioService.TryPlay(hint.Sound, Vector3.zero);
+                if (soundStarted && hint.DelayAfterSound > 0f)
+                {
+                    yield return new WaitForSecondsRealtime(hint.DelayAfterSound);
+                }
+
                 ShowHint(hint);
 
                 if (hint.VisibleDuration <= 0f)

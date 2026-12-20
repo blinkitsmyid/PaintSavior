@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MailLetter
   m_EditorClassIdentifier: Assembly-CSharp::Game.Items.MailLetter
   senderName: "\u041F\u0430\u043F\u0430"
-  senderPortrait: {fileID: 21300000, guid: 917c9129861099846a584478e170c619, type: 3}
+  senderPortrait: {fileID: 21300000, guid: 244c46e942a1a99409b0a5c346218bed, type: 3}
   message: "\u0414\u043E\u0440\u043E\u0433\u043E\u0439 \u0441\u044B\u043D,\n\u043E\u0447\u0435\u043D\u044C
     \u043F\u043E \u0442\u0435\u0431\u0435 \u0441\u043A\u0443\u0447\u0430\u0435\u043C,
     \u0442\u0430\u043A \u043D\u0435 \u0445\u0432\u0430\u0442\u0430\u0435\u0442 \u0445\u043E\u0442\u044F

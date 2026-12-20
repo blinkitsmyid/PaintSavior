@@ -57,7 +57,6 @@ namespace Game.UI
         [SerializeField] private Vector2 sketchPreviewSize = new Vector2(140, 140);
         [SerializeField, Min(0f)] private float sketchTextGap = 12f;
         [SerializeField, Min(0f)] private float sketchTopOffset = 120f;
-        [SerializeField] private float sketchRightInset;
 
         [Header("Buttons Layout")]
         [SerializeField] private Vector2 claimPosition = new Vector2(65, -225);
@@ -443,7 +442,7 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Распределяет текст вокруг портрета и эскиза, сохраняя продолжение в прокручиваемой области.
+        /// Показывает текст одним цельным блоком, а эскиз размещает под ним по центру.
         /// </summary>
         private void SetMessage(string text, Sprite sketch)
         {
@@ -453,87 +452,29 @@ namespace Game.UI
             float sketchWidth = hasSketch ? Mathf.Min(sketchPreviewSize.x, width) : 0f;
             float gap = Mathf.Max(0f, sketchTextGap);
             float topHeight = hasSketch ? Mathf.Max(0f, sketchTopOffset) : 0f;
-            float portraitHeight = 0f;
-            float portraitTextWidth = width;
-            if (_view == View.Letter && _selected?.Letter.SenderPortrait != null)
-            {
-                float portraitLeft = portraitPosition.x - portraitFrameSize.x * 0.5f;
-                float messageLeft = messagePosition.x - messageSize.x * 0.5f;
-                portraitTextWidth = Mathf.Clamp(portraitLeft - messageLeft - gap, 1f, width);
-                if (portraitTextWidth < width)
-                {
-                    float messageTop = messagePosition.y + messageSize.y * 0.5f;
-                    float portraitBottom = portraitPosition.y - portraitFrameSize.y * 0.5f;
-                    portraitHeight = Mathf.Clamp(messageTop - portraitBottom + gap, 0f, messageSize.y);
-                }
-            }
-            if (hasSketch) portraitHeight = Mathf.Min(portraitHeight, topHeight);
-            else topHeight = portraitHeight;
-            float belowTop = hasSketch ? topHeight + sketchPreviewSize.y + gap : topHeight;
+            float textHeight = _messageBelow.GetPreferredValues(text, width, 10000f).y;
+            if (hasSketch && topHeight <= 0f) topHeight = textHeight + gap;
 
             _sketchIcon.sprite = sketch;
             _sketchIcon.gameObject.SetActive(hasSketch && _view == View.Letter);
             _sketchFrame.gameObject.SetActive(hasSketch && _view == View.Letter);
             RectTransform sketchRect = _sketchFrame;
             sketchRect.sizeDelta = new Vector2(sketchWidth, sketchPreviewSize.y);
-            float sketchLeft = width - sketchWidth - sketchRightInset;
+            float sketchLeft = (width - sketchWidth) * 0.5f;
             sketchRect.anchoredPosition = new Vector2(sketchLeft, -topHeight);
-            string remaining = text;
-            FillMessageRegion(_messageBesidePortrait, ref remaining, portraitTextWidth, portraitHeight, 0f);
-            FillMessageRegion(_messageAbove, ref remaining, width, topHeight - portraitHeight, portraitHeight);
-            float leftSpace = Mathf.Max(0f, sketchLeft - gap);
-            float rightSpace = Mathf.Max(0f, width - sketchLeft - sketchWidth - gap);
-            FillMessageRegion(_message, ref remaining, Mathf.Max(1f, Mathf.Max(leftSpace, rightSpace)),
-                hasSketch ? sketchPreviewSize.y : 0f, topHeight);
-            if (rightSpace > leftSpace)
-                _message.rectTransform.anchoredPosition = new Vector2(sketchLeft + sketchWidth + gap, -topHeight);
-            _messageBelow.text = remaining;
+            _message.gameObject.SetActive(false);
+            _messageAbove.gameObject.SetActive(false);
+            _messageBesidePortrait.gameObject.SetActive(false);
+            _messageBelow.gameObject.SetActive(true);
+            _messageBelow.text = text;
 
             RectTransform belowRect = _messageBelow.rectTransform;
             float belowHeight = _messageBelow.GetPreferredValues(_messageBelow.text, width, 10000f).y;
             belowRect.sizeDelta = new Vector2(width, belowHeight);
-            belowRect.anchoredPosition = new Vector2(0f, -belowTop);
+            belowRect.anchoredPosition = Vector2.zero;
             _messageContent.sizeDelta = new Vector2(-10f,
-                Mathf.Max(messageSize.y, belowTop + belowHeight));
+                Mathf.Max(messageSize.y, belowHeight + (hasSketch ? sketchPreviewSize.y + gap : 0f)));
             _messageScroll.verticalNormalizedPosition = 1f;
-        }
-
-        /// <summary>
-        /// Заполняет участок обтекания подходящей частью текста и оставляет остаток следующему участку.
-        /// </summary>
-        private void FillMessageRegion(TMP_Text label, ref string remaining, float width, float height, float top)
-        {
-            label.gameObject.SetActive(height > 0f);
-            label.text = string.Empty;
-            if (height <= 0f) return;
-            label.rectTransform.sizeDelta = new Vector2(width, height);
-            label.rectTransform.anchoredPosition = new Vector2(0f, -top);
-            int split = FindSideTextEnd(remaining, width, height);
-            label.text = remaining.Substring(0, split).TrimEnd(' ', '\t');
-            remaining = remaining.Substring(split).TrimStart(' ', '\t', '\r', '\n');
-        }
-
-        /// <summary>
-        /// Находит последнюю часть текста, которая помещается по высоте рядом с эскизом.
-        /// </summary>
-        private int FindSideTextEnd(string text, float width, float height)
-        {
-            int low = 0;
-            int high = text.Length;
-            while (low < high)
-            {
-                int middle = low + (high - low + 1) / 2;
-                float preferredHeight = _message.GetPreferredValues(text.Substring(0, middle), width, 10000f).y;
-                if (preferredHeight <= height) low = middle;
-                else high = middle - 1;
-            }
-
-            if (low == text.Length) return low;
-            for (int i = low; i > 0; i--)
-            {
-                if (char.IsWhiteSpace(text[i - 1])) return i;
-            }
-            return low;
         }
 
         /// <summary>

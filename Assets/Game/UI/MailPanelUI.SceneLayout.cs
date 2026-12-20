@@ -25,7 +25,6 @@ namespace Game.UI
             ReadRect(layout.sketchFrame, layout.messageScroll.content, out Vector2 sketchCenter, out sketchPreviewSize);
             Rect content = layout.messageScroll.content.rect;
             sketchTopOffset = Mathf.Max(0f, content.yMax - sketchCenter.y - sketchPreviewSize.y * 0.5f);
-            sketchRightInset = content.xMax - sketchCenter.x - sketchPreviewSize.x * 0.5f;
             senderFontSize = layout.sender.GetComponent<TMP_Text>().fontSize;
             messageFontSize = layout.bodySide.fontSize;
             messageAlignment = layout.bodySide.alignment;

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 
 using Game.Items;
+using Game.Audio;
 using UnityEngine;
 
 namespace Game.Tutorial
@@ -97,6 +98,11 @@ namespace Game.Tutorial
         [TextArea(2, 6)]
         [SerializeField] private string message;
         [SerializeField] private Sprite illustration;
+        [SerializeField] private AudioCue sound;
+        [Tooltip("Пауза после начала подсказки перед звуком.")]
+        [SerializeField, Min(0f)] private float delayBeforeSound;
+        [Tooltip("Пауза после запуска звука перед показом текста.")]
+        [SerializeField, Min(0f)] private float delayAfterSound;
         [SerializeField] private bool largePanel;
         [SerializeField, TextArea(1, 5)] private string controlsText;
         public bool LargePanel => largePanel;
@@ -128,6 +134,21 @@ namespace Game.Tutorial
         /// Возвращает необязательную иллюстрацию для панели подсказок.
         /// </summary>
         public Sprite Illustration => illustration;
+
+        /// <summary>
+        /// Возвращает сигнал, который можно воспроизвести перед показом подсказки.
+        /// </summary>
+        public AudioCue Sound => sound;
+
+        /// <summary>
+        /// Возвращает паузу от начала задания до запуска звука подсказки.
+        /// </summary>
+        public float DelayBeforeSound => Mathf.Max(0f, delayBeforeSound);
+
+        /// <summary>
+        /// Возвращает паузу между запуском звука и показом текста подсказки.
+        /// </summary>
+        public float DelayAfterSound => Mathf.Max(0f, delayAfterSound);
 
         /// <summary>
         /// Возвращает интервал до следующего сообщения; последнее остаётся до смены задания.

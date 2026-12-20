@@ -140,7 +140,7 @@ namespace Game.Tutorial
                 return;
             }
 
-            _letterDelivered = mailbox.Receive(letter);
+            _letterDelivered = mailbox.Receive(letter, playNotificationSound: false);
         }
 
         /// <summary>
