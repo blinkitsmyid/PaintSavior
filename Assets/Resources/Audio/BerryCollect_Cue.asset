@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BerryCollect_Cue
   m_EditorClassIdentifier: Assembly-CSharp::Game.Audio.AudioCue
   clips:
-  - {fileID: 8300000, guid: 2710b6214e1ef3a4c940921ecb53ddb1, type: 3}
+  - {fileID: 8300000, guid: b149b6d1138b45f9a9ff52ff70f54f0f, type: 3}
   bus: 3
   spatialMode: 1
   volumeMin: 1
