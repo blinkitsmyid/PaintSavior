@@ -185,7 +185,7 @@ namespace Game.Sheep.AI
             if (playerTarget == null)
             {
                 PlayerSheepInteractor playerInteractor =
-                    FindFirstObjectByType<PlayerSheepInteractor>();
+                    FindFirstObjectByType<PlayerSheepInteractor>(FindObjectsInactive.Include);
 
                 if (playerInteractor != null)
                 {
