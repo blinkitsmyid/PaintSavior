@@ -53,13 +53,10 @@ namespace Game.Paint
         public Vector3 AimDirection { get; private set; }
 
         /// <summary>
-        /// Создаёт действия ввода и автоматически находит экипировку, камеру и инвентарь игрока.
+        /// Находит экипировку и инвентарь игрока.
         /// </summary>
         private void Awake()
         {
-            _inputActions =
-                new PlayerInputActions();
-
             if (equipment == null)
             {
                 equipment =
@@ -78,6 +75,7 @@ namespace Game.Paint
         /// </summary>
         private void OnEnable()
         {
+            _inputActions ??= new PlayerInputActions();
             _inputActions.Player.Shoot.started +=
                 OnShootStarted;
 
@@ -90,7 +88,8 @@ namespace Game.Paint
             _inputActions.Player.CancelAim.performed +=
                 OnCancelAim;
 
-            _inputActions.Player.Enable();
+            _inputActions.Player.Shoot.Enable();
+            _inputActions.Player.CancelAim.Enable();
 
             if (equipment != null)
             {
@@ -149,7 +148,21 @@ namespace Game.Paint
                 equipment.ToolChanged -= OnToolChanged;
             }
 
+            CancelAim();
+        }
+
+        private void OnApplicationFocus(bool focused)
+        {
+            if (!focused)
+            {
+                CancelAim();
+            }
+        }
+
+        private void CancelAim()
+        {
             _isAiming = false;
+            PullStrength = 0f;
         }
 
         /// <summary>
@@ -172,7 +185,8 @@ namespace Game.Paint
         private void OnShootStarted(
             InputAction.CallbackContext context)
         {
-            if (equipment == null ||
+            if (!PlayerController.CanUseMouse ||
+                equipment == null ||
                 !equipment.IsSlingshotEquipped)
             {
                 return;
@@ -205,6 +219,11 @@ namespace Game.Paint
         private void OnShootPerformed(
             InputAction.CallbackContext context)
         {
+            if (!PlayerController.CanUseMouse)
+            {
+                return;
+            }
+
             if (equipment == null ||
                 !equipment.IsSlingshotEquipped)
             {
@@ -226,9 +245,11 @@ namespace Game.Paint
             float shotPullStrength =
                 PullStrength;
 
-            _isAiming = false;
-            PullStrength = 0f;
-            TryShootSelectedBerry(shotPullStrength);
+            CancelAim();
+            if (PlayerController.CanUseMouse)
+            {
+                TryShootSelectedBerry(shotPullStrength);
+            }
         }
 
         /// <summary>
@@ -237,8 +258,7 @@ namespace Game.Paint
         private void OnCancelAim(
             InputAction.CallbackContext context)
         {
-            _isAiming = false;
-            PullStrength = 0f;
+            CancelAim();
         }
 
         /// <summary>
@@ -249,8 +269,7 @@ namespace Game.Paint
         {
             if (tool != EquippedTool.Slingshot)
             {
-                _isAiming = false;
-                PullStrength = 0f;
+                CancelAim();
             }
         }
 

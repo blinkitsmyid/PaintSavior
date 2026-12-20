@@ -135,7 +135,7 @@ Transform:
   m_Children:
   - {fileID: 624528968163288741}
   - {fileID: 2155328354267453278}
-  - {fileID: 4430126553361504436}
+  - {fileID: 9100000000000000411}
   - {fileID: 73829825034198452}
   - {fileID: 9186750681956471179}
   m_Father: {fileID: 0}
@@ -211,7 +211,7 @@ MonoBehaviour:
   scaredDuration: 5
   minimumFleeDistance: 3
   scaredRunSpeedMultiplier: 2.5
-  hitHopVisualRoot: {fileID: 0}
+  hitHopVisualRoot: {fileID: 4430126553361504436}
   hitHopDistance: 0.4
   hitHopHeight: 0.2
   hitHopDuration: 0.25
@@ -552,6 +552,56 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2243593378699098597}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &9100000000000000410
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9100000000000000411}
+  - component: {fileID: 9100000000000000412}
+  m_Layer: 6
+  m_Name: GroundAlignment
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9100000000000000411
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9100000000000000410}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4430126553361504436}
+  m_Father: {fileID: 2243593378699098597}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9100000000000000412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9100000000000000410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5747b8559ada4d98ae515bb2f4565f60, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Sheep.AI.SheepGroundAlignment
+  agent: {fileID: 4954853492857218681}
+  visual: {fileID: 4430126553361504436}
+  halfFootprint: {x: 0.11, y: 0.19}
+  maxHeightCorrection: 0.65
+  maxTilt: 35
 --- !u!1 &5805793908448696655
 GameObject:
   m_ObjectHideFlags: 0
@@ -584,7 +634,7 @@ Transform:
   - {fileID: 6916490363772011410}
   - {fileID: 3731214602332647528}
   - {fileID: 8311233426840424640}
-  m_Father: {fileID: 2243593378699098597}
+  m_Father: {fileID: 9100000000000000411}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7549380781617118546
 GameObject:

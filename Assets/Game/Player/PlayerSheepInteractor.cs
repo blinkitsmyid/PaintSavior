@@ -23,8 +23,6 @@ namespace Game.Player
         /// </summary>
         private void Awake()
         {
-            _inputActions = new PlayerInputActions();
-
             _equipment = GetComponent<PlayerEquipment>();
 
             if (playerCamera == null)
@@ -38,8 +36,9 @@ namespace Game.Player
         /// </summary>
         private void OnEnable()
         {
+            _inputActions ??= new PlayerInputActions();
             _inputActions.Player.Interact.performed += OnInteract;
-            _inputActions.Player.Enable();
+            _inputActions.Player.Interact.Enable();
         }
 
         /// <summary>

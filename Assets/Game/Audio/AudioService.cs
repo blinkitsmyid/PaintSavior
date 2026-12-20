@@ -256,6 +256,7 @@ namespace Game.Audio
             Transform followTarget)
         {
             source.clip = clip;
+            source.ignoreListenerPause = cue.Bus == AudioBus.Music || cue.Bus == AudioBus.UI;
             source.outputAudioMixerGroup = ResolveMixerGroup(cue.Bus);
             source.volume = cue.GetRandomVolume();
             source.pitch = cue.GetRandomPitch();
@@ -309,10 +310,27 @@ namespace Game.Audio
             {
                 AudioSource source = _activeVoices[index].Source;
 
-                if (source == null || !source.isPlaying)
+                if (source != null && source.gameObject.activeInHierarchy)
                 {
-                    ReleaseVoiceAt(index);
+                    if (source.isPlaying || (AudioListener.pause && !source.ignoreListenerPause))
+                    {
+                        continue;
+                    }
+
+                    // A loop cannot finish naturally. Resume it after an audio interruption.
+                    if (source.loop && source.enabled && source.clip != null &&
+                        source.clip.loadState == AudioDataLoadState.Loaded)
+                    {
+                        source.UnPause();
+                        if (!source.isPlaying)
+                        {
+                            source.Play();
+                        }
+                        continue;
+                    }
                 }
+
+                ReleaseVoiceAt(index);
             }
         }
 

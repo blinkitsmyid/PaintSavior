@@ -76,7 +76,8 @@ namespace Game.Audio
                     continue;
                 }
 
-                if (!candidate.gameObject.activeSelf || !candidate.isPlaying)
+                // A paused source still belongs to its voice until Return is called.
+                if (!candidate.gameObject.activeSelf)
                 {
                     candidate.gameObject.SetActive(true);
                     candidate.Stop();

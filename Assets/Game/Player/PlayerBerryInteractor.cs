@@ -27,12 +27,10 @@ namespace Game.Player
         private MailPanelUI _mailPanel;
 
         /// <summary>
-        /// Создаёт действия ввода и находит камеру, инвентари и панели взаимодействия.
+        /// Находит камеру, инвентари и панели взаимодействия.
         /// </summary>
         private void Awake()
         {
-            _inputActions =
-                new PlayerInputActions();
             _mailPanel = mailPanel != null
                 ? mailPanel
                 : GetComponentInChildren<MailPanelUI>(true);
@@ -57,8 +55,9 @@ namespace Game.Player
         /// </summary>
         private void OnEnable()
         {
+            _inputActions ??= new PlayerInputActions();
             _inputActions.Player.Interact.performed += OnInteract;
-            _inputActions.Player.Enable();
+            _inputActions.Player.Interact.Enable();
         }
 
         /// <summary>

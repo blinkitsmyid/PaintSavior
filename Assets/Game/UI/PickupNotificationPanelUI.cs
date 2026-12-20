@@ -74,7 +74,7 @@ namespace Game.UI
 
         [Header("Appearance")]
         [Tooltip("Цвет фона карточек уведомлений.")]
-        [SerializeField] private Color backgroundColor = new Color(0.18f, 0.13f, 0.1f, 0.92f);
+        [SerializeField] private Color backgroundColor = new Color(0.18f, 0.13f, 0.1f, 0.58f);
 
         [Tooltip("Цвет текста названия предмета.")]
         [SerializeField] private Color nameColor = Color.white;
@@ -99,6 +99,7 @@ namespace Game.UI
         private SlotView[] _slotViews;
         private RectTransform _panelRoot;
         private RectTransform _canvasRect;
+        private Sprite _backgroundSprite;
         private int _activeEntryCount;
 
         /// <summary>
@@ -252,9 +253,44 @@ namespace Game.UI
             );
             UpdatePanelHorizontalPosition();
 
+            _backgroundSprite = CreateBackgroundSprite();
             for (int index = 0; index < _slotViews.Length; index++)
             {
                 _slotViews[index] = CreateSlot(index);
+            }
+        }
+
+        // Все слоты используют один спрайт. При растяжении меняется только середина.
+        private static Sprite CreateBackgroundSprite()
+        {
+            const int radius = 16;
+            const int size = radius * 2 + 2;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            {
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear
+            };
+            for (int y = 0; y < size; y++)
+            {
+                float dy = Mathf.Max(0f, Mathf.Abs(y + 0.5f - size * 0.5f) - 1f);
+                for (int x = 0; x < size; x++)
+                {
+                    float dx = Mathf.Max(0f, Mathf.Abs(x + 0.5f - size * 0.5f) - 1f);
+                    float alpha = Mathf.Clamp01(radius + 0.5f - Mathf.Sqrt(dx * dx + dy * dy));
+                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
+                }
+            }
+            texture.Apply(false, true);
+            return Sprite.Create(texture, new Rect(0, 0, size, size), Vector2.one * 0.5f,
+                100f, 0, SpriteMeshType.FullRect, Vector4.one * radius);
+        }
+
+        private void OnDestroy()
+        {
+            if (_backgroundSprite != null)
+            {
+                Destroy(_backgroundSprite.texture);
+                Destroy(_backgroundSprite);
             }
         }
 
@@ -280,6 +316,8 @@ namespace Game.UI
 
             CanvasGroup canvasGroup = slotObject.GetComponent<CanvasGroup>();
             Image background = slotObject.GetComponent<Image>();
+            background.sprite = _backgroundSprite;
+            background.type = Image.Type.Sliced;
             background.color = backgroundColor;
             background.raycastTarget = false;
 

@@ -245,7 +245,8 @@ namespace Game.Sheep.AI
 
             if (hitHopVisualRoot == null)
             {
-                hitHopVisualRoot = transform.Find("SheepVisual");
+                hitHopVisualRoot = transform.Find("GroundAlignment/SheepVisual") ??
+                    transform.Find("SheepVisual");
             }
 
             _hitHopReaction = new SheepHitHopReaction(

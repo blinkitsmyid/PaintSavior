@@ -75,12 +75,53 @@ namespace Game.UI
             new Color(1f, 1f, 1f, 0.35f);
 
         private bool _isPanelVisible;
+        private GameObject _crosshair;
+        private Texture2D _dotTexture;
+
+        private void CreateCrosshair()
+        {
+            const int diameter = 10;
+            const float radius = diameter * 0.5f;
+            _dotTexture = new Texture2D(diameter, diameter, TextureFormat.RGBA32, false)
+            {
+                wrapMode = TextureWrapMode.Clamp
+            };
+            for (int y = 0; y < diameter; y++)
+            {
+                for (int x = 0; x < diameter; x++)
+                {
+                    var offset = new Vector2(x + 0.5f - radius, y + 0.5f - radius);
+                    float alpha = Mathf.Clamp01(radius + 0.5f - offset.magnitude);
+                    _dotTexture.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
+                }
+            }
+            _dotTexture.Apply(false, true);
+
+            _crosshair = new GameObject("AimDot", typeof(RectTransform), typeof(RawImage));
+            var dot = _crosshair.GetComponent<RawImage>();
+            dot.texture = _dotTexture;
+            dot.color = new Color32(245, 225, 192, 255);
+            dot.raycastTarget = false;
+            RectTransform center = dot.rectTransform;
+            center.SetParent(transform, false);
+            center.anchorMin = center.anchorMax = new Vector2(0.5f, 0.5f);
+            center.anchoredPosition = Vector2.zero;
+            center.sizeDelta = Vector2.one * diameter;
+            _crosshair.SetActive(false);
+        }
+
+        private void OnDestroy()
+        {
+            Destroy(_dotTexture);
+        }
 
         /// <summary>
         /// Находит зависимости на объекте игрока и подготавливает RectTransform панели.
         /// </summary>
         private void Awake()
         {
+            CreateCrosshair();
+
             if (inventory == null)
             {
                 inventory =
@@ -159,6 +200,8 @@ namespace Game.UI
         /// </summary>
         private void OnDisable()
         {
+            _crosshair.SetActive(false);
+
             if (inventory != null)
             {
                 inventory.SelectedBerryChanged -=
@@ -209,6 +252,13 @@ namespace Game.UI
         /// </summary>
         private void RefreshPanelState()
         {
+            bool showCrosshair = Time.timeScale > 0f && equipment != null &&
+                (equipment.IsSlingshotEquipped || equipment.CurrentTool == EquippedTool.Carrot);
+            if (_crosshair.activeSelf != showCrosshair)
+            {
+                _crosshair.SetActive(showCrosshair);
+            }
+
             bool shouldShow =
                 equipment != null &&
                 equipment.IsSlingshotEquipped &&
