@@ -32,6 +32,9 @@ namespace Game.UI
         [SerializeField, Min(1f)] private float messageFontSize = 30f;
         [SerializeField, Min(1f)] private float buttonFontSize = 23f;
 
+        [Header("Message Layout")]
+        [SerializeField] private Vector2 messagePosition = new Vector2(0f, 85f);
+
         [Header("Button Layout")]
         [SerializeField] private Vector2 continueButtonSize = new Vector2(540f, 58f);
         [SerializeField] private Vector2 continueButtonPosition = new Vector2(0f, -35f);
@@ -228,7 +231,7 @@ namespace Game.UI
             Image panel = CreateImage("CompletionPanel", shade.transform, panelBackground, panelColor);
             panel.rectTransform.sizeDelta = panelSize;
             CreateLabel(panel.transform, message, new Vector2(panelSize.x - 70f, 130f),
-                new Vector2(0f, 85f), messageFontSize);
+                messagePosition, messageFontSize);
             Button resume = CreateButton(panel.transform, continueText,
                 continueButtonSize, continueButtonPosition);
             resume.onClick.AddListener(ContinuePlaying);

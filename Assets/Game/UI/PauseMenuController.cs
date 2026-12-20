@@ -20,6 +20,7 @@ namespace Game.UI
         [SerializeField] private TMP_FontAsset fontAsset;
         [SerializeField] private Sprite panelBackground;
         [SerializeField] private Sprite buttonBackground;
+        [SerializeField] private Color textColor = new Color32(123, 27, 23, 255);
         [SerializeField] private string title = "Пауза";
         [SerializeField] private string subtitle = "Игра приостановлена";
         [SerializeField] private string continueLabel = "Продолжить";
@@ -205,7 +206,7 @@ namespace Game.UI
                 title,
                 54f,
                 FontStyles.Bold,
-                new Color(0.30f, 0.20f, 0.15f, 1f),
+                textColor,
                 new Vector2(0.5f, 1f),
                 new Vector2(0.5f, 1f),
                 new Vector2(0f, -62f),
@@ -218,7 +219,7 @@ namespace Game.UI
                 subtitle,
                 27f,
                 FontStyles.Normal,
-                new Color(0.30f, 0.20f, 0.15f, 1f),
+                textColor,
                 new Vector2(0.5f, 1f),
                 new Vector2(0.5f, 1f),
                 new Vector2(0f, -132f),
@@ -299,7 +300,7 @@ namespace Game.UI
                 label,
                 28f,
                 FontStyles.Bold,
-                new Color(0.30f, 0.20f, 0.15f, 1f),
+                textColor,
                 Vector2.zero,
                 Vector2.one,
                 Vector2.zero,
@@ -373,7 +374,6 @@ namespace Game.UI
             text.raycastTarget = false;
         }
 
-        /// <summary>
         /// <summary>
         /// Скрывает меню и возвращает игровое управление.
         /// </summary>

@@ -38,4 +38,4 @@ MonoBehaviour:
   panelPosition: {x: 0, y: 0}
   uiScale: 1
   confirmationSize: {x: 310, y: 310}
-  font: {fileID: 11400000, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
+  font: {fileID: 11400000, guid: 3eacf1e5748793546b93d926e33883ec, type: 2}

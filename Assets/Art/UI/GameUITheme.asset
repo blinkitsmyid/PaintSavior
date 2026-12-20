@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.GameUITheme
   titleSource: {fileID: 11400000, guid: e043074fa30e3a142a599e847773822d, type: 2}
   bodySource: {fileID: 11400000, guid: 3eacf1e5748793546b93d926e33883ec, type: 2}
-  textColor: {r: 0.545098, g: 0.109804, b: 0.078431, a: 1}
+  textColor: {r: 0.48235294, g: 0.10588235, b: 0.09019608, a: 1}
   tasks: {fileID: 21300000, guid: f7658b23788a6d84a877355235054a2e, type: 3}
   hintLarge: {fileID: 21300000, guid: 53536a0559755a64abe13bfacc6c1f22, type: 3}
   hintSmall: {fileID: 21300000, guid: 29658159c03fd8143b4d18c80d6ff61c, type: 3}
   crafting: {fileID: 21300000, guid: f69a05306c34ddf41855d358b5e2c0cc, type: 3}
   confirmation: {fileID: 21300000, guid: f21520143062a7b429e6bebe39a017df, type: 3}
-  mailList: {fileID: 21300000, guid: be1144a69d08cfd40838be6c6c7695e0, type: 3}
-  letter: {fileID: 21300000, guid: 6fd92ee3fa207514a8dbd6f7c5d214bb, type: 3}
+  mailList: {fileID: 21300000, guid: 29c5f16f68f31e146a2def9452f0b8ed, type: 3}
+  letter: {fileID: 21300000, guid: 8c8fefc8f3810094a87c8cc1d3831e52, type: 3}
   button: {fileID: 21300000, guid: a0bad8d05b02adf4785cf5ace7269717, type: 3}
   checkboxEmpty: {fileID: 21300000, guid: 988284eea69dd9a47bf3a1ccff932913, type: 3}
   checkboxDone: {fileID: 21300000, guid: 18a6a8d4454f6484990831ff73f18c66, type: 3}

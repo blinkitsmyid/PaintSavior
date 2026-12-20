@@ -61,9 +61,9 @@ MonoBehaviour:
   panelSize: {x: 360, y: 450}
   panelOffset: {x: 20, y: -20}
   chapterText: {fileID: 0}
-  font: {fileID: 11400000, guid: 4b83c72fbe1d43e429b3c042f1c7d567, type: 2}
+  font: {fileID: 11400000, guid: 3eacf1e5748793546b93d926e33883ec, type: 2}
   titleColor: {r: 1, g: 1, b: 1, a: 1}
-  taskTextColor: {r: 0.38, g: 0.23, b: 0.15, a: 1}
+  taskTextColor: {r: 0.48235294, g: 0.10588235, b: 0.09019608, a: 1}
   titleFontSize: 25
   taskFontSize: 20
   taskBackground: {fileID: 0}

@@ -34,6 +34,7 @@ namespace Game.UI
         [SerializeField, Min(0f)] private float contentPadding = 26f;
         [SerializeField, Min(20f)] private float controlRowHeight = 46f;
         [SerializeField] private Vector2 controlIconSize = new Vector2(86f, 42f);
+        [SerializeField, Min(1f)] private float wasdIconScale = 1.35f;
         [SerializeField, Min(0f)] private float controlTextGap = 12f;
         [SerializeField, Min(1f)] private float titleFontSize = 27f;
         [SerializeField, Min(1f)] private float messageFontSize = 21f;
@@ -317,7 +318,7 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Распознаёт клавиши с разными тире и ставит подпись рядом с видимой иконкой.
+        /// Распознаёт клавиши и выравнивает их спрайты по общей центральной колонке.
         /// </summary>
         private void UpdateControlRows(string[] lines)
         {
@@ -326,6 +327,11 @@ namespace Game.UI
                 CreateControlRow();
             }
 
+            float iconSlotWidth = Mathf.Max(1f, controlIconSize.x);
+            float maximumLabelWidth = Mathf.Max(1f,
+                _panelImage.rectTransform.sizeDelta.x - contentPadding * 2f -
+                iconSlotWidth - controlTextGap);
+            float widestLabel = 0f;
             for (int index = 0; index < _controlRows.Count; index++)
             {
                 bool visible = index < lines.Length && !string.IsNullOrWhiteSpace(lines[index]);
@@ -350,7 +356,11 @@ namespace Game.UI
                 Image image = _controlIcons[index];
                 image.sprite = icon;
                 image.gameObject.SetActive(icon != null);
-                float iconHeight = Mathf.Clamp(controlIconSize.y, 1f, controlRowHeight);
+                bool isWasd = string.Equals(key, "WASD", StringComparison.OrdinalIgnoreCase);
+                float iconHeight = isWasd
+                    ? Mathf.Clamp(controlIconSize.y * wasdIconScale,
+                        1f, controlRowHeight * 1.2f)
+                    : Mathf.Clamp(controlIconSize.y, 1f, controlRowHeight);
                 float iconWidth = icon != null && icon.rect.height > 0f
                     ? Mathf.Min(Mathf.Max(1f, controlIconSize.x),
                         iconHeight * icon.rect.width / icon.rect.height)
@@ -374,12 +384,41 @@ namespace Game.UI
                     label.font = font;
                 }
 
-                label.rectTransform.offsetMin = new Vector2(
-                    icon != null ? iconWidth + controlTextGap : 0f,
-                    0f);
+                float labelWidth = Mathf.Min(
+                    label.GetPreferredValues(label.text).x,
+                    maximumLabelWidth);
+                label.rectTransform.sizeDelta = new Vector2(labelWidth, controlRowHeight);
+                if (icon != null)
+                {
+                    widestLabel = Mathf.Max(widestLabel, labelWidth);
+                }
                 _controlRows[index].sizeDelta = new Vector2(0f, controlRowHeight);
                 _controlRows[index].anchoredPosition =
                     new Vector2(0f, (lines.Length - index - 1) * controlRowHeight);
+            }
+
+            float groupWidth = iconSlotWidth + controlTextGap + widestLabel;
+            for (int index = 0; index < lines.Length; index++)
+            {
+                if (!_controlRows[index].gameObject.activeSelf)
+                {
+                    continue;
+                }
+
+                RectTransform iconRect = _controlIcons[index].rectTransform;
+                iconRect.anchorMin = iconRect.anchorMax = new Vector2(0.5f, 0.5f);
+                iconRect.pivot = new Vector2(0.5f, 0.5f);
+                iconRect.anchoredPosition = new Vector2(
+                    -groupWidth * 0.5f + iconSlotWidth * 0.5f, 0f);
+
+                RectTransform labelRect = _controlLabels[index].rectTransform;
+                labelRect.anchorMin = labelRect.anchorMax = new Vector2(0.5f, 0.5f);
+                labelRect.pivot = new Vector2(0f, 0.5f);
+                labelRect.anchoredPosition = new Vector2(
+                    _controlIcons[index].gameObject.activeSelf
+                        ? -groupWidth * 0.5f + iconSlotWidth + controlTextGap
+                        : -labelRect.sizeDelta.x * 0.5f,
+                    0f);
             }
         }
 

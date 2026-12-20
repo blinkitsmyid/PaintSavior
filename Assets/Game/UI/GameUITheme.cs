@@ -13,7 +13,7 @@ namespace Game.UI
         [Header("Fonts")]
         public TMP_FontAsset titleSource;
         public TMP_FontAsset bodySource;
-        public Color textColor = new Color32(139, 28, 20, 255);
+        public Color textColor = new Color32(123, 27, 23, 255);
         [Header("Panels")]
         public Sprite tasks;
         public Sprite hintLarge;
