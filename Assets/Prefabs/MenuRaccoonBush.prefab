@@ -624,7 +624,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 2710b6214e1ef3a4c940921ecb53ddb1, type: 3}
+  m_Resource: {fileID: 8300000, guid: b149b6d1138b45f9a9ff52ff70f54f0f, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -854,14 +854,6 @@ PrefabInstance:
     - target: {fileID: 1200652868658507884, guid: 4c7e9ea8325f0f640849c465a5026337, type: 3}
       propertyPath: ShapeModule.radiusThickness
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1200652868658507884, guid: 4c7e9ea8325f0f640849c465a5026337, type: 3}
-      propertyPath: InitialModule.startSpeed.scalar
-      value: 2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1200652868658507884, guid: 4c7e9ea8325f0f640849c465a5026337, type: 3}
-      propertyPath: InitialModule.startLifetime.scalar
-      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2345379690807824202, guid: 4c7e9ea8325f0f640849c465a5026337, type: 3}
       propertyPath: m_Name

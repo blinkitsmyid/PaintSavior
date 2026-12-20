@@ -5520,6 +5520,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: 0e92418748c799847bd96b3045fe9969, type: 3}
+--- !u!1 &805474829 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5346089359883895858, guid: 63edd7fe5388f2d46a13cb2a1deaf8ad, type: 3}
+  m_PrefabInstance: {fileID: 9100000000000000110}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &828213091
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6055,6 +6060,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 852972651}
   m_CullTransparentMesh: 1
+--- !u!1 &854356150 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8018657449711148882, guid: 06e226e98110a22499b9c878faa9ffc5, type: 3}
+  m_PrefabInstance: {fileID: 1930271140}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &864164415 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4970547146074374651, guid: eaa3463144d044b9b299364baffda9a6, type: 3}
@@ -7779,7 +7789,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1186330613}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1679279172}
+        m_TargetAssemblyTypeName: Game.UI.MenuCameraCanvas, Assembly-CSharp
+        m_MethodName: StartGame
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1186330613
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9119,6 +9141,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1350138555}
   m_CullTransparentMesh: 1
+--- !u!1 &1352413374 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7156931484339341335, guid: 72e7a6c0b5f9c5246ad4a4ca919bd681, type: 3}
+  m_PrefabInstance: {fileID: 341308168}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1367189280
 GameObject:
   m_ObjectHideFlags: 0
@@ -9918,7 +9945,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7694108731750367198, guid: 63edd7fe5388f2d46a13cb2a1deaf8ad, type: 3}
   m_PrefabInstance: {fileID: 9100000000000000110}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 805474829}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04afc3362222cdd4db2da83281fcb009, type: 3}
@@ -10096,7 +10123,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1547767541}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1679279172}
+        m_TargetAssemblyTypeName: Game.UI.MenuCameraCanvas, Assembly-CSharp
+        m_MethodName: ExitGame
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1547767541
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10584,6 +10623,10 @@ PrefabInstance:
       propertyPath: playerCamera
       value: 
       objectReference: {fileID: 1993310265}
+    - target: {fileID: 2310501016833668292, guid: b32468d07207c8b44abbaaf66496b127, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2310501016833668294, guid: b32468d07207c8b44abbaaf66496b127, type: 3}
       propertyPath: tutorialController
       value: 
@@ -10961,7 +11004,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5570571207557383603, guid: b32468d07207c8b44abbaaf66496b127, type: 3}
   m_PrefabInstance: {fileID: 1672590402}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 2071623139}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9e1c5a7b3d4f2860b2a6e8c1d5f73904, type: 3}
@@ -10979,6 +11022,7 @@ GameObject:
   - component: {fileID: 1679279169}
   - component: {fileID: 1679279171}
   - component: {fileID: 1679279172}
+  - component: {fileID: 1679279173}
   m_Layer: 0
   m_Name: Static Menu Camera
   m_TagString: Untagged
@@ -11110,6 +11154,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.MenuCameraCanvas
   menu: {fileID: 2016917814}
+  player: {fileID: 2071623139}
+  tutorialRoot: {fileID: 805474829}
+  menuHero: {fileID: 1352413374}
+  menuBush: {fileID: 854356150}
+--- !u!81 &1679279173
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679279168}
+  m_Enabled: 0
 --- !u!1 &1690983715
 GameObject:
   m_ObjectHideFlags: 0
@@ -13549,6 +13605,11 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4b02143ed2d03984b8e25b47a5966164, type: 3}
   m_PrefabInstance: {fileID: 315929201}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2071623139 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 558949705739710070, guid: b32468d07207c8b44abbaaf66496b127, type: 3}
+  m_PrefabInstance: {fileID: 1672590402}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &2077732901
 GameObject:
