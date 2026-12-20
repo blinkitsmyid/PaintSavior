@@ -23,23 +23,37 @@ namespace Game.Player
 
         private float _verticalVelocity;
         private float _cameraPitch;
+        private int _cursorLockFrame;
+
+        internal static bool CanUseMouse =>
+            Application.isFocused && Time.timeScale > 0f && Cursor.lockState == CursorLockMode.Locked;
 
         /// <summary>
-        /// Находит CharacterController и создаёт экземпляр действий ввода игрока.
-        /// </summary>
-        private void Awake()
-        {
-            _characterController = GetComponent<CharacterController>();
-
-            _inputActions = new PlayerInputActions();
-        }
-
-        /// <summary>
-        /// Включает карту действий игрока при активации контроллера.
+        /// После перезагрузки скриптов Unity вызывает OnEnable без повторного Awake.
         /// </summary>
         private void OnEnable()
         {
-            _inputActions.Player.Enable();
+            _characterController = GetComponent<CharacterController>();
+            _inputActions ??= new PlayerInputActions();
+            _inputActions.Player.Move.Enable();
+            _inputActions.Player.Look.Enable();
+            UpdateCursor(Application.isFocused);
+        }
+
+        private void OnApplicationFocus(bool focused)
+        {
+            if (isActiveAndEnabled)
+            {
+                UpdateCursor(focused);
+            }
+        }
+
+        private void UpdateCursor(bool focused)
+        {
+            bool capture = focused && Time.timeScale > 0f;
+            Cursor.lockState = capture ? CursorLockMode.Locked : CursorLockMode.None;
+            Cursor.visible = !capture;
+            _cursorLockFrame = Time.frameCount;
         }
 
         /// <summary>
@@ -47,7 +61,14 @@ namespace Game.Player
         /// </summary>
         private void OnDisable()
         {
-            _inputActions.Player.Disable();
+            _inputActions?.Player.Disable();
+            UpdateCursor(false);
+        }
+
+        private void OnDestroy()
+        {
+            _inputActions?.Dispose();
+            _inputActions = null;
         }
 
         /// <summary>
@@ -55,8 +76,24 @@ namespace Game.Player
         /// </summary>
         private void Update()
         {
+            if (!Application.isFocused || Time.timeScale <= 0f)
+            {
+                return;
+            }
+
             HandleMovement();
-            HandleLook();
+            // Редактор или ОС могут освободить курсор без смены фокуса окна.
+            if (Cursor.lockState != CursorLockMode.Locked &&
+                Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                UpdateCursor(true);
+            }
+
+            // Не переносим движение курсора из меню в поворот камеры.
+            if (Cursor.lockState == CursorLockMode.Locked && Time.frameCount != _cursorLockFrame)
+            {
+                HandleLook();
+            }
         }
 
         /// <summary>

@@ -133,10 +133,10 @@ public static class ApplyLdTestSkybox
         textureImporter.SaveAndReimport();
 
         var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(TexturePath);
-        var shader = Shader.Find("Skybox/Panoramic");
+        var shader = Shader.Find("Colourfur/Skybox/Seamless Panorama");
         if (texture == null || shader == null)
         {
-            Debug.LogError("Could not load the sky panorama or Unity's Skybox/Panoramic shader.");
+            Debug.LogError("Could not load the sky panorama or the seamless skybox shader.");
             return;
         }
 
@@ -155,9 +155,6 @@ public static class ApplyLdTestSkybox
         if (material.HasProperty("_Tint")) material.SetColor("_Tint", new Color(0.55f, 0.54f, 0.52f, 1f));
         if (material.HasProperty("_Exposure")) material.SetFloat("_Exposure", 1.0f);
         if (material.HasProperty("_Rotation")) material.SetFloat("_Rotation", 0f);
-        if (material.HasProperty("_Mapping")) material.SetFloat("_Mapping", 1f);
-        if (material.HasProperty("_ImageType")) material.SetFloat("_ImageType", 0f);
-        material.DisableKeyword("_MAPPING_6_FRAMES_LAYOUT");
 
         RenderSettings.skybox = material;
         var environment = scene.GetRootGameObjects()

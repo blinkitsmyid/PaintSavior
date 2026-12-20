@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 6000523324264374290}
   - component: {fileID: 8706354142211263941}
   - component: {fileID: 8706354142211263942}
+  - component: {fileID: 6159387367900550400}
   m_Layer: 6
   m_Name: BushPrefab
   m_TagString: Untagged
@@ -39,6 +40,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!208 &6159387367900550400
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105783312105119016}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.009820, y: 0.008280, z: 0.008900}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000516, y: 0.004586, z: 0.001429}
+  m_TimeToStationary: 0
 --- !u!33 &3464325130006980526
 MeshFilter:
   m_ObjectHideFlags: 0

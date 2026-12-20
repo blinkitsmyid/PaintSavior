@@ -39,18 +39,10 @@ namespace Game.Player
         public event Action<EquippedTool> ToolChanged;
 
         /// <summary>
-        /// Создаёт действия ввода и устанавливает начальное состояние экипировки без вызова событий.
+        /// Устанавливает начальное состояние экипировки без вызова событий.
         /// </summary>
         private void Awake()
         {
-            _inputActions =
-                new PlayerInputActions();
-            _toggleCarrotAction = _inputActions.Player.Get().AddAction(
-                "ToggleCarrot",
-                InputActionType.Button,
-                "<Keyboard>/r"
-            );
-
             CurrentTool = EquippedTool.None;
             ApplySlingshotVisibility(false);
         }
@@ -60,11 +52,19 @@ namespace Game.Player
         /// </summary>
         private void OnEnable()
         {
+            if (_inputActions == null)
+            {
+                _inputActions = new PlayerInputActions();
+                _toggleCarrotAction = _inputActions.Player.Get().AddAction(
+                    "ToggleCarrot", InputActionType.Button, "<Keyboard>/r");
+            }
+
             _inputActions.Player.ToggleSlingshot.performed +=
                 OnToggleSlingshot;
             _toggleCarrotAction.performed += OnToggleCarrot;
 
-            _inputActions.Player.Enable();
+            _inputActions.Player.ToggleSlingshot.Enable();
+            _toggleCarrotAction.Enable();
         }
 
         /// <summary>

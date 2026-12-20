@@ -40,7 +40,8 @@ namespace Game.Player
         /// </summary>
         private void Update()
         {
-            if (equipment == null ||
+            if (!PlayerController.CanUseMouse ||
+                equipment == null ||
                 !equipment.IsSlingshotEquipped ||
                 Mouse.current == null)
             {

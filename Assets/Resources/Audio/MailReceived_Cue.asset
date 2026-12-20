@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d1bbecad6cc4e3d9a0963c57d100d5d, type: 3}
   m_Name: MailReceived_Cue
   m_EditorClassIdentifier: Assembly-CSharp::Game.Audio.AudioCue
-  clips: []
+  clips:
+  - {fileID: 8300000, guid: c66e78b6760c8ae4cb3551f6a49da141, type: 3}
   bus: 3
-  spatialMode: 1
+  spatialMode: 0
   volumeMin: 1
   volumeMax: 1
   pitchMin: 1

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 342276213808356531}
   - component: {fileID: 2238552114043749221}
   - component: {fileID: 1445928298204125013}
+  - component: {fileID: 6159387367900550400}
   m_Layer: 0
   m_Name: bunch1 (2)
   m_TagString: Untagged
@@ -34,6 +35,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!208 &6159387367900550400
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 15213010097808737}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.005450, y: 0.004780, z: 0.004700}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000390, y: 0.002650, z: -0.000280}
+  m_TimeToStationary: 0
 --- !u!33 &342276213808356531
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -690,6 +707,7 @@ GameObject:
   - component: {fileID: 8718488814482749514}
   - component: {fileID: 4236451914592516600}
   - component: {fileID: 2296982495669098870}
+  - component: {fileID: 6159387367900550401}
   m_Layer: 0
   m_Name: bunch1 (1)
   m_TagString: Untagged
@@ -712,6 +730,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!208 &6159387367900550401
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 135367750531623605}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.005450, y: 0.004780, z: 0.004700}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000390, y: 0.002650, z: -0.000280}
+  m_TimeToStationary: 0
 --- !u!33 &8718488814482749514
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -802,6 +836,7 @@ GameObject:
   - component: {fileID: 8492173363474599110}
   - component: {fileID: 3762322171802125449}
   - component: {fileID: 4845703391060809490}
+  - component: {fileID: 7238410052345612000}
   m_Layer: 0
   m_Name: water_grass1 (3)
   m_TagString: Untagged
@@ -831,6 +866,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 144495609050507228}
+  m_Mesh: {fileID: -8524547844719368960, guid: 66fe3617c2d89be48a5af5e83a4719cc, type: 3}
+--- !u!64 &7238410052345612000
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 144495609050507228}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: 66fe3617c2d89be48a5af5e83a4719cc, type: 3}
 --- !u!23 &4845703391060809490
 MeshRenderer:
@@ -1345,6 +1402,7 @@ GameObject:
   - component: {fileID: 5646452937049127216}
   - component: {fileID: 3519792221236511912}
   - component: {fileID: 5393006760558092480}
+  - component: {fileID: 6159387367900550402}
   m_Layer: 0
   m_Name: bunch (7)
   m_TagString: Untagged
@@ -1367,6 +1425,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!208 &6159387367900550402
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 252050930748489362}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.009070, y: 0.006780, z: 0.008150}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000516, y: 0.004586, z: 0.001429}
+  m_TimeToStationary: 0
 --- !u!33 &5646452937049127216
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1458,6 +1532,7 @@ GameObject:
   - component: {fileID: 3226071777440413421}
   - component: {fileID: 3793110663564583012}
   - component: {fileID: 4123349386550199679}
+  - component: {fileID: 6159387367900550403}
   m_Layer: 0
   m_Name: bunch1 (3)
   m_TagString: Untagged
@@ -1480,6 +1555,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: 3.007, y: 72.032, z: 9.188}
+--- !u!208 &6159387367900550403
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 253382981391771653}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.005450, y: 0.004780, z: 0.004700}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000390, y: 0.002650, z: -0.000280}
+  m_TimeToStationary: 0
 --- !u!33 &3226071777440413421
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1684,6 +1775,7 @@ GameObject:
   - component: {fileID: 1624635730720837044}
   - component: {fileID: 2791657564678924189}
   - component: {fileID: 7860815176238506426}
+  - component: {fileID: 6159387367900550404}
   m_Layer: 0
   m_Name: bunch
   m_TagString: Untagged
@@ -1706,6 +1798,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: -0.0000081028475, y: 0, z: 0}
+--- !u!208 &6159387367900550404
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 263121500343089562}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.009070, y: 0.006780, z: 0.008150}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000516, y: 0.004586, z: 0.001429}
+  m_TimeToStationary: 0
 --- !u!33 &1624635730720837044
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1797,6 +1905,7 @@ GameObject:
   - component: {fileID: 3948819572808913753}
   - component: {fileID: 1808249392180081940}
   - component: {fileID: 6058853912683902}
+  - component: {fileID: 6159387367900550405}
   m_Layer: 0
   m_Name: bunch1 (4)
   m_TagString: Untagged
@@ -1819,6 +1928,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: 24.678, y: 113.537, z: 27.314}
+--- !u!208 &6159387367900550405
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 297234313927929263}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.005450, y: 0.004780, z: 0.004700}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000390, y: 0.002650, z: -0.000280}
+  m_TimeToStationary: 0
 --- !u!33 &3948819572808913753
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1909,6 +2034,7 @@ GameObject:
   - component: {fileID: 589289933914215534}
   - component: {fileID: 7653075821361159920}
   - component: {fileID: 1131910446471559153}
+  - component: {fileID: 7238410052345612001}
   m_Layer: 0
   m_Name: water_grass3 (9)
   m_TagString: Untagged
@@ -1938,6 +2064,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 355310285479660747}
+  m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
+--- !u!64 &7238410052345612001
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 355310285479660747}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
 --- !u!23 &1131910446471559153
 MeshRenderer:
@@ -3017,6 +3165,7 @@ GameObject:
   - component: {fileID: 3686552137203594453}
   - component: {fileID: 2818772456862679361}
   - component: {fileID: 628789320362437072}
+  - component: {fileID: 6159387367900550406}
   m_Layer: 0
   m_Name: bunch1 (6)
   m_TagString: Untagged
@@ -3039,6 +3188,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6563140933575465388}
   m_LocalEulerAnglesHint: {x: 2.516, y: -14.329, z: 9.75}
+--- !u!208 &6159387367900550406
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 562464093334980212}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.005450, y: 0.004780, z: 0.004700}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000390, y: 0.002650, z: -0.000280}
+  m_TimeToStationary: 0
 --- !u!33 &3686552137203594453
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -4014,6 +4179,7 @@ GameObject:
   - component: {fileID: 4398754313960186144}
   - component: {fileID: 6450658493324029866}
   - component: {fileID: 2060420856356781576}
+  - component: {fileID: 6159387367900550407}
   m_Layer: 0
   m_Name: bunch1 (8)
   m_TagString: Untagged
@@ -4036,6 +4202,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6563140933575465388}
   m_LocalEulerAnglesHint: {x: 6.195, y: 61.175, z: 16.378}
+--- !u!208 &6159387367900550407
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 662601016730409485}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.005450, y: 0.004780, z: 0.004700}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000390, y: 0.002650, z: -0.000280}
+  m_TimeToStationary: 0
 --- !u!33 &4398754313960186144
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -4784,6 +4966,7 @@ GameObject:
   - component: {fileID: 2600323168488312169}
   - component: {fileID: 3365919710734134053}
   - component: {fileID: 3020111625194867284}
+  - component: {fileID: 7238410052345612002}
   m_Layer: 0
   m_Name: water_grass3 (10)
   m_TagString: Untagged
@@ -4813,6 +4996,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 933515679449118624}
+  m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
+--- !u!64 &7238410052345612002
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 933515679449118624}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
 --- !u!23 &3020111625194867284
 MeshRenderer:
@@ -5985,6 +6190,7 @@ GameObject:
   - component: {fileID: 3082662015404140626}
   - component: {fileID: 504729208726003306}
   - component: {fileID: 2140677033960071159}
+  - component: {fileID: 6159387367900550408}
   m_Layer: 0
   m_Name: bunch (10)
   m_TagString: Untagged
@@ -6007,6 +6213,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: 20.061, y: -142.709, z: -0.948}
+--- !u!208 &6159387367900550408
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1239514279429566185}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.009070, y: 0.006780, z: 0.008150}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000516, y: 0.004586, z: 0.001429}
+  m_TimeToStationary: 0
 --- !u!33 &3082662015404140626
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -6211,6 +6433,7 @@ GameObject:
   - component: {fileID: 8492679326545049040}
   - component: {fileID: 762058643719394425}
   - component: {fileID: 1249301375098299636}
+  - component: {fileID: 6159387367900550409}
   m_Layer: 0
   m_Name: bunch (2)
   m_TagString: Untagged
@@ -6233,6 +6456,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: 0, y: -110.658, z: 0}
+--- !u!208 &6159387367900550409
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1343925246600082185}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.009070, y: 0.006780, z: 0.008150}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000516, y: 0.004586, z: 0.001429}
+  m_TimeToStationary: 0
 --- !u!33 &8492679326545049040
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -7271,6 +7510,7 @@ GameObject:
   - component: {fileID: 3791002478125440922}
   - component: {fileID: 724979423964956448}
   - component: {fileID: 4389113906725580255}
+  - component: {fileID: 7238410052345612003}
   m_Layer: 0
   m_Name: water_grass3 (6)
   m_TagString: Untagged
@@ -7300,6 +7540,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1527175092521690027}
+  m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
+--- !u!64 &7238410052345612003
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1527175092521690027}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
 --- !u!23 &4389113906725580255
 MeshRenderer:
@@ -7808,6 +8070,7 @@ GameObject:
   - component: {fileID: 5151545458713056034}
   - component: {fileID: 8339751949291063468}
   - component: {fileID: 7832552484461730059}
+  - component: {fileID: 7238410052345612004}
   m_Layer: 0
   m_Name: water_grass3 (7)
   m_TagString: Untagged
@@ -7837,6 +8100,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1725514886292011133}
+  m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
+--- !u!64 &7238410052345612004
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1725514886292011133}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
 --- !u!23 &7832552484461730059
 MeshRenderer:
@@ -8337,6 +8622,7 @@ GameObject:
   - component: {fileID: 3952056281685494061}
   - component: {fileID: 2268719569022285114}
   - component: {fileID: 8401309704864883572}
+  - component: {fileID: 7238410052345612005}
   m_Layer: 0
   m_Name: water_lily1 (2)
   m_TagString: Untagged
@@ -8366,6 +8652,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1876577791700392763}
+  m_Mesh: {fileID: -8524547844719368960, guid: b2cf615866b77004684bea63c41ecff9, type: 3}
+--- !u!64 &7238410052345612005
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1876577791700392763}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: b2cf615866b77004684bea63c41ecff9, type: 3}
 --- !u!23 &8401309704864883572
 MeshRenderer:
@@ -8992,6 +9300,7 @@ GameObject:
   - component: {fileID: 5586406971414599456}
   - component: {fileID: 5636264952518378108}
   - component: {fileID: 5230817837272731902}
+  - component: {fileID: 7238410052345612006}
   m_Layer: 0
   m_Name: water_grass3 (12)
   m_TagString: Untagged
@@ -9021,6 +9330,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1981874663531098534}
+  m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
+--- !u!64 &7238410052345612006
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1981874663531098534}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
 --- !u!23 &5230817837272731902
 MeshRenderer:
@@ -9421,6 +9752,7 @@ GameObject:
   - component: {fileID: 6035761506684953877}
   - component: {fileID: 4647646098864277962}
   - component: {fileID: 7326163563898230047}
+  - component: {fileID: 7238410052345612007}
   m_Layer: 0
   m_Name: LDTest_CartoonLake
   m_TagString: Untagged
@@ -9450,6 +9782,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2029678837898031631}
+  m_Mesh: {fileID: 4300000, guid: e866d3bc4706e2044947887d505e184b, type: 2}
+--- !u!64 &7238410052345612007
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029678837898031631}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: e866d3bc4706e2044947887d505e184b, type: 2}
 --- !u!23 &7326163563898230047
 MeshRenderer:
@@ -9512,6 +9866,7 @@ GameObject:
   - component: {fileID: 6363993677691696532}
   - component: {fileID: 2887256024425888583}
   - component: {fileID: 6634960096354605710}
+  - component: {fileID: 6159387367900550410}
   m_Layer: 0
   m_Name: bunch (8)
   m_TagString: Untagged
@@ -9534,6 +9889,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: 0, y: -45.103, z: -29.187}
+--- !u!208 &6159387367900550410
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2034763688379488073}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.009070, y: 0.006780, z: 0.008150}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000516, y: 0.004586, z: 0.001429}
+  m_TimeToStationary: 0
 --- !u!33 &6363993677691696532
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -10694,6 +11065,7 @@ GameObject:
   - component: {fileID: 868049386866886254}
   - component: {fileID: 4025664994210962052}
   - component: {fileID: 7998764738670880926}
+  - component: {fileID: 7238410052345612008}
   m_Layer: 0
   m_Name: water_grass3 (15)
   m_TagString: Untagged
@@ -10723,6 +11095,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2345271564723804718}
+  m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
+--- !u!64 &7238410052345612008
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2345271564723804718}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
 --- !u!23 &7998764738670880926
 MeshRenderer:
@@ -10898,6 +11292,7 @@ GameObject:
   - component: {fileID: 6595670390589862035}
   - component: {fileID: 7054866921883060110}
   - component: {fileID: 5752020796247590449}
+  - component: {fileID: 6159387367900550411}
   m_Layer: 0
   m_Name: bunch (1)
   m_TagString: Untagged
@@ -10920,6 +11315,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: 0, y: 12.636, z: 0}
+--- !u!208 &6159387367900550411
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2398226319527897790}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.009070, y: 0.006780, z: 0.008150}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000516, y: 0.004586, z: 0.001429}
+  m_TimeToStationary: 0
 --- !u!33 &6595670390589862035
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -11124,6 +11535,7 @@ GameObject:
   - component: {fileID: 3557947826025277847}
   - component: {fileID: 4000551571458348704}
   - component: {fileID: 7584491202164808382}
+  - component: {fileID: 6159387367900550412}
   m_Layer: 0
   m_Name: bunch (4)
   m_TagString: Untagged
@@ -11146,6 +11558,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: 0, y: 15.643, z: 0}
+--- !u!208 &6159387367900550412
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2460108584694593358}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.009070, y: 0.006780, z: 0.008150}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000516, y: 0.004586, z: 0.001429}
+  m_TimeToStationary: 0
 --- !u!33 &3557947826025277847
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -11237,6 +11665,7 @@ GameObject:
   - component: {fileID: 5493951815804827392}
   - component: {fileID: 7729494424549508284}
   - component: {fileID: 4873912676080464386}
+  - component: {fileID: 6159387367900550413}
   m_Layer: 0
   m_Name: bunch (12)
   m_TagString: Untagged
@@ -11259,6 +11688,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: 0, y: 90.141, z: 0}
+--- !u!208 &6159387367900550413
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2507932721059409528}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.009070, y: 0.006780, z: 0.008150}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000516, y: 0.004586, z: 0.001429}
+  m_TimeToStationary: 0
 --- !u!33 &5493951815804827392
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -11508,6 +11953,7 @@ GameObject:
   - component: {fileID: 5803590072678165712}
   - component: {fileID: 8821576353774965834}
   - component: {fileID: 9098534102301367867}
+  - component: {fileID: 6159387367900550414}
   m_Layer: 0
   m_Name: bunch (5)
   m_TagString: Untagged
@@ -11530,6 +11976,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: 35.174, y: 0, z: 0}
+--- !u!208 &6159387367900550414
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2578999732938490455}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.009070, y: 0.006780, z: 0.008150}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000516, y: 0.004586, z: 0.001429}
+  m_TimeToStationary: 0
 --- !u!33 &5803590072678165712
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -12968,6 +13430,7 @@ GameObject:
   - component: {fileID: 6560006662143352176}
   - component: {fileID: 5463004508012282017}
   - component: {fileID: 8640213173309676554}
+  - component: {fileID: 7238410052345612009}
   m_Layer: 0
   m_Name: water_lily1 (1)
   m_TagString: Untagged
@@ -12997,6 +13460,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3129058711525366559}
+  m_Mesh: {fileID: -8524547844719368960, guid: b2cf615866b77004684bea63c41ecff9, type: 3}
+--- !u!64 &7238410052345612009
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3129058711525366559}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: b2cf615866b77004684bea63c41ecff9, type: 3}
 --- !u!23 &8640213173309676554
 MeshRenderer:
@@ -15180,6 +15665,7 @@ GameObject:
   - component: {fileID: 1405468466106462718}
   - component: {fileID: 6539306831637788776}
   - component: {fileID: 3694568613891895043}
+  - component: {fileID: 6159387367900550415}
   m_Layer: 0
   m_Name: bunch (13)
   m_TagString: Untagged
@@ -15202,6 +15688,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: -10.37, y: -61.539, z: 18.369}
+--- !u!208 &6159387367900550415
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3672666651290655514}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.009070, y: 0.006780, z: 0.008150}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000516, y: 0.004586, z: 0.001429}
+  m_TimeToStationary: 0
 --- !u!33 &1405468466106462718
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -15518,6 +16020,7 @@ GameObject:
   - component: {fileID: 4217659305670509897}
   - component: {fileID: 4530439031692530254}
   - component: {fileID: 3710095166153165326}
+  - component: {fileID: 7238410052345612010}
   m_Layer: 0
   m_Name: water_grass1
   m_TagString: Untagged
@@ -15547,6 +16050,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3727559521817196321}
+  m_Mesh: {fileID: -8524547844719368960, guid: 66fe3617c2d89be48a5af5e83a4719cc, type: 3}
+--- !u!64 &7238410052345612010
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3727559521817196321}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: 66fe3617c2d89be48a5af5e83a4719cc, type: 3}
 --- !u!23 &3710095166153165326
 MeshRenderer:
@@ -15608,6 +16133,7 @@ GameObject:
   - component: {fileID: 7640955431525952541}
   - component: {fileID: 6813345708530743927}
   - component: {fileID: 8924678609987820107}
+  - component: {fileID: 7238410052345612011}
   m_Layer: 0
   m_Name: water_lily1
   m_TagString: Untagged
@@ -15637,6 +16163,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3757497980140396531}
+  m_Mesh: {fileID: -8524547844719368960, guid: b2cf615866b77004684bea63c41ecff9, type: 3}
+--- !u!64 &7238410052345612011
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3757497980140396531}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: b2cf615866b77004684bea63c41ecff9, type: 3}
 --- !u!23 &8924678609987820107
 MeshRenderer:
@@ -16846,6 +17394,7 @@ GameObject:
   - component: {fileID: 1288106392233132278}
   - component: {fileID: 1989089419042335032}
   - component: {fileID: 3124851755065713008}
+  - component: {fileID: 7238410052345612012}
   m_Layer: 0
   m_Name: water_lily2 (3)
   m_TagString: Untagged
@@ -16875,6 +17424,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4051222562921347114}
+  m_Mesh: {fileID: -8524547844719368960, guid: 82baef0f9f6257443bcc716ff01c314f, type: 3}
+--- !u!64 &7238410052345612012
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4051222562921347114}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: 82baef0f9f6257443bcc716ff01c314f, type: 3}
 --- !u!23 &3124851755065713008
 MeshRenderer:
@@ -16936,6 +17507,7 @@ GameObject:
   - component: {fileID: 8114974144140086738}
   - component: {fileID: 3334113213421988696}
   - component: {fileID: 9188487549343436545}
+  - component: {fileID: 7238410052345612013}
   m_Layer: 0
   m_Name: water_grass3
   m_TagString: Untagged
@@ -16965,6 +17537,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4085911939118291364}
+  m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
+--- !u!64 &7238410052345612013
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4085911939118291364}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
 --- !u!23 &9188487549343436545
 MeshRenderer:
@@ -17139,6 +17733,7 @@ GameObject:
   - component: {fileID: 505777828570917708}
   - component: {fileID: 2085668693375000280}
   - component: {fileID: 8319248071895358370}
+  - component: {fileID: 7238410052345612014}
   m_Layer: 0
   m_Name: water_grass1 (5)
   m_TagString: Untagged
@@ -17168,6 +17763,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4143116140069912280}
+  m_Mesh: {fileID: -8524547844719368960, guid: 66fe3617c2d89be48a5af5e83a4719cc, type: 3}
+--- !u!64 &7238410052345612014
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4143116140069912280}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: 66fe3617c2d89be48a5af5e83a4719cc, type: 3}
 --- !u!23 &8319248071895358370
 MeshRenderer:
@@ -17794,6 +18411,7 @@ GameObject:
   - component: {fileID: 5274440747518186141}
   - component: {fileID: 3957015837700739716}
   - component: {fileID: 3264884030705710004}
+  - component: {fileID: 7238410052345612015}
   m_Layer: 0
   m_Name: water_lily2 (2)
   m_TagString: Untagged
@@ -17823,6 +18441,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4248166951044064090}
+  m_Mesh: {fileID: -8524547844719368960, guid: 82baef0f9f6257443bcc716ff01c314f, type: 3}
+--- !u!64 &7238410052345612015
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4248166951044064090}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: 82baef0f9f6257443bcc716ff01c314f, type: 3}
 --- !u!23 &3264884030705710004
 MeshRenderer:
@@ -18111,6 +18751,7 @@ GameObject:
   - component: {fileID: 6183625508326582256}
   - component: {fileID: 9140617448926778457}
   - component: {fileID: 6319060058372899973}
+  - component: {fileID: 6159387367900550416}
   m_Layer: 0
   m_Name: bunch (9)
   m_TagString: Untagged
@@ -18133,6 +18774,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: -5.679, y: 70.137, z: -15.318}
+--- !u!208 &6159387367900550416
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4356636960721942553}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.009070, y: 0.006780, z: 0.008150}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000516, y: 0.004586, z: 0.001429}
+  m_TimeToStationary: 0
 --- !u!33 &6183625508326582256
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -18224,6 +18881,7 @@ GameObject:
   - component: {fileID: 6904425135045250826}
   - component: {fileID: 4324788493381901913}
   - component: {fileID: 4660133836662113992}
+  - component: {fileID: 6159387367900550417}
   m_Layer: 0
   m_Name: bunch (11)
   m_TagString: Untagged
@@ -18246,6 +18904,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: 20.69, y: 139.144, z: -6.966}
+--- !u!208 &6159387367900550417
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4398605455549488874}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.009070, y: 0.006780, z: 0.008150}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000516, y: 0.004586, z: 0.001429}
+  m_TimeToStationary: 0
 --- !u!33 &6904425135045250826
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -18901,6 +19575,7 @@ GameObject:
   - component: {fileID: 8098226015217929406}
   - component: {fileID: 3246498020791395784}
   - component: {fileID: 2931041068694445637}
+  - component: {fileID: 7238410052345612016}
   m_Layer: 0
   m_Name: water_grass3 (11)
   m_TagString: Untagged
@@ -18930,6 +19605,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4656661630027766444}
+  m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
+--- !u!64 &7238410052345612016
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4656661630027766444}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
 --- !u!23 &2931041068694445637
 MeshRenderer:
@@ -18992,6 +19689,7 @@ GameObject:
   - component: {fileID: 8370651461386070767}
   - component: {fileID: 8524515139943639502}
   - component: {fileID: 9147970339865870765}
+  - component: {fileID: 6159387367900550418}
   m_Layer: 0
   m_Name: bunch1 (5)
   m_TagString: Untagged
@@ -19014,6 +19712,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!208 &6159387367900550418
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4708110576459607803}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.005450, y: 0.004780, z: 0.004700}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000390, y: 0.002650, z: -0.000280}
+  m_TimeToStationary: 0
 --- !u!33 &8370651461386070767
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -19571,6 +20285,7 @@ GameObject:
   - component: {fileID: 3085353925622332175}
   - component: {fileID: 1432798580977042268}
   - component: {fileID: 8406744871793919858}
+  - component: {fileID: 7238410052345612017}
   m_Layer: 0
   m_Name: water_grass2
   m_TagString: Untagged
@@ -19600,6 +20315,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4865840856870626722}
+  m_Mesh: {fileID: -8524547844719368960, guid: 7118e85426c91844bbc856c00387a0b6, type: 3}
+--- !u!64 &7238410052345612017
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4865840856870626722}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: 7118e85426c91844bbc856c00387a0b6, type: 3}
 --- !u!23 &8406744871793919858
 MeshRenderer:
@@ -20128,6 +20865,7 @@ GameObject:
   - component: {fileID: 2432442852731251613}
   - component: {fileID: 928520939835834671}
   - component: {fileID: 4516107933311390583}
+  - component: {fileID: 6159387367900550419}
   m_Layer: 0
   m_Name: bunch1 (7)
   m_TagString: Untagged
@@ -20150,6 +20888,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: 1.94, y: -73.732, z: -6.617}
+--- !u!208 &6159387367900550419
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4943602734557392122}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.005450, y: 0.004780, z: 0.004700}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000390, y: 0.002650, z: -0.000280}
+  m_TimeToStationary: 0
 --- !u!33 &2432442852731251613
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -20579,6 +21333,7 @@ GameObject:
   - component: {fileID: 6375940380959656290}
   - component: {fileID: 1808094118904602546}
   - component: {fileID: 8839272935150408072}
+  - component: {fileID: 7238410052345612018}
   m_Layer: 0
   m_Name: water_grass1 (6)
   m_TagString: Untagged
@@ -20608,6 +21363,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5062720531432973062}
+  m_Mesh: {fileID: -8524547844719368960, guid: 66fe3617c2d89be48a5af5e83a4719cc, type: 3}
+--- !u!64 &7238410052345612018
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5062720531432973062}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: 66fe3617c2d89be48a5af5e83a4719cc, type: 3}
 --- !u!23 &8839272935150408072
 MeshRenderer:
@@ -21101,6 +21878,7 @@ GameObject:
   - component: {fileID: 4490641603294833889}
   - component: {fileID: 2262615676937771169}
   - component: {fileID: 6255208487852164454}
+  - component: {fileID: 7238410052345612019}
   m_Layer: 0
   m_Name: water_grass1 (4)
   m_TagString: Untagged
@@ -21130,6 +21908,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5158380318999399111}
+  m_Mesh: {fileID: -8524547844719368960, guid: 66fe3617c2d89be48a5af5e83a4719cc, type: 3}
+--- !u!64 &7238410052345612019
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5158380318999399111}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: 66fe3617c2d89be48a5af5e83a4719cc, type: 3}
 --- !u!23 &6255208487852164454
 MeshRenderer:
@@ -21190,6 +21990,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4481953122854494900}
   - component: {fileID: 480871711638475531}
+  - component: {fileID: 6174842438092351722}
   - component: {fileID: 5850650552429435674}
   - component: {fileID: 5525592537863956032}
   - component: {fileID: 1069620289042416781}
@@ -21240,6 +22041,27 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5461320835613783329, guid: 74e44100c2d2405dbcdaee154ef28ba3, type: 3}
+--- !u!65 &6174842438092351722
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5201185423072516890}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.00506, y: 0.01, z: 0.0046}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!33 &5850650552429435674
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -21354,6 +22176,7 @@ GameObject:
   - component: {fileID: 6121387672404775840}
   - component: {fileID: 7883864275159963262}
   - component: {fileID: 7114363741297359493}
+  - component: {fileID: 7238410052345612020}
   m_Layer: 0
   m_Name: water_lily2 (6)
   m_TagString: Untagged
@@ -21383,6 +22206,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5210373995106817214}
+  m_Mesh: {fileID: -8524547844719368960, guid: 82baef0f9f6257443bcc716ff01c314f, type: 3}
+--- !u!64 &7238410052345612020
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5210373995106817214}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: 82baef0f9f6257443bcc716ff01c314f, type: 3}
 --- !u!23 &7114363741297359493
 MeshRenderer:
@@ -21896,6 +22741,7 @@ GameObject:
   - component: {fileID: 2135253703671196718}
   - component: {fileID: 1230587219643206586}
   - component: {fileID: 8774324521843340128}
+  - component: {fileID: 7238410052345612021}
   m_Layer: 0
   m_Name: water_grass1 (2)
   m_TagString: Untagged
@@ -21925,6 +22771,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5313426127563683058}
+  m_Mesh: {fileID: -8524547844719368960, guid: 66fe3617c2d89be48a5af5e83a4719cc, type: 3}
+--- !u!64 &7238410052345612021
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5313426127563683058}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: 66fe3617c2d89be48a5af5e83a4719cc, type: 3}
 --- !u!23 &8774324521843340128
 MeshRenderer:
@@ -25399,6 +26267,7 @@ GameObject:
   - component: {fileID: 6262399555175600620}
   - component: {fileID: 5802726205674308089}
   - component: {fileID: 8679147555478497636}
+  - component: {fileID: 7238410052345612022}
   m_Layer: 0
   m_Name: water_grass3 (1)
   m_TagString: Untagged
@@ -25428,6 +26297,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6217004004798784335}
+  m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
+--- !u!64 &7238410052345612022
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6217004004798784335}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
 --- !u!23 &8679147555478497636
 MeshRenderer:
@@ -26393,6 +27284,7 @@ GameObject:
   - component: {fileID: 5680064569446894222}
   - component: {fileID: 5651531779263026617}
   - component: {fileID: 1794850262938390820}
+  - component: {fileID: 7238410052345612023}
   m_Layer: 0
   m_Name: water_lily2 (4)
   m_TagString: Untagged
@@ -26422,6 +27314,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6441427011708994669}
+  m_Mesh: {fileID: -8524547844719368960, guid: 82baef0f9f6257443bcc716ff01c314f, type: 3}
+--- !u!64 &7238410052345612023
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6441427011708994669}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: 82baef0f9f6257443bcc716ff01c314f, type: 3}
 --- !u!23 &1794850262938390820
 MeshRenderer:
@@ -27161,6 +28075,7 @@ GameObject:
   - component: {fileID: 8086529858726569052}
   - component: {fileID: 3606314831851804969}
   - component: {fileID: 4449460678606595398}
+  - component: {fileID: 7238410052345612024}
   m_Layer: 0
   m_Name: water_lily2
   m_TagString: Untagged
@@ -27190,6 +28105,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6620548298093893165}
+  m_Mesh: {fileID: -8524547844719368960, guid: 82baef0f9f6257443bcc716ff01c314f, type: 3}
+--- !u!64 &7238410052345612024
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6620548298093893165}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: 82baef0f9f6257443bcc716ff01c314f, type: 3}
 --- !u!23 &4449460678606595398
 MeshRenderer:
@@ -27976,6 +28913,7 @@ GameObject:
   - component: {fileID: 5954439393410649581}
   - component: {fileID: 8254867273296832116}
   - component: {fileID: 5035524869386113156}
+  - component: {fileID: 7238410052345612025}
   m_Layer: 0
   m_Name: water_grass3 (4)
   m_TagString: Untagged
@@ -28005,6 +28943,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6807078629651580236}
+  m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
+--- !u!64 &7238410052345612025
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6807078629651580236}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
 --- !u!23 &5035524869386113156
 MeshRenderer:
@@ -28323,6 +29283,7 @@ GameObject:
   - component: {fileID: 6800743775738840926}
   - component: {fileID: 5832713848519384799}
   - component: {fileID: 5731683706195300206}
+  - component: {fileID: 7238410052345612026}
   m_Layer: 0
   m_Name: water_grass3 (2)
   m_TagString: Untagged
@@ -28352,6 +29313,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6976675998014958947}
+  m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
+--- !u!64 &7238410052345612026
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6976675998014958947}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
 --- !u!23 &5731683706195300206
 MeshRenderer:
@@ -29442,6 +30425,7 @@ GameObject:
   - component: {fileID: 483841907388452849}
   - component: {fileID: 556552781733883055}
   - component: {fileID: 6312366670492646543}
+  - component: {fileID: 6159387367900550420}
   m_Layer: 0
   m_Name: bunch1
   m_TagString: Untagged
@@ -29464,6 +30448,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: -25.834, y: 119.33, z: 35.346}
+--- !u!208 &6159387367900550420
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7248312078074032930}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.005450, y: 0.004780, z: 0.004700}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000390, y: 0.002650, z: -0.000280}
+  m_TimeToStationary: 0
 --- !u!33 &483841907388452849
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -29780,6 +30780,7 @@ GameObject:
   - component: {fileID: 6890651108210367499}
   - component: {fileID: 9099487612100324322}
   - component: {fileID: 9124547955251057758}
+  - component: {fileID: 7238410052345612027}
   m_Layer: 0
   m_Name: water_lily2 (1)
   m_TagString: Untagged
@@ -29809,6 +30810,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7283572237349198150}
+  m_Mesh: {fileID: -8524547844719368960, guid: 82baef0f9f6257443bcc716ff01c314f, type: 3}
+--- !u!64 &7238410052345612027
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7283572237349198150}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: 82baef0f9f6257443bcc716ff01c314f, type: 3}
 --- !u!23 &9124547955251057758
 MeshRenderer:
@@ -31792,6 +32815,7 @@ GameObject:
   - component: {fileID: 6816309184955391581}
   - component: {fileID: 169360094578405403}
   - component: {fileID: 5320316142211067206}
+  - component: {fileID: 7238410052345612028}
   m_Layer: 0
   m_Name: water_lily2 (5)
   m_TagString: Untagged
@@ -31821,6 +32845,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7687942254887458812}
+  m_Mesh: {fileID: -8524547844719368960, guid: 82baef0f9f6257443bcc716ff01c314f, type: 3}
+--- !u!64 &7238410052345612028
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7687942254887458812}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: 82baef0f9f6257443bcc716ff01c314f, type: 3}
 --- !u!23 &5320316142211067206
 MeshRenderer:
@@ -31995,6 +33041,7 @@ GameObject:
   - component: {fileID: 2379178961321729840}
   - component: {fileID: 1028075801176352549}
   - component: {fileID: 440838390564515906}
+  - component: {fileID: 7238410052345612029}
   m_Layer: 0
   m_Name: water_grass3 (5)
   m_TagString: Untagged
@@ -32024,6 +33071,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7728574857742731459}
+  m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
+--- !u!64 &7238410052345612029
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7728574857742731459}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
 --- !u!23 &440838390564515906
 MeshRenderer:
@@ -32311,6 +33380,7 @@ GameObject:
   - component: {fileID: 1690025219607175691}
   - component: {fileID: 7916250954090899155}
   - component: {fileID: 4740776594661760633}
+  - component: {fileID: 7238410052345612030}
   m_Layer: 0
   m_Name: water_grass3 (13)
   m_TagString: Untagged
@@ -32340,6 +33410,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7860352993787326170}
+  m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
+--- !u!64 &7238410052345612030
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7860352993787326170}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
 --- !u!23 &4740776594661760633
 MeshRenderer:
@@ -32585,6 +33677,7 @@ GameObject:
   - component: {fileID: 3799598832239994512}
   - component: {fileID: 7011971982618226574}
   - component: {fileID: 2103807447400865642}
+  - component: {fileID: 6159387367900550421}
   m_Layer: 0
   m_Name: bunch1 (5)
   m_TagString: Untagged
@@ -32607,6 +33700,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6563140933575465388}
   m_LocalEulerAnglesHint: {x: 0, y: -95.274, z: 0}
+--- !u!208 &6159387367900550421
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8018306296449173120}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.005450, y: 0.004780, z: 0.004700}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000390, y: 0.002650, z: -0.000280}
+  m_TimeToStationary: 0
 --- !u!33 &3799598832239994512
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -33581,6 +34690,7 @@ GameObject:
   - component: {fileID: 5837873916733521465}
   - component: {fileID: 3996998754622094616}
   - component: {fileID: 5458809163156726772}
+  - component: {fileID: 6159387367900550422}
   m_Layer: 0
   m_Name: bunch (6)
   m_TagString: Untagged
@@ -33603,6 +34713,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: 5.523, y: 15.265, z: -3.82}
+--- !u!208 &6159387367900550422
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8218411606220710887}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.009070, y: 0.006780, z: 0.008150}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000516, y: 0.004586, z: 0.001429}
+  m_TimeToStationary: 0
 --- !u!33 &5837873916733521465
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -33693,6 +34819,7 @@ GameObject:
   - component: {fileID: 8387626925902755015}
   - component: {fileID: 4839847734574543229}
   - component: {fileID: 8673527323075450277}
+  - component: {fileID: 7238410052345612031}
   m_Layer: 0
   m_Name: water_grass3 (3)
   m_TagString: Untagged
@@ -33722,6 +34849,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8231009871054077489}
+  m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
+--- !u!64 &7238410052345612031
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8231009871054077489}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
 --- !u!23 &8673527323075450277
 MeshRenderer:
@@ -33783,6 +34932,7 @@ GameObject:
   - component: {fileID: 7690482232424417979}
   - component: {fileID: 4905499494124832539}
   - component: {fileID: 1408951801701024618}
+  - component: {fileID: 7238410052345612032}
   m_Layer: 0
   m_Name: water_grass3 (8)
   m_TagString: Untagged
@@ -33812,6 +34962,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8255994125013847946}
+  m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
+--- !u!64 &7238410052345612032
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8255994125013847946}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
 --- !u!23 &1408951801701024618
 MeshRenderer:
@@ -34439,6 +35611,7 @@ GameObject:
   - component: {fileID: 3652835011835324706}
   - component: {fileID: 7708252138869275062}
   - component: {fileID: 5308068737968388234}
+  - component: {fileID: 6159387367900550423}
   m_Layer: 0
   m_Name: bunch1 (6)
   m_TagString: Untagged
@@ -34461,6 +35634,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!208 &6159387367900550423
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8504572735687040014}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.005450, y: 0.004780, z: 0.004700}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000390, y: 0.002650, z: -0.000280}
+  m_TimeToStationary: 0
 --- !u!33 &3652835011835324706
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -34665,6 +35854,7 @@ GameObject:
   - component: {fileID: 5807852621567034939}
   - component: {fileID: 3381127202296100873}
   - component: {fileID: 6077961958597063772}
+  - component: {fileID: 6159387367900550424}
   m_Layer: 0
   m_Name: bunch (3)
   m_TagString: Untagged
@@ -34687,6 +35877,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3862074723704825031}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!208 &6159387367900550424
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8542142304277921037}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.009070, y: 0.006780, z: 0.008150}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000516, y: 0.004586, z: 0.001429}
+  m_TimeToStationary: 0
 --- !u!33 &5807852621567034939
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -35003,6 +36209,7 @@ GameObject:
   - component: {fileID: 1766713916319619511}
   - component: {fileID: 1581220463530533755}
   - component: {fileID: 8461799377337357128}
+  - component: {fileID: 7238410052345612033}
   m_Layer: 0
   m_Name: water_grass1 (1)
   m_TagString: Untagged
@@ -35032,6 +36239,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8648206718103173749}
+  m_Mesh: {fileID: -8524547844719368960, guid: 66fe3617c2d89be48a5af5e83a4719cc, type: 3}
+--- !u!64 &7238410052345612033
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8648206718103173749}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: 66fe3617c2d89be48a5af5e83a4719cc, type: 3}
 --- !u!23 &8461799377337357128
 MeshRenderer:
@@ -35447,6 +36676,7 @@ GameObject:
   - component: {fileID: 6993422138927482159}
   - component: {fileID: 8809252019548534809}
   - component: {fileID: 6780033527400229634}
+  - component: {fileID: 7238410052345612034}
   m_Layer: 0
   m_Name: water_grass3 (14)
   m_TagString: Untagged
@@ -35476,6 +36706,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8718461936958409410}
+  m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
+--- !u!64 &7238410052345612034
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8718461936958409410}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: e3a76c8e015fc0844a51559ec4459f9b, type: 3}
 --- !u!23 &6780033527400229634
 MeshRenderer:
@@ -36130,6 +37382,7 @@ GameObject:
   - component: {fileID: 4834455362697951475}
   - component: {fileID: 6323019865888203119}
   - component: {fileID: 5625676537143349840}
+  - component: {fileID: 6159387367900550425}
   m_Layer: 0
   m_Name: bunch1 (7)
   m_TagString: Untagged
@@ -36152,6 +37405,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6563140933575465388}
   m_LocalEulerAnglesHint: {x: 7.093, y: -20.438, z: -2.634}
+--- !u!208 &6159387367900550425
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8925224304979197060}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.005450, y: 0.004780, z: 0.004700}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.000390, y: 0.002650, z: -0.000280}
+  m_TimeToStationary: 0
 --- !u!33 &4834455362697951475
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -36468,6 +37737,7 @@ GameObject:
   - component: {fileID: 3282495878908467798}
   - component: {fileID: 9139298357645814703}
   - component: {fileID: 7214945746361914198}
+  - component: {fileID: 7238410052345612035}
   m_Layer: 0
   m_Name: water_grass1 (7)
   m_TagString: Untagged
@@ -36497,6 +37767,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9045651570907907495}
+  m_Mesh: {fileID: -8524547844719368960, guid: 66fe3617c2d89be48a5af5e83a4719cc, type: 3}
+--- !u!64 &7238410052345612035
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9045651570907907495}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -8524547844719368960, guid: 66fe3617c2d89be48a5af5e83a4719cc, type: 3}
 --- !u!23 &7214945746361914198
 MeshRenderer:
