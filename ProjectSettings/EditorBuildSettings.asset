@@ -8,9 +8,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/LevelCodeTest.unity
     guid: 653e173b95f0b3744ad838c643ed914d
-  - enabled: 0
-    path: Assets/Scenes/MainMenu.unity
-    guid: f0af835593f3a6848874c75e022254c5
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

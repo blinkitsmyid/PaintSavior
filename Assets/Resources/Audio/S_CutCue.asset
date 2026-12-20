@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: S_CutCue
   m_EditorClassIdentifier: Assembly-CSharp::Game.Audio.AudioCue
   clips:
-  - {fileID: 8300000, guid: a7d6f2330c5cbf74bb76f2658c21bc87, type: 3}
+  - {fileID: 8300000, guid: a4bee834306f4296a147532d5c95d622, type: 3}
   bus: 3
   spatialMode: 1
   volumeMin: 1

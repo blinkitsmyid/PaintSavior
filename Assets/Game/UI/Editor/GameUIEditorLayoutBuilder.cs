@@ -46,9 +46,7 @@ namespace Game.UI.Editor
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 15;
             CanvasScaler scaler = root.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920f, 1080f);
-            scaler.matchWidthOrHeight = 0.5f;
+            GameUITheme.ConfigureCanvas(scaler);
 
             TaskTabUI taskUI = Object.FindFirstObjectByType<TaskTabUI>();
             TutorialHintPanelUI hintUI = Object.FindFirstObjectByType<TutorialHintPanelUI>();

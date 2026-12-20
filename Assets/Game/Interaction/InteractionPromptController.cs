@@ -34,7 +34,7 @@ namespace Game.Interaction
         [SerializeField]
         private Camera playerCamera;
 
-        [Tooltip("Смещение подсказки в экранных пикселях относительно точки над объектом.")]
+        [Tooltip("Смещение подсказки в единицах Canvas относительно точки над объектом.")]
         [SerializeField]
         private Vector2 screenOffset = new Vector2(0f, 40f);
 
@@ -262,12 +262,6 @@ namespace Game.Interaction
                     continue;
                 }
 
-                screenPosition += new Vector3(
-                    screenOffset.x,
-                    screenOffset.y,
-                    0f
-                );
-
                 if (!TrySetScreenPosition(view.RectTransform, screenPosition))
                 {
                     SetObjectVisible(view.Root, false);
@@ -353,9 +347,6 @@ namespace Game.Interaction
                 return;
             }
 
-            screenPosition +=
-                new Vector3(screenOffset.x, screenOffset.y, 0f);
-
             RectTransform promptRect =
                 GetPromptRectTransform();
 
@@ -386,30 +377,10 @@ namespace Game.Interaction
                 return false;
             }
 
-            if (promptCanvas.renderMode == RenderMode.ScreenSpaceOverlay)
-            {
-                promptRect.position = screenPosition;
-                return true;
-            }
-
-            RectTransform canvasRect =
-                promptCanvas.transform as RectTransform;
-            Camera eventCamera = promptCanvas.worldCamera != null
-                ? promptCanvas.worldCamera
-                : playerCamera;
-
-            if (canvasRect == null ||
-                !RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                    canvasRect,
-                    screenPosition,
-                    eventCamera,
-                    out Vector2 localPosition))
-            {
-                return false;
-            }
-
-            promptRect.anchoredPosition = localPosition;
-            return true;
+            Camera eventCamera = promptCanvas.renderMode == RenderMode.ScreenSpaceOverlay
+                ? null
+                : (promptCanvas.worldCamera != null ? promptCanvas.worldCamera : playerCamera);
+            return Game.UI.ScreenMarker.Place(promptRect, screenPosition, screenOffset, eventCamera);
         }
 
         /// <summary>

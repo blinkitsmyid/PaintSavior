@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: S_PickUpCue
   m_EditorClassIdentifier: Assembly-CSharp::Game.Audio.AudioCue
   clips:
-  - {fileID: 8300000, guid: 57d4e7e48bcb7684d8be8e11340a7e41, type: 3}
+  - {fileID: 8300000, guid: 1112221308d746b093b1648f41f039c0, type: 3}
   bus: 3
   spatialMode: 0
   volumeMin: 1

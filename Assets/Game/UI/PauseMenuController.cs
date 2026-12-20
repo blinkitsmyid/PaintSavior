@@ -179,9 +179,7 @@ namespace Game.UI
             canvas.sortingOrder = 100;
 
             CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920f, 1080f);
-            scaler.matchWidthOrHeight = 0.5f;
+            GameUITheme.ConfigureCanvas(scaler);
 
             _pauseOverlay = CreateImage(
                 "PauseOverlay",

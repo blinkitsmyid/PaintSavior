@@ -337,9 +337,7 @@ namespace Game.UI
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 110;
             CanvasScaler scaler = _canvas.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920, 1080);
-            scaler.matchWidthOrHeight = 0.5f;
+            GameUITheme.ConfigureCanvas(scaler);
             RectTransform root = Box(_canvas.transform, "Panel", panelSize, panelPosition,
                 new Color(0.94f, 0.84f, 0.72f));
             root.localScale = Vector3.one * uiScale;

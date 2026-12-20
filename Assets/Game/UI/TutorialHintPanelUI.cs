@@ -480,9 +480,7 @@ namespace Game.UI
             canvas.sortingOrder = 25;
 
             CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920f, 1080f);
-            scaler.matchWidthOrHeight = 0.5f;
+            GameUITheme.ConfigureCanvas(scaler);
 
             _panel = new GameObject(
                 "HintPanel", typeof(RectTransform), typeof(CanvasRenderer),

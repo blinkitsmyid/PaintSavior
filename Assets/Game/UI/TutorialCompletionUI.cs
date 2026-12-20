@@ -221,9 +221,7 @@ namespace Game.UI
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 200;
             CanvasScaler scaler = _canvas.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920f, 1080f);
-            scaler.matchWidthOrHeight = 0.5f;
+            GameUITheme.ConfigureCanvas(scaler);
 
             Image shade = CreateImage("Shade", _canvas.transform, null,
                 new Color(0f, 0f, 0f, 0.35f));

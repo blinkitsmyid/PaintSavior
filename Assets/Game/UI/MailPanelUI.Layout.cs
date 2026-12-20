@@ -46,9 +46,7 @@ namespace Game.UI
             Canvas canvas = _panel.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 100;
-            _panel.GetComponent<CanvasScaler>().uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            _panel.GetComponent<CanvasScaler>().referenceResolution = new Vector2(1920, 1080);
-            _panel.GetComponent<CanvasScaler>().matchWidthOrHeight = 0.5f;
+            GameUITheme.ConfigureCanvas(_panel.GetComponent<CanvasScaler>());
             RectTransform backdrop = Box(_panel.transform, "Mail backdrop", Vector2.zero,
                 Vector2.zero, backdropColor);
             backdrop.anchorMin = Vector2.zero;

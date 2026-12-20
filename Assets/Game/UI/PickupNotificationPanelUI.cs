@@ -98,7 +98,6 @@ namespace Game.UI
         private PickupEntry[] _entries;
         private SlotView[] _slotViews;
         private RectTransform _panelRoot;
-        private RectTransform _canvasRect;
         private Sprite _backgroundSprite;
         private int _activeEntryCount;
 
@@ -136,11 +135,8 @@ namespace Game.UI
         {
             if (_activeEntryCount == 0)
             {
-                UpdatePanelHorizontalPosition();
                 return;
             }
-
-            UpdatePanelHorizontalPosition();
 
             float deltaTime = Time.unscaledDeltaTime;
             bool slotsChanged = false;
@@ -240,18 +236,16 @@ namespace Game.UI
                 return;
             }
 
-            _canvasRect = canvasRect;
             GameObject panelObject = new GameObject("PickupNotifications", typeof(RectTransform));
             _panelRoot = panelObject.GetComponent<RectTransform>();
             _panelRoot.SetParent(canvasRect, false);
-            _panelRoot.anchorMin = new Vector2(0f, verticalAnchor);
-            _panelRoot.anchorMax = new Vector2(0f, verticalAnchor);
-            _panelRoot.pivot = Vector2.zero;
+            _panelRoot.anchorMin = _panelRoot.anchorMax = new Vector2(horizontalAnchor, verticalAnchor);
+            _panelRoot.pivot = new Vector2(horizontalAnchor, 0f);
+            _panelRoot.anchoredPosition = new Vector2(Mathf.Lerp(rightMargin, -rightMargin, horizontalAnchor), 0f);
             _panelRoot.sizeDelta = new Vector2(
                 slotWidth,
                 _entries.Length * slotHeight + Mathf.Max(0, _entries.Length - 1) * slotSpacing
             );
-            UpdatePanelHorizontalPosition();
 
             _backgroundSprite = CreateBackgroundSprite();
             for (int index = 0; index < _slotViews.Length; index++)
@@ -520,24 +514,6 @@ namespace Game.UI
                 : Mathf.Clamp01((elapsedTime - visibleDuration) / fadeDuration);
 
             _slotViews[index].CanvasGroup.alpha = visibleOpacity * (1f - fadeProgress);
-        }
-
-        /// <summary>
-        /// Перемещает панель по ширине Canvas, сохраняя отступ от его левого и правого краёв.
-        /// </summary>
-        private void UpdatePanelHorizontalPosition()
-        {
-            if (_panelRoot == null || _canvasRect == null)
-            {
-                return;
-            }
-
-            float availableWidth = Mathf.Max(
-                0f,
-                _canvasRect.rect.width - slotWidth - rightMargin * 2f
-            );
-            float horizontalPosition = rightMargin + availableWidth * horizontalAnchor;
-            _panelRoot.anchoredPosition = new Vector2(horizontalPosition, 0f);
         }
 
         /// <summary>

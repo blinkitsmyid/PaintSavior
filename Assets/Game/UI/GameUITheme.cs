@@ -10,6 +10,14 @@ namespace Game.UI
     [CreateAssetMenu(fileName = "GameUITheme", menuName = "Paint Savior/UI Theme")]
     public sealed class GameUITheme : ScriptableObject
     {
+        // Keep the entire design area visible. Extra space belongs to the wider axis.
+        public static void ConfigureCanvas(CanvasScaler scaler)
+        {
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+        }
+
         [Header("Fonts")]
         public TMP_FontAsset titleSource;
         public TMP_FontAsset bodySource;

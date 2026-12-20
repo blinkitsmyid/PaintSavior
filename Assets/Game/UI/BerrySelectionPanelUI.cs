@@ -252,8 +252,7 @@ namespace Game.UI
         /// </summary>
         private void RefreshPanelState()
         {
-            bool showCrosshair = Time.timeScale > 0f && equipment != null &&
-                (equipment.IsSlingshotEquipped || equipment.CurrentTool == EquippedTool.Carrot);
+            bool showCrosshair = Time.timeScale > 0f;
             if (_crosshair.activeSelf != showCrosshair)
             {
                 _crosshair.SetActive(showCrosshair);
@@ -358,12 +357,8 @@ namespace Game.UI
                 playerCamera.WorldToScreenPoint(
                     slingshotUIAnchor.position);
 
-            panelRect.position =
-                screenPosition +
-                new Vector3(
-                    screenOffset.x,
-                    screenOffset.y,
-                    0f);
+            // SlingshotAimCanvas uses Screen Space - Overlay.
+            ScreenMarker.Place(panelRect, screenPosition, screenOffset, null);
         }
     }
 }
